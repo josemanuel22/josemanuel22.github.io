@@ -1,5 +1,5 @@
 ---
-title: "Approximating f-Divergences with Rank Statistics"
+title: "Research Seminar at Inria Saint-Étienne"
 collection: talks
 type: "Talk"
 permalink: /talks/2026-saint-etienne-rank-statistics
