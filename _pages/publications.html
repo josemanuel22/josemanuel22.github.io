@@ -4,33 +4,28 @@ title: "Publications"
 permalink: /publications/
 author_profile: true
 ---
-
 {% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+  <p class="publication-intro">Find the complete bibliographic record on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
 {% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
+{% assign papers = site.publications | sort: 'date' | reverse %}
 {% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
+  {% for category in site.publication_category %}
+    {% assign category_papers = papers | where: 'category', category[0] %}
+    {% if category_papers.size > 0 %}
+      <section class="publication-section">
+        <h2>{{ category[1].title }}</h2>
+        <div class="publication-grid">
+          {% for paper in category_papers %}
+            {% include publication-card.html paper=paper heading_level=3 %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
   {% endfor %}
 {% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
+  <div class="publication-grid">
+    {% for paper in papers %}
+      {% include publication-card.html paper=paper heading_level=2 %}
+    {% endfor %}
+  </div>
 {% endif %}
-
-
-

@@ -1,30 +1,29 @@
 ---
+layout: research-home
 permalink: /
 title: "Ceci n'est pas une bio"
-author_profile: true
-redirect_from: 
+author_profile: false
+redirect_from:
   - /about/
   - /about.html
+summary: "I study statistical machine learning, implicit generative models, and mathematical methods for comparing probability distributions."
+updates:
+  - date: "2026"
+    text: "Approximating f-Divergences with Rank Statistics accepted at ICML."
+    url: /publication/2026-01-25-rank_f-div
+  - date: "Mar 2026"
+    text: "Robust training of implicit generative models published in JMLR."
+    url: /publication/2026-03-10-jmlr
+  - date: "Jan 2026"
+    text: "Explicit Density Approximation for Neural Implicit Samplers selected as an AISTATS Spotlight."
+    url: /publication/2025-06-05-bernstein-convex-divergence
+  - date: "Jan 2024"
+    text: "Training Implicit Generative Models via an Invariant Statistical Loss accepted at AISTATS."
+    url: /publication/2024-05-01-aistats-1
 ---
 
-**José Manuel de Frutos — PhD researcher in Machine Learning at Universidad Carlos III de Madrid.** I work on statistical machine learning, implicit generative models, rank-based methods, and divergence estimation. My research also covers distribution comparison, f-divergences, and density estimation. Former Devo (Loxcope) software engineer and ESO data engineer; CERN Openlab alumnus. Open-source contributor to Julia, FluxML, JuliaStats, and JuliaPOMDP.
+I work on the mathematical and statistical foundations of machine learning, with a particular emphasis on rank-statistic methods for approximating *f*-divergences, robust training of implicit generative models, and density estimation for neural implicit samplers.
 
-## Research
+I am also interested in sliced divergences, high-dimensional distribution comparison, and their connections to optimal transport.
 
-I study statistical machine learning, with a particular emphasis on implicit generative models and principled distribution comparison. My work develops rank-statistic methods for approximating f-divergences and divergence estimation, robust training methods for generative models, and density estimation and density approximation techniques for neural implicit samplers. I am also interested in sliced divergences, high-dimensional distribution comparison, and their connections to optimal transport.
-
-## News
-
-### [Paper accepted at ICML 2026](https://arxiv.org/abs/2601.22784)
-Our paper [Approximating f-Divergences with Rank Statistics](https://arxiv.org/abs/2601.22784), joint work with Viktor Stein, has been accepted at ICML 2026!
-
-### [Paper accepted in JMLR](https://www.jmlr.org/papers/volume27/25-1660/25-1660.pdf)
-Paper accepted in the *Journal of Machine Learning Research* (March 2026)! [Robust training of implicit generative models for multivariate and heavy-tailed distributions with an invariant statistical loss](https://www.jmlr.org/papers/volume27/25-1660/25-1660.pdf)
-
-
-### [Paper accepted at AISTATS 2026](https://arxiv.org/pdf/2506.04700?) 
-Accepted at AISTATS 2026 as a Spotlight presentation (January 2026)! [Explicit Density Approximation for Neural Implicit Samplers Using a Bernstein-Based Convex Divergence. Jose Manuel de Frutos, Pablo M. Olmos, Manuel Alberto Vázquez, Joaquín Míguez](https://arxiv.org/pdf/2506.04700?)
-
-
-### [Paper accepted at AISTATS 2024](https://arxiv.org/pdf/2402.16435.pdf) 
-Paper accepted at AISTATS 2024 (January 2024)! [Training Implicit Generative Models via an Invariant Statistical Loss. Jose Manuel de Frutos, Pablo M. Olmos, Manuel Alberto Vázquez, Joaquín Míguez](https://arxiv.org/pdf/2402.16435.pdf)
+Before my doctoral research at Universidad Carlos III de Madrid, I worked as a software engineer at Devo (Loxcope) and as a data engineer at ESO. I am a CERN Openlab alumnus and an open-source contributor to Julia, FluxML, JuliaStats, and JuliaPOMDP.

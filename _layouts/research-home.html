@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{% assign author = site.author %}
+<main class="research-home" id="main-content">
+  <section class="research-hero" aria-labelledby="research-name">
+    <div class="research-hero__copy">
+      <p class="research-kicker">{{ page.title }}</p>
+      <h1 id="research-name">{{ author.name }}</h1>
+      <p class="research-role">{{ author.bio }}</p>
+      <p class="research-affiliation">{{ author.employer }} <span aria-hidden="true">·</span> {{ author.location }}</p>
+      <p class="research-summary">{{ page.summary }}</p>
+      <div class="research-actions">
+        <a class="research-button research-button--primary" href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
+        <a class="research-button" href="{{ '/cv/' | relative_url }}">Curriculum vitae</a>
+        {% if author.email %}<a class="research-text-link" href="mailto:{{ author.email }}">Get in touch <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    </div>
+    <aside class="research-portrait">
+      {% if author.avatar contains '://' %}
+        <img src="{{ author.avatar }}" alt="{{ author.name }}">
+      {% else %}
+        <img src="{{ author.avatar | prepend: '/images/' | relative_url }}" alt="{{ author.name }}">
+      {% endif %}
+      <div class="research-profiles" aria-label="Academic profiles">
+        {% if author.googlescholar %}<a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Scholar</a>{% endif %}
+        {% if author.orcid %}<a href="{{ author.orcid }}"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a>{% endif %}
+        {% if author.github %}<a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>{% endif %}
+      </div>
+    </aside>
+  </section>
+
+  <section class="research-section research-section--about" aria-labelledby="research-heading">
+    <div class="research-section-heading">
+      <h2 id="research-heading">Research</h2>
+      <ul class="research-topics" aria-label="Research interests">
+        <li>Rank statistics</li>
+        <li>Generative models</li>
+        <li>Distribution comparison</li>
+        <li>Density estimation</li>
+      </ul>
+    </div>
+    <div class="research-prose">{{ content }}</div>
+  </section>
+
+  <section class="research-section" aria-labelledby="selected-heading">
+    <div class="research-section-heading research-section-heading--inline">
+      <h2 id="selected-heading">Selected publications</h2>
+      <a class="research-text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign papers = site.publications | sort: 'date' | reverse %}
+    <div class="publication-grid">
+      {% for paper in papers limit:4 %}
+        {% include publication-card.html paper=paper heading_level=3 %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if page.updates %}
+    <section class="research-section research-section--news" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <ul class="research-news">
+        {% for update in page.updates %}
+          <li><span class="research-news__date">{{ update.date }}</span><a href="{{ update.url | relative_url }}">{{ update.text | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</main>
