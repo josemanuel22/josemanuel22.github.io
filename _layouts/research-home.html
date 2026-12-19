@@ -30,6 +30,19 @@ layout: default
     </aside>
   </section>
 
+  <section class="research-section research-section--selected" aria-labelledby="selected-heading">
+    <div class="research-section-heading research-section-heading--inline">
+      <h2 id="selected-heading">Selected publications</h2>
+      <a class="research-text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign papers = site.publications | sort: 'date' | reverse %}
+    <div class="publication-grid">
+      {% for paper in papers limit:4 %}
+        {% include publication-card.html paper=paper heading_level=3 %}
+      {% endfor %}
+    </div>
+  </section>
+
   <section class="research-section research-section--about" aria-labelledby="research-heading">
     <div class="research-section-heading">
       <h2 id="research-heading">Research</h2>
@@ -41,19 +54,6 @@ layout: default
       </ul>
     </div>
     <div class="research-prose">{{ content }}</div>
-  </section>
-
-  <section class="research-section" aria-labelledby="selected-heading">
-    <div class="research-section-heading research-section-heading--inline">
-      <h2 id="selected-heading">Selected publications</h2>
-      <a class="research-text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
-    </div>
-    {% assign papers = site.publications | sort: 'date' | reverse %}
-    <div class="publication-grid">
-      {% for paper in papers limit:4 %}
-        {% include publication-card.html paper=paper heading_level=3 %}
-      {% endfor %}
-    </div>
   </section>
 
   {% if page.updates %}
