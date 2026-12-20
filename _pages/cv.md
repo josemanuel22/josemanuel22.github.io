@@ -14,6 +14,8 @@ education:
     details:
       - "Successfully defended on 13 November 2026."
     links:
+      - label: "PhD thesis"
+        url: "/files/phd-rank-based-divergences.html"
       - label: "Thesis defense"
         url: "/talks/2026-11-13-phd-defense"
   - period: "2020"
@@ -22,7 +24,9 @@ education:
     location: "Madrid, Spain"
     description: "Stochastic processes, advanced statistics, numerical methods and advanced partial differential equations. Master’s thesis on the mathematical foundations of image segmentation."
     links:
-      - label: "Master’s thesis (PDF)"
+      - label: "Master’s thesis"
+        url: "/files/tfm-mumford-shah.html"
+      - label: "PDF"
         url: "/files/TFM2020_07_07jmdefrutos.pdf"
   - period: "2018"
     title: "Double Bachelor’s degree in Mathematics and Computer Science"
@@ -30,7 +34,9 @@ education:
     location: "Madrid, Spain"
     description: "Mathematics and computer science foundations; PDEs, numerical methods, statistics, AI and machine learning, algorithm analysis, C/C++, Java and Python. Bachelor’s thesis on geometric measure theory."
     links:
-      - label: "Bachelor’s thesis (PDF)"
+      - label: "Bachelor’s thesis"
+        url: "/files/tfg-geometric-measure-theory.html"
+      - label: "PDF"
         url: "/files/TFG_MAT.pdf"
   - period: "2016"
     title: "International exchange programme"

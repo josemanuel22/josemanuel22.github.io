@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<div id="main" role="main">
+  {% include sidebar.html %}
+  <article class="page">
+    <div class="page__inner-wrap">
+      <header>
+        <h1 class="page__title citation_title">{{ page.title | escape }}</h1>
+        <p><strong class="citation_author">{{ page.author_name | escape }}</strong></p>
+        <p>{{ page.degree_type | escape }} &middot; {{ page.institution | escape }} &middot; {{ page.thesis_year }}</p>
+        {% if page.supervisors %}<p>Supervisor{% if page.supervisors.size > 1 %}s{% endif %}: {{ page.supervisors | join: ' and ' | escape }}</p>{% endif %}
+        {% if page.pdf_url %}<p><a class="btn btn--primary" href="{{ page.pdf_url | relative_url }}">Full text (PDF)</a></p>{% endif %}
+        {% if page.announcement_url %}<p><a href="{{ page.announcement_url | escape }}">Official defense announcement</a></p>{% endif %}
+      </header>
+      <section class="page__content">
+        <h2>{% if page.pdf_url %}Abstract{% else %}Overview{% endif %}</h2>
+        {{ content }}
+        {% if page.keywords %}<p><strong>Keywords:</strong> {{ page.keywords | join: ', ' | escape }}</p>{% endif %}
+        {% unless page.pdf_url %}<p><em>Full text is not linked here yet.</em></p>{% endunless %}
+        <p><a href="{{ '/publications/#theses' | relative_url }}">All theses</a></p>
+      </section>
+    </div>
+  </article>
+</div>

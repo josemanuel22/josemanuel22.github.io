@@ -1,0 +1,14 @@
+{% assign thesis = include.thesis %}
+<article class="publication-card">
+  <div class="publication-card__meta">
+    <span class="publication-venue">{{ thesis.degree_type | escape }} {{ thesis.thesis_year }}</span>
+  </div>
+  <h3 class="publication-card__title"><a href="{{ thesis.url | relative_url }}">{{ thesis.title | escape }}</a></h3>
+  <p class="publication-card__authors">{{ thesis.author_name | escape }} &middot; {{ thesis.institution | escape }}</p>
+  {% if thesis.excerpt %}<p class="publication-card__summary">{{ thesis.excerpt | markdownify | strip_html }}</p>{% endif %}
+  <div class="publication-card__links" aria-label="Thesis resources">
+    {% if thesis.pdf_url %}<a href="{{ thesis.pdf_url | relative_url }}">PDF <span aria-hidden="true">↗</span></a>{% endif %}
+    <a href="{{ thesis.url | relative_url }}">Details <span aria-hidden="true">→</span></a>
+    {% if thesis.announcement_url %}<a href="{{ thesis.announcement_url | escape }}">Defense announcement <span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+</article>
