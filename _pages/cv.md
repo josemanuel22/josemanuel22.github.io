@@ -100,6 +100,9 @@ academic_service:
     description: "ICML, NeurIPS, AISTATS, TMLR and JOSS."
   - period: "2026"
     title: "ICML Gold Reviewer"
+  - period: "2026"
+    title: "Invited reviewer"
+    institution: "Advances in Statistical Modeling and Applications (Springer)"
 schools:
   - period: "3–8 Aug 2025"
     title: "MSML — Mathematical and Scientific Machine Learning Congress"
