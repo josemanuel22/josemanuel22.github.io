@@ -1,0 +1,21 @@
+{% assign cv_item = include.item %}
+<article class="cv-entry">
+  <div class="cv-entry__period">{{ cv_item.period | escape }}</div>
+  <div class="cv-entry__body">
+    <h3 class="cv-entry__title">{{ cv_item.title | escape }}</h3>
+    {% if cv_item.institution or cv_item.location %}
+      <p class="cv-entry__institution">{% if cv_item.institution %}{{ cv_item.institution | escape }}{% endif %}{% if cv_item.institution and cv_item.location %} &middot; {% endif %}{% if cv_item.location %}{{ cv_item.location | escape }}{% endif %}</p>
+    {% endif %}
+    {% if cv_item.description %}<p class="cv-entry__description">{{ cv_item.description | escape }}</p>{% endif %}
+    {% if cv_item.details %}
+      <ul class="cv-entry__details">
+        {% for detail in cv_item.details %}<li>{{ detail | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if cv_item.links %}
+      <div class="cv-entry__links">
+        {% for link in cv_item.links %}<a href="{{ link.url | relative_url }}">{{ link.label | escape }} <span aria-hidden="true">&rarr;</span></a>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</article>

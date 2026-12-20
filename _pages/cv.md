@@ -1,121 +1,222 @@
 ---
 layout: archive
-title: "CV"
+title: "Curriculum vitae"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
+education:
+  - period: "2023–2026"
+    title: "PhD in Pure and Applied Mathematics"
+    institution: "Universidad Carlos III de Madrid"
+    location: "Madrid, Spain"
+    description: "Thesis: Rank-Based Divergences for Implicit Generative Modeling. Developed rank-statistic methods for generative models, divergence estimation and distribution comparison."
+    details:
+      - "Successfully defended on 13 November 2026."
+    links:
+      - label: "Thesis defense"
+        url: "/talks/2026-11-13-phd-defense"
+  - period: "2020"
+    title: "Master’s degree in Mathematics and Applications"
+    institution: "Universidad Autónoma de Madrid"
+    location: "Madrid, Spain"
+    description: "Stochastic processes, advanced statistics, numerical methods and advanced partial differential equations. Master’s thesis on the mathematical foundations of image segmentation."
+    links:
+      - label: "Master’s thesis (PDF)"
+        url: "/files/TFM2020_07_07jmdefrutos.pdf"
+  - period: "2018"
+    title: "Double Bachelor’s degree in Mathematics and Computer Science"
+    institution: "Universidad Autónoma de Madrid"
+    location: "Madrid, Spain"
+    description: "Mathematics and computer science foundations; PDEs, numerical methods, statistics, AI and machine learning, algorithm analysis, C/C++, Java and Python. Bachelor’s thesis on geometric measure theory."
+    links:
+      - label: "Bachelor’s thesis (PDF)"
+        url: "/files/TFG_MAT.pdf"
+  - period: "2016"
+    title: "International exchange programme"
+    institution: "École Polytechnique"
+    location: "Paris, France"
+    description: "Mathematics, computer science and economics."
+experience:
+  - period: "2023–2026"
+    title: "Doctoral research in statistical machine learning"
+    institution: "Universidad Carlos III de Madrid"
+    location: "Madrid, Spain"
+    description: "Research on implicit generative models, rank statistics, two-sample tests, f-divergence approximation and density estimation."
+    details:
+      - "Machine Learning II teaching and tutoring (approximately 100 hours) and professional machine learning instruction at BBVA (approximately 75 hours)."
+      - "Python (PyTorch, JAX) and Julia (Flux)."
+    links:
+      - label: "Research publications"
+        url: "/publications/"
+      - label: "Teaching"
+        url: "/teaching/"
+  - period: "2020–2023"
+    title: "Full-stack software engineer"
+    institution: "Devo Inc."
+    description: "R&D engineer in the interactive search team, improving query processing and implementing mathematical operations for log management."
+    details:
+      - "JavaScript, Java 8, Node.js, Jest, Mocha, SQL and ANTLR4."
+  - period: "Summer 2019"
+    title: "Graduate research in soft computing"
+    institution: "Universidad de Cádiz"
+    location: "Cádiz, Spain"
+    description: "Reduced SQL databases using soft computing algorithms and concept lattices."
+  - period: "Summer 2018"
+    title: "CERN openlab internship"
+    institution: "CERN"
+    location: "Geneva, Switzerland"
+    description: "Designed and implemented a configuration management tool for the IT-CM-LCS group."
+    details:
+      - "Ruby, Python, Puppet, Ansible and Grafana."
+  - period: "Summer 2018"
+    title: "Severo Ochoa Introduction to Research programme"
+    institution: "Instituto de Ciencias Matemáticas (ICMAT)"
+    description: "Developed fluid dynamics algorithms using Dedalus and PyMPI."
+  - period: "2017–2018"
+    title: "Software engineer"
+    institution: "European Southern Observatory (ESO)"
+    location: "Antofagasta, Chile"
+    description: "Data engineering, observatory log infrastructure and anomaly detection for instrumental failures."
+    details:
+      - "Installed Datalab for observatory logs, storing 1 petabyte per day (Elasticsearch, Cassandra, KairosDB, Puppet)."
+      - "Deployed and managed ELK, Jupyter, Grafana and Kibana; set up reverse-proxy security architecture using Nginx."
+      - "Implemented anomaly detection algorithms (Pandas, TensorFlow) and accelerated data ingestion and ETL by a factor of 1,000 (Python 3, Bash)."
+      - "Data visualisation with Matplotlib, Bokeh and Plotly; advised on hardware acquisition with a €40,000 budget."
+research_stays:
+  - period: "Oct 2026"
+    title: "Research stay"
+    institution: "Inria Grenoble Rhône-Alpes / Laboratoire Jean Kuntzmann (LJK)"
+    location: "Grenoble, France"
+    description: "AIRSEA team, hosted by Clémentine Prieur and Olivier Zahm. Continued joint research on sliced and max-sliced Sobol indices and rank-based sensitivity analysis."
+  - period: "May–Jul 2026"
+    title: "Research stay"
+    institution: "Inria Grenoble Rhône-Alpes / Laboratoire Jean Kuntzmann (LJK)"
+    location: "Grenoble, France"
+    description: "AIRSEA team, hosted by Clémentine Prieur and Olivier Zahm. Research on sliced and max-sliced Sobol indices, rank-based sensitivity analysis and single-sample estimators."
+schools:
+  - period: "3–8 Aug 2025"
+    title: "MSML — Mathematical and Scientific Machine Learning Congress"
+    location: "Naples, Italy"
+    description: "Poster presentation; received a scholarship."
+  - period: "15–21 Jun 2025"
+    title: "EMS Summer School: Mathematical Modelling, Numerical Analysis and Scientific Computing"
+    location: "Kácov, Czech Republic"
+    description: "Poster presentation; received a full scholarship to attend."
+  - period: "1–7 Jun 2024"
+    title: "Nordic Probabilistic Machine Learning (ProbIA) Summer School"
+    location: "Copenhagen, Denmark"
+    description: "Poster presentation."
+  - period: "6–10 May 2024"
+    title: "Summer School on Bayesian Filtering"
+    location: "Edinburgh, Scotland"
+  - period: "12 Feb 2020"
+    title: "Hamburg School of Data Science 2020"
+    location: "Hamburg, Germany"
+    description: "Presented a personal data science project."
 ---
 
-{% include base_path %}
+<div class="academic-cv">
+  <div class="cv-overview">
+    <div class="cv-overview__identity">
+      <p class="cv-overview__name">{{ site.author.name | escape }}</p>
+      <p class="cv-overview__role">Mathematician and computer scientist · PhD in Pure and Applied Mathematics</p>
+    </div>
+    <a class="cv-download" href="{{ '/files/cv.pdf' | relative_url }}" download="José_Manuel_de_Frutos_CV.pdf">Download CV (PDF) <span aria-hidden="true">&darr;</span></a>
+  </div>
 
-General Information - [CV](/files/cv.pdf){: download="José_Manuel_de_Frutos_CV.pdf" }
-======
-* **Full Name:** José Manuel de Frutos  
-* **Languages:** Spanish, French, English  
-* **Technical stack:** Julia, Python, Java, SQL, JavaScript; Docker, Kubernetes, Spark, Git, CI/CD  
+  <dl class="cv-profile">
+    <div><dt>Languages</dt><dd>Spanish, French, English</dd></div>
+    <div><dt>Technical stack</dt><dd>Julia, Python, Java, SQL, JavaScript; Docker, Kubernetes, Spark, Git, CI/CD</dd></div>
+  </dl>
 
-Education
-======
-* **2023–2026 (expected):** Ph.D. in Pure and Applied Mathematics, University Carlos III de Madrid, Spain. Leveraged rank statistics to develop novel loss functions for generative machine learning models.
-* **2020:** Master’s degree, University Autónoma of Madrid, Madrid, Spain
-  * Stochastic processes and advanced statistics.
-  * Numerical methods and advanced PDEs.
-  * [Master's thesis](/files/TFM2020_07_07jmdefrutos.pdf) on the mathematical foundations of image segmentation.
-* **2018:** Double Bachelor in Mathematics and Computer Science, University Autónoma of Madrid, Madrid, Spain
-  * Foundations of mathematics and computer science.
-  * PDEs, numerical methods, statistics, AI/ML, algorithm analysis.
-  * C/C++, Java, Python.
-  * [Bachelor thesis](/files/TFG_MAT.pdf) on geometric measure theory.
-* **2016:** Internacional exchange program at École Polytechnique, Paris, France
-  * Focused on Mathematics, Computer Science, and Economics.
+  <nav class="cv-navigation" aria-label="CV sections">
+    <a href="#cv-education">Education</a>
+    <a href="#cv-experience">Experience</a>
+    <a href="#cv-research-stays">Research stays</a>
+    <a href="#cv-publications">Publications</a>
+    <a href="#cv-talks">Talks</a>
+    <a href="#cv-teaching">Teaching</a>
+    <a href="#cv-schools">Schools &amp; conferences</a>
+  </nav>
 
+  <section class="cv-section" aria-labelledby="cv-education">
+    <h2 class="cv-section__heading" id="cv-education">Education</h2>
+    <div class="cv-list">
+      {% for item in page.education %}
+        {% include cv-entry.html item=item %}
+      {% endfor %}
+    </div>
+  </section>
 
-Work experience
-======
-* **2023 - Present:** Ph.D. Researcher in Statistical Machine Learning  
-  * **Institution:** University Carlos III of Madrid, Madrid, Spain  
-  * **Research Focus:** Implicit generative models, rank-based methods, divergence estimation, and distribution comparison  
-  * **Research:** Development of rank-statistic methods for generative modelling, f-divergence approximation, and density estimation  
-    * **Technologies:** Rank statistics, two-sample tests, f-divergences, deep learning, generative models  
-    * **Teaching:** Teacher of the course Machine Learning II at Carlos III University (100h), Course Instructor BBVA for Machine Learning (75h).
-    * **Tools:** Python (PyTorch, JAX), Julia (Flux)  
+  <section class="cv-section" aria-labelledby="cv-experience">
+    <h2 class="cv-section__heading" id="cv-experience">Research &amp; professional experience</h2>
+    <div class="cv-list">
+      {% for item in page.experience %}
+        {% include cv-entry.html item=item %}
+      {% endfor %}
+    </div>
+  </section>
 
-* **2020 - 2023**: Full Stack Software Engineer at *Devo inc*
-  * R&D Software Engineer. Interactive searches team for logs management.
-  * Performed and improved handling of queries.
-  * **Implemented new mathematical operations for logs management:**
-    * JavaScript, Java8, Nodejs, Jest, Mocha, SQL, ANTLR4.
-* **Summer 2019:** Graduate Research on Soft Computing at *University of Cádiz, Cádiz, Spain*
-  * Reduced SQL databases using soft computing algorithms and concept lattices.
-* **Summer 2018:** CERN Openlab Internship at *CERN, Geneva, Switzerland*
-  * Designed and implemented a new configuration management tool for the IT-CM-LCS group.
-  * Ruby, Python, Puppet, Ansible, Grafana.
-* **Summer 2018:** Severo Ochoa aid program – Introduction to Research at *Instituto de Ciencias Matemáticas (ICMAT)*
-  * Developed fluid dynamics algorithms using Dedalus and PyMPI.
-* **2017 - 2018:** Software Engineer at *European Southern Observatory, Antofagasta, Chile*
-  * Installed Datalab for Observatory Logs, storing 1 petabyte per day (Elasticsearch, Cassandra, KairosDB, Puppet).
-  * Installed and managed Data Analytic tools (ELK, Jupyter, Grafana, Kibana).
-  * Set up a Reverse-Proxy security architecture using Nginx.
-  * Coded anomaly detection algorithms for instrumental failures (Pandas, TensorFlow).
-  * Performed data ingestion, extraction, and load (ETL) boosted by 1000x (Python3, Bash).
-  * Data visualization using Matplotlib, Bokeh, Plotly.
-  * Provided advice on new hardware acquisition with a budget of 40K Euros.
+  <section class="cv-section" aria-labelledby="cv-research-stays">
+    <h2 class="cv-section__heading" id="cv-research-stays">Research stays</h2>
+    <div class="cv-list">
+      {% for item in page.research_stays %}
+        {% include cv-entry.html item=item %}
+      {% endfor %}
+    </div>
+  </section>
 
-Research Stays
-======
-* **May–July 2026:** Research stay at **Inria Grenoble Rhône-Alpes / Laboratoire Jean Kuntzmann (LJK)**, Grenoble, France  
-  * AIRSEA team, hosted by Clémentine Prieur and Olivier Zahm.  
-  * Research on sliced and max-sliced Sobol indices, rank-based sensitivity analysis, and single-sample estimators.
-* **October 2026:** Planned research stay at **Inria Grenoble Rhône-Alpes / Laboratoire Jean Kuntzmann (LJK)**, Grenoble, France  
-  * AIRSEA team, hosted by Clémentine Prieur and Olivier Zahm.  
-  * Continuation of the joint research on sliced and max-sliced Sobol indices and rank-based sensitivity analysis.
-  
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
+  {% assign publications = site.publications | sort: 'date' | reverse %}
+  <section class="cv-section" aria-labelledby="cv-publications">
+    <div class="cv-section__header">
+      <h2 class="cv-section__heading" id="cv-publications">Publications</h2>
+      <a href="{{ '/publications/' | relative_url }}">Publication details <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="cv-list">
+      {% for paper in publications %}
+        {% include cv-collection-entry.html item=paper kind='publication' %}
+      {% endfor %}
+    </div>
+  </section>
 
-Summer Schools & Others
-======
+  {% assign talks = site.talks | sort: 'date' | reverse %}
+  <section class="cv-section" aria-labelledby="cv-talks">
+    <div class="cv-section__header">
+      <h2 class="cv-section__heading" id="cv-talks">Talks &amp; presentations</h2>
+      <a href="{{ '/talks/' | relative_url }}">Talk details <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="cv-list">
+      {% for talk in talks %}
+        {% include cv-collection-entry.html item=talk kind='talk' %}
+      {% endfor %}
+    </div>
+  </section>
 
-- **MSML – Mathematical and Scientific Machine Learning Congress**  
-  *Naples, Italy*  
-  **Dates:** 03/08/2025–08/08/2025  
-  **Role:** Presented poster; received scholarship
+  {% assign courses = site.teaching | sort: 'date' | reverse %}
+  <section class="cv-section" aria-labelledby="cv-teaching">
+    <div class="cv-section__header">
+      <h2 class="cv-section__heading" id="cv-teaching">Teaching</h2>
+      <a href="{{ '/teaching/' | relative_url }}">Teaching details <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="cv-list">
+      {% for course in courses %}
+        {% include cv-collection-entry.html item=course kind='teaching' %}
+      {% endfor %}
+    </div>
+  </section>
 
-- **EMS Summer School: Mathematical Modelling, Numerical Analysis, and Scientific Computing**  
-  *Kácov, Czech Republic*  
-  **Dates:** 15/06/2025–21/06/2025  
-  **Role:** Presented poster; received a full scholarship to attend the school
+  <section class="cv-section" aria-labelledby="cv-schools">
+    <h2 class="cv-section__heading" id="cv-schools">Summer schools &amp; other events</h2>
+    <div class="cv-list">
+      {% for item in page.schools %}
+        {% include cv-entry.html item=item %}
+      {% endfor %}
+    </div>
+  </section>
 
-- **Summer School on Bayesian Filtering**  
-  *Edinburgh, Scotland*  
-  **Dates:** 06/05/2024–10/05/2024
-
-- **Nordic Probabilistic Machine Learning (ProbIA) Summer School**  
-  *Copenhagen, Denmark*  
-  **Dates:** 01/06/2024–07/06/2024  
-  **Role:** Presented poster
-
-- **Hamburg School of Data Science 2020**  
-  *Hamburg, Germany*  
-  **Date:** 12/02/2020  
-  **Role:** Presented personal data science project
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Other Interests
-======
-* **Hobbies:** Basketball, travel, reading good books!
+  <section class="cv-section" aria-labelledby="cv-interests">
+    <h2 class="cv-section__heading" id="cv-interests">Other interests</h2>
+    <p class="cv-interests">Basketball, travel and reading good books!</p>
+  </section>
+</div>
