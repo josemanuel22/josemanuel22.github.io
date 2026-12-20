@@ -12,7 +12,8 @@ education:
     location: "Madrid, Spain"
     description: "Thesis: Rank-Based Divergences for Implicit Generative Modeling. Developed rank-statistic methods for generative models, divergence estimation and distribution comparison."
     details:
-      - "Successfully defended on 13 November 2026."
+      - "Supervisors: Joaquín Míguez Arenas and Manuel Alberto Vázquez López."
+      - "Successfully defended on 13 November 2026; awarded Cum Laude and the International Doctorate distinction."
     links:
       - label: "PhD thesis"
         url: "/files/phd-rank-based-divergences.html"
@@ -156,6 +157,10 @@ schools:
     links:
       - label: "Presentation"
         url: "/talks/2018-universcience-young-francophone-scientific-talents"
+  - period: "2017 & 2018"
+    title: "JAE School of Mathematics"
+    institution: "Instituto de Ciencias Matemáticas (ICMAT)"
+    location: "Madrid, Spain"
 ---
 
 <div class="academic-cv">
@@ -168,7 +173,7 @@ schools:
   </div>
 
   <dl class="cv-profile">
-    <div><dt>Languages</dt><dd>Spanish, French, English</dd></div>
+    <div><dt>Languages</dt><dd>Spanish, French, English (C1; TOEFL iBT: 101/120)</dd></div>
     <div><dt>Technical stack</dt><dd>Julia, Python, Java, SQL, JavaScript; Docker, Kubernetes, Spark, Git, CI/CD</dd></div>
   </dl>
 

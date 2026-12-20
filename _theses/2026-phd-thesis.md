@@ -18,7 +18,7 @@ keywords:
   - Density estimation
 ---
 
-Successfully defended on 13 November 2026 in the PhD programme in Pure and Applied Mathematics.
+Successfully defended on 13 November 2026 in the PhD programme in Pure and Applied Mathematics. Awarded **Cum Laude** and the **International Doctorate distinction** (*Mención Internacional*).
 
 The dissertation studies how to compare probability distributions using samples rather than explicit density evaluations. It develops the Invariant Statistical Loss (ISL) and extensions to multivariate and heavy-tailed distributions, investigates a dual formulation connected to Bernstein polynomial approximation for density estimation, and studies rank-based approximations of f-divergences, with applications to generative modeling and particle transport.
 
