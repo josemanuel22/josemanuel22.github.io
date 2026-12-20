@@ -21,7 +21,7 @@
       {% if cv_item.authors %}
         <p class="cv-entry__description cv-entry__authors">{% for writer in cv_item.authors %}{% if writer == site.author.name %}<strong>{{ writer | escape }}</strong>{% else %}{{ writer | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
       {% endif %}
-      {% if cv_item.venue %}<p class="cv-entry__institution">{{ cv_item.venue | escape }}</p>{% endif %}
+      {% if cv_item.venue %}<p class="cv-entry__institution">{{ cv_item.venue | escape }}{% if cv_item.publication_status %} &middot; <strong>{{ cv_item.publication_status | escape }}</strong>{% endif %}</p>{% endif %}
       {% unless cv_item.authors %}
         {% if cv_item.citation %}<p class="cv-entry__description">{{ cv_item.citation }}</p>{% endif %}
       {% endunless %}

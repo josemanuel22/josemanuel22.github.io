@@ -1,6 +1,8 @@
 {% assign pub = include.paper %}
 {% assign label = pub.venue %}
-{% if pub.venue contains 'International Conference on Machine Learning' %}
+{% if pub.category == 'books' %}
+  {% assign label = 'Book chapter' %}
+{% elsif pub.venue contains 'International Conference on Machine Learning' %}
   {% assign label = 'ICML' %}
 {% elsif pub.venue contains 'Journal of Machine Learning Research' %}
   {% assign label = 'JMLR' %}
@@ -18,6 +20,7 @@
     {% for writer in pub.authors %}{% if writer == site.author.name %}<strong>{{ writer | escape }}</strong>{% else %}{{ writer | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
   </p>
   {% endif %}
+  {% if pub.category == 'books' %}<p class="publication-card__authors">{{ pub.venue | escape }}{% if pub.publication_status %} &middot; <strong>{{ pub.publication_status | escape }}</strong>{% endif %}</p>{% endif %}
   {% if pub.excerpt %}<p class="publication-card__summary" itemprop="description">{{ pub.excerpt | markdownify | strip_html }}</p>{% endif %}
   <div class="publication-card__links" aria-label="Publication resources">
     {% if pub.paperurl %}<a href="{{ pub.paperurl }}">PDF <span aria-hidden="true">↗</span></a>{% endif %}

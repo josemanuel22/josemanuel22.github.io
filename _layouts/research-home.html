@@ -23,10 +23,11 @@ layout: default
     <div class="alt-topics">
       <h2>Research interests</h2>
       <ul>
-        <li>Rank statistics</li>
-        <li>Generative models</li>
-        <li>Distribution comparison</li>
-        <li>Density estimation</li>
+        <li>Rank statistics and nonparametric inference</li>
+        <li>Statistical machine learning</li>
+        <li>Generative modeling</li>
+        <li>Sensitivity analysis and uncertainty quantification</li>
+        <li>High-dimensional distribution comparison</li>
       </ul>
     </div>
   </aside>
@@ -44,7 +45,7 @@ layout: default
         <h2 id="selected-heading">Selected publications</h2>
         <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
       </div>
-      {% assign papers = site.publications | sort: 'date' | reverse %}
+      {% assign papers = site.publications | where_exp: "paper", "paper.selected != false" | sort: 'date' | reverse %}
       <div class="publication-grid">
         {% for paper in papers limit:4 %}
           {% include publication-card.html paper=paper heading_level=3 %}
