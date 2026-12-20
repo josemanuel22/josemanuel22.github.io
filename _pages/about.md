@@ -13,6 +13,8 @@ academic_service:
 research_software:
   contributions: "Open-source contributor to Julia, FluxML, JuliaStats and JuliaPOMDP."
 updates:
+  - date: "2027"
+    text: "Forthcoming book chapter with Nirian Martín: Cumulative φ-Divergences for Ordinal Multinomial Data and Rank Histograms, accepted for Advances in Statistical Modeling and Applications (Springer)."
   - date: "Nov 2026"
     text: "I successfully defended my PhD thesis, 'Rank-Based Divergences for Implicit Generative Modeling', at Universidad Carlos III de Madrid."
     url: /talks/2026-11-13-phd-defense

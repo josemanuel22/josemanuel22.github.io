@@ -62,7 +62,7 @@ layout: default
         <h2 id="news-heading">News</h2>
         <ul class="alt-news">
           {% for update in page.updates %}
-            <li><span class="alt-news-date">{{ update.date }}</span><a href="{{ update.url | relative_url }}">{{ update.text | escape }}</a></li>
+            <li><span class="alt-news-date">{{ update.date }}</span>{% if update.url %}<a href="{{ update.url | relative_url }}">{{ update.text | escape }}</a>{% else %}<span>{{ update.text | escape }}</span>{% endif %}</li>
           {% endfor %}
         </ul>
       </section>
