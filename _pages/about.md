@@ -8,6 +8,9 @@ redirect_from:
   - /about.html
 summary: "I study statistical machine learning, implicit generative models, and mathematical methods for comparing probability distributions."
 updates:
+  - date: "Nov 2026"
+    text: "I successfully defended my PhD thesis, 'Rank-Based Divergences for Implicit Generative Modeling', at Universidad Carlos III de Madrid."
+    url: /talks/2026-11-13-phd-defense
   - date: "2026"
     text: "Approximating f-Divergences with Rank Statistics accepted at ICML."
     url: /publication/2026-01-25-rank_f-div
