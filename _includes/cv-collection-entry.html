@@ -25,9 +25,10 @@
       {% unless cv_item.authors %}
         {% if cv_item.citation %}<p class="cv-entry__description">{{ cv_item.citation }}</p>{% endif %}
       {% endunless %}
-      {% if cv_item.paperurl or cv_item.codeurl %}
+      {% if cv_item.paperurl or cv_item.codeurl or cv_item.doi %}
         <div class="cv-entry__links">
           {% if cv_item.paperurl %}<a href="{{ cv_item.paperurl | escape }}">Paper</a>{% endif %}
+          {% if cv_item.doi %}<a href="https://doi.org/{{ cv_item.doi | escape }}">DOI</a>{% endif %}
           {% if cv_item.codeurl %}<a href="{{ cv_item.codeurl | escape }}">Code</a>{% endif %}
         </div>
       {% endif %}
