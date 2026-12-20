@@ -5,6 +5,7 @@ type: "Student supervision"
 permalink: /teaching/2026-bachelor-thesis-supervision
 venue: "University Carlos III of Madrid, Spain"
 date: 2026-01-01
+teaching_period: "2026"
 location: "Madrid, Spain"
 ---
 

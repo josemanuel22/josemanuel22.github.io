@@ -3,37 +3,39 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
+teaching_sections:
+  - title: "University teaching"
+    type: "Undergraduate course"
+  - title: "Professional training"
+    type: "Corporate training"
+  - title: "Student supervision"
+    type: "Student supervision"
 ---
 
-{% include base_path %}
-
-<p>
-My teaching experience spans university-level machine learning, statistics and mathematics,
-as well as professional training in machine learning. I have taught in both English and Spanish,
-and have experience with classroom teaching, tutoring and student supervision.
+<p class="teaching-intro">
+  My teaching experience spans university-level machine learning, statistics and mathematics,
+  as well as professional training in machine learning. I have taught in both English and Spanish,
+  and have experience with classroom teaching, tutoring and student supervision.
 </p>
 
-<h2>University teaching</h2>
-{% for post in site.teaching reversed %}
-  {% if post.type == "Undergraduate course" %}
-    {% include archive-single.html %}
-  {% endif %}
-{% endfor %}
+<div class="teaching-by-category">
+  {% assign courses = site.teaching | reverse %}
+  {% for category in page.teaching_sections %}
+    {% assign category_courses = courses | where: 'type', category.type %}
+    {% if category_courses.size > 0 %}
+      <section class="teaching-section" aria-labelledby="teaching-category-{{ forloop.index }}">
+        <h2 class="teaching-section__heading" id="teaching-category-{{ forloop.index }}">{{ category.title }}</h2>
+        <div class="teaching-list">
+          {% for course in category_courses %}
+            {% include teaching-entry.html course=course %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
 
-<h2>Professional training</h2>
-{% for post in site.teaching reversed %}
-  {% if post.type == "Corporate training" %}
-    {% include archive-single.html %}
-  {% endif %}
-{% endfor %}
-
-<h2>Student supervision</h2>
-{% for post in site.teaching reversed %}
-  {% if post.type == "Student supervision" %}
-    {% include archive-single.html %}
-  {% endif %}
-{% endfor %}
-
-<h2>Basketball coaching</h2>
-
-<p>Beyond academic teaching, I am also very happy to coach <strong>Piratas Estudiantes Leganés</strong>!</p>
+  <section class="teaching-section" aria-labelledby="basketball-coaching">
+    <h2 class="teaching-section__heading" id="basketball-coaching">Basketball coaching</h2>
+    <p class="teaching-coaching">Beyond academic teaching, I am also very happy to coach <strong>Piratas Estudiantes Leganés</strong>!</p>
+  </section>
+</div>
