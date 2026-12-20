@@ -23,6 +23,8 @@ education:
     institution: "Universidad Autónoma de Madrid"
     location: "Madrid, Spain"
     description: "Stochastic processes, advanced statistics, numerical methods and advanced partial differential equations. Master’s thesis on the mathematical foundations of image segmentation."
+    details:
+      - "Awarded the UAM master's tuition scholarship in 2018."
     links:
       - label: "Master’s thesis"
         url: "/files/tfm-mumford-shah.html"
@@ -80,10 +82,13 @@ experience:
     description: "Designed and implemented a configuration management tool for the IT-CM-LCS group."
     details:
       - "Ruby, Python, Puppet, Ansible and Grafana."
+    links:
+      - label: "Technical report"
+        url: "/publication/2018-parallel-task-execution"
   - period: "Summer 2018"
-    title: "Severo Ochoa Introduction to Research programme"
+    title: "Severo Ochoa Introduction to Research grant"
     institution: "Instituto de Ciencias Matemáticas (ICMAT)"
-    description: "Developed fluid dynamics algorithms using Dedalus and PyMPI."
+    description: "Awarded a Severo Ochoa grant for research at ICMAT; developed fluid dynamics algorithms using Dedalus and PyMPI."
   - period: "2017–2018"
     title: "Software engineer"
     institution: "European Southern Observatory (ESO)"
@@ -149,6 +154,14 @@ schools:
     title: "Hamburg School of Data Science 2020"
     location: "Hamburg, Germany"
     description: "Presented a personal data science project."
+  - period: "2018"
+    title: "Semaine des jeunes talents scientifiques francophones"
+    institution: "Universcience"
+    location: "Paris, France"
+    description: "Received a full scholarship to participate and gave a scientific presentation."
+    links:
+      - label: "Presentation"
+        url: "/talks/2018-universcience-young-francophone-scientific-talents"
 ---
 
 <div class="academic-cv">

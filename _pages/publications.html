@@ -8,7 +8,7 @@ author_profile: true
   <p class="publication-intro">Find the complete bibliographic record on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
 {% endif %}
 
-{% assign papers = site.publications | sort: 'date' | reverse %}
+{% assign papers = site.publications | where_exp: "paper", "paper.category != 'technical_reports'" | sort: 'date' | reverse %}
 {%- capture year_keys -%}
   {%- for paper in papers -%}
     {%- assign date_year = paper.date | date: '%Y' | default: '0000' -%}
@@ -33,6 +33,18 @@ author_profile: true
       </div>
     </section>
   {% endfor %}
+
+  {% assign reports = site.publications | where: 'category', 'technical_reports' | sort: 'date' | reverse %}
+  {% if reports.size > 0 %}
+    <section class="publication-year" aria-labelledby="technical-reports-heading" id="technical-reports">
+      <h2 class="publication-year__heading" id="technical-reports-heading">Technical reports</h2>
+      <div class="publication-grid">
+        {% for report in reports %}
+          {% include publication-card.html paper=report heading_level=3 %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 
   {% assign theses = site.theses | sort: 'thesis_year' | reverse %}
   {% if theses.size > 0 %}
