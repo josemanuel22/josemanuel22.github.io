@@ -7,8 +7,6 @@ redirect_from:
   - /about/
   - /about.html
 summary: "I study statistical machine learning, implicit generative models, and mathematical methods for comparing probability distributions."
-research_software:
-  contributions: "Open-source contributor to Julia, FluxML, JuliaStats and JuliaPOMDP."
 updates:
   - date: "2027"
     text: "Forthcoming book chapter with Nirian Martín: Cumulative φ-Divergences for Ordinal Multinomial Data and Rank Histograms, accepted for Advances in Statistical Modeling and Applications (Springer)."

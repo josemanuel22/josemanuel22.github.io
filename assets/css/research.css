@@ -732,21 +732,3 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--research-accent
   .cv-section__heading { break-after: avoid; }
 }
 
-/* Compact research software note on the homepage. */
-.research-home .alt-contributions {
-  margin-top: 30px;
-  padding-top: 23px;
-  border-top: 1px solid var(--research-rule);
-}
-.research-home .alt-contributions h2 {
-  font: 400 23px/1.2 var(--research-serif);
-  letter-spacing: -.025em;
-  margin: 0 0 8px;
-}
-.research-home .alt-contributions p {
-  margin: 0 0 5px;
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--research-muted);
-  overflow-wrap: break-word;
-}

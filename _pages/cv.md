@@ -103,6 +103,10 @@ academic_service:
   - period: "2026"
     title: "Invited reviewer"
     institution: "Advances in Statistical Modeling and Applications (Springer)"
+research_software:
+  - period: "Open source"
+    title: "Contributor to the Julia ecosystem"
+    description: "Julia, FluxML, JuliaStats and JuliaPOMDP."
 schools:
   - period: "3–8 Aug 2025"
     title: "MSML — Mathematical and Scientific Machine Learning Congress"
@@ -147,6 +151,7 @@ schools:
     <a href="#cv-talks">Talks</a>
     <a href="#cv-teaching">Teaching</a>
     <a href="#cv-academic-service">Academic service</a>
+    <a href="#cv-research-software">Research software</a>
     <a href="#cv-schools">Schools &amp; conferences</a>
   </nav>
 
@@ -220,6 +225,15 @@ schools:
     <h2 class="cv-section__heading" id="cv-academic-service">Academic service</h2>
     <div class="cv-list">
       {% for item in page.academic_service %}
+        {% include cv-entry.html item=item %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="cv-section" aria-labelledby="cv-research-software">
+    <h2 class="cv-section__heading" id="cv-research-software">Research software</h2>
+    <div class="cv-list">
+      {% for item in page.research_software %}
         {% include cv-entry.html item=item %}
       {% endfor %}
     </div>
