@@ -45,6 +45,7 @@ experience:
     description: "Research on implicit generative models, rank statistics, two-sample tests, f-divergence approximation and density estimation."
     details:
       - "Machine Learning II teaching and tutoring (approximately 100 hours) and professional machine learning instruction at BBVA (approximately 75 hours)."
+      - "Research supported by the U.S. Office of Naval Research (ONR)."
       - "Python (PyTorch, JAX) and Julia (Flux)."
     links:
       - label: "Research publications"
@@ -62,6 +63,10 @@ experience:
     institution: "Universidad de Cádiz"
     location: "Cádiz, Spain"
     description: "Reduced SQL databases using soft computing algorithms and concept lattices."
+  - period: "Nov 2018–May 2019"
+    title: "Research in algebraic computing"
+    institution: "Institut de Robòtica i Informàtica Industrial (CSIC–UPC)"
+    description: "Symmetry detection and symmetry breaking in constraint satisfaction problems, including C++ implementations of the Schreier–Sims algorithm."
   - period: "Summer 2018"
     title: "CERN openlab internship"
     institution: "CERN"
@@ -94,7 +99,18 @@ research_stays:
     institution: "Inria Grenoble Rhône-Alpes / Laboratoire Jean Kuntzmann (LJK)"
     location: "Grenoble, France"
     description: "AIRSEA team, hosted by Clémentine Prieur and Olivier Zahm. Research on sliced and max-sliced Sobol indices, rank-based sensitivity analysis and single-sample estimators."
+teaching_recognition:
+  - period: "2026"
+    title: "Teaching Excellence Recognition"
+    institution: "Universidad Carlos III de Madrid"
+    description: "For Machine Learning II in the 2025–2026 academic year."
+    links:
+      - label: "Recognition letter (PDF)"
+        url: "/files/Carta_Felicitacion_2025_1.pdf"
 academic_service:
+  - period: "2027"
+    title: "Program Committee Member"
+    institution: "AAAI Conference on Artificial Intelligence (AAAI)"
   - period: "Peer review"
     title: "Conference and journal reviewer"
     description: "ICML, NeurIPS, AISTATS, TMLR and JOSS."
@@ -217,6 +233,9 @@ schools:
     <div class="cv-list">
       {% for course in courses %}
         {% include cv-collection-entry.html item=course kind='teaching' %}
+      {% endfor %}
+      {% for item in page.teaching_recognition %}
+        {% include cv-entry.html item=item %}
       {% endfor %}
     </div>
   </section>

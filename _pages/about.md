@@ -10,6 +10,7 @@ summary: "I study statistical machine learning, implicit generative models, and 
 updates:
   - date: "2027"
     text: "Forthcoming book chapter with Nirian Martín: Cumulative φ-Divergences for Ordinal Multinomial Data and Rank Histograms, accepted for Advances in Statistical Modeling and Applications (Springer)."
+    url: /publication/2027-cumulative-phi-divergences
   - date: "Nov 2026"
     text: "I successfully defended my PhD thesis, 'Rank-Based Divergences for Implicit Generative Modeling', at Universidad Carlos III de Madrid."
     url: /talks/2026-11-13-phd-defense
@@ -29,6 +30,6 @@ updates:
 
 I work on the mathematical and statistical foundations of machine learning, with a particular emphasis on rank-statistic methods for approximating *f*-divergences, robust training of implicit generative models, and density estimation for neural implicit samplers.
 
-I am also interested in sliced divergences, high-dimensional distribution comparison, and their connections to optimal transport.
+I am also interested in sliced divergences, high-dimensional distribution comparison, sensitivity analysis, uncertainty quantification, and connections to optimal transport.
 
 Before my doctoral research at Universidad Carlos III de Madrid, I worked as a software engineer at Devo (Loxcope) and as a data engineer at ESO. I am a CERN Openlab alumnus.
