@@ -119,7 +119,7 @@ academic_service:
     institution: "AAAI Conference on Artificial Intelligence (AAAI)"
   - period: "Peer review"
     title: "Conference and journal reviewer"
-    description: "ICML, NeurIPS, AISTATS, TMLR and JOSS."
+    description: "ICML, NeurIPS, AISTATS, Probabilistic Numerics (ProbNum), TMLR and JOSS."
   - period: "2026"
     title: "ICML Gold Reviewer"
   - period: "2026"
