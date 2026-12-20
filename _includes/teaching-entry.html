@@ -1,0 +1,21 @@
+{% assign course = include.course %}
+{% assign period = course.teaching_period | default: '' %}
+{% assign heading = course.title %}
+{% if period != '' %}
+  {% capture period_suffix %} ({{ period }}){% endcapture %}
+  {% assign heading = heading | remove: period_suffix %}
+{% elsif course.date %}
+  {% assign period = course.date | date: '%Y' %}
+{% endif %}
+<article class="teaching-entry">
+  <div class="teaching-entry__period">
+    {% if period != '' %}<span>{{ period | escape }}</span>{% endif %}
+  </div>
+  <div class="teaching-entry__content">
+    <h3 class="teaching-entry__title"><a href="{{ course.url | relative_url }}">{{ heading | escape }}</a></h3>
+    {% if course.venue %}<p class="teaching-entry__venue">{{ course.venue | escape }}</p>{% endif %}
+    {% if course.content %}
+      <div class="teaching-entry__description">{{ course.content | markdownify }}</div>
+    {% endif %}
+  </div>
+</article>
