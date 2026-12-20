@@ -9,6 +9,7 @@ tags:
  - Rank-statistics
  - F-divergences
  - Machine-learning
+archive_summary: "How rank statistics, discriminator-free objectives and convex divergences provide alternatives to adversarial training for implicit generative models."
 ---
 Generative adversarial networks (GANs) are one of the most influential ways to train **implicit generative models**: models that can generate samples but do not necessarily provide a tractable likelihood. Their central idea is elegant. A generator learns to produce samples while a discriminator learns to distinguish generated data from real data.
 
