@@ -119,17 +119,11 @@ teaching_recognition:
       - label: "Recognition letter (PDF)"
         url: "/files/Carta_Felicitacion_2025_1.pdf"
 academic_service:
-  - period: "2027"
-    title: "Program Committee Member"
-    institution: "AAAI Conference on Artificial Intelligence (AAAI)"
   - period: "Peer review"
     title: "Conference and journal reviewer"
-    description: "ICML, NeurIPS, AISTATS, Probabilistic Numerics (ProbNum), TMLR and JOSS."
+    description: "ICML, NeurIPS, AISTATS, AAAI (Program Committee, 2027), Probabilistic Numerics (ProbNum), TMLR, JOSS and Advances in Statistical Modeling and Applications (Springer; invited reviewer)."
   - period: "2026"
     title: "ICML Gold Reviewer"
-  - period: "2026"
-    title: "Invited reviewer"
-    institution: "Advances in Statistical Modeling and Applications (Springer)"
 research_software:
   - period: "Open source"
     title: "Contributor to the Julia ecosystem"
