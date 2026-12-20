@@ -732,16 +732,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--research-accent
   .cv-section__heading { break-after: avoid; }
 }
 
-/* Compact service and software notes on the research homepage. */
+/* Compact research software note on the homepage. */
 .research-home .alt-contributions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 28px;
   margin-top: 30px;
   padding-top: 23px;
   border-top: 1px solid var(--research-rule);
 }
-.research-home .alt-contributions section { min-width: 0; }
 .research-home .alt-contributions h2 {
   font: 400 23px/1.2 var(--research-serif);
   letter-spacing: -.025em;
@@ -753,8 +749,4 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--research-accent
   line-height: 1.65;
   color: var(--research-muted);
   overflow-wrap: break-word;
-}
-.research-home .alt-contributions .alt-recognition { color: var(--research-accent); }
-@media (max-width: 620px) {
-  .research-home .alt-contributions { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }

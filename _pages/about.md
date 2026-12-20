@@ -7,9 +7,6 @@ redirect_from:
   - /about/
   - /about.html
 summary: "I study statistical machine learning, implicit generative models, and mathematical methods for comparing probability distributions."
-academic_service:
-  reviewers: "ICML, NeurIPS, AISTATS, TMLR and JOSS"
-  recognition: "ICML 2026 Gold Reviewer"
 research_software:
   contributions: "Open-source contributor to Julia, FluxML, JuliaStats and JuliaPOMDP."
 updates:
