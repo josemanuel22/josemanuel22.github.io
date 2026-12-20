@@ -1,0 +1,42 @@
+{% assign cv_item = include.item %}
+{% assign cv_title = cv_item.title %}
+{% assign cv_period = cv_item.date | date: '%Y' %}
+{% case include.kind %}
+  {% when 'publication' %}
+    {% assign cv_period = cv_item.publication_year | default: cv_period %}
+  {% when 'talk' %}
+    {% assign cv_period = cv_item.date | date: '%d %b %Y' %}
+  {% when 'teaching' %}
+    {% assign cv_period = cv_item.teaching_period | default: cv_period %}
+    {% if cv_item.teaching_period %}
+      {% capture cv_suffix %} ({{ cv_item.teaching_period }}){% endcapture %}
+      {% assign cv_title = cv_title | remove: cv_suffix %}
+    {% endif %}
+{% endcase %}
+<article class="cv-entry cv-entry--compact">
+  <div class="cv-entry__period">{{ cv_period | escape }}</div>
+  <div class="cv-entry__body">
+    <h3 class="cv-entry__title"><a href="{{ cv_item.url | relative_url }}">{{ cv_title | escape }}</a></h3>
+    {% if include.kind == 'publication' %}
+      {% if cv_item.authors %}
+        <p class="cv-entry__description cv-entry__authors">{% for writer in cv_item.authors %}{% if writer == site.author.name %}<strong>{{ writer | escape }}</strong>{% else %}{{ writer | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      {% endif %}
+      {% if cv_item.venue %}<p class="cv-entry__institution">{{ cv_item.venue | escape }}</p>{% endif %}
+      {% unless cv_item.authors %}
+        {% if cv_item.citation %}<p class="cv-entry__description">{{ cv_item.citation }}</p>{% endif %}
+      {% endunless %}
+      {% if cv_item.paperurl or cv_item.codeurl %}
+        <div class="cv-entry__links">
+          {% if cv_item.paperurl %}<a href="{{ cv_item.paperurl | escape }}">Paper</a>{% endif %}
+          {% if cv_item.codeurl %}<a href="{{ cv_item.codeurl | escape }}">Code</a>{% endif %}
+        </div>
+      {% endif %}
+    {% else %}
+      {% if cv_item.type or cv_item.venue or cv_item.location %}
+        <p class="cv-entry__institution">
+          {% if cv_item.type %}{{ cv_item.type | escape }}{% endif %}{% if cv_item.type and cv_item.venue %} &middot; {% endif %}{% if cv_item.venue %}{{ cv_item.venue | escape }}{% endif %}{% if cv_item.location %}{% unless cv_item.venue contains cv_item.location %}{% if cv_item.type or cv_item.venue %} &middot; {% endif %}{{ cv_item.location | escape }}{% endunless %}{% endif %}
+        </p>
+      {% endif %}
+    {% endif %}
+  </div>
+</article>
