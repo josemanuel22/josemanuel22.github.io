@@ -1,0 +1,34 @@
+{% assign blog_post = include.post %}
+{% assign blog_url = blog_post.url | relative_url %}
+{% assign article_url = blog_post.link | default: blog_url %}
+{% assign blog_summary = blog_post.archive_summary | default: blog_post.description %}
+{% unless blog_summary %}
+  {% assign blog_summary = blog_post.excerpt | markdownify | strip_html | strip_newlines | strip | truncate: 220 %}
+{% endunless %}
+
+<article class="blog-entry{% if include.featured %} blog-entry--latest{% endif %}">
+  <div class="blog-entry__meta">
+    <time datetime="{{ blog_post.date | date: '%Y-%m-%d' }}">{{ blog_post.date | date: '%d %b' }}</time>
+    {% if blog_post.read_time %}
+      {% capture blog_read_time %}{% include read-time.html %}{% endcapture %}
+      <span class="blog-entry__reading">{{ blog_read_time | strip }}</span>
+    {% endif %}
+  </div>
+  <div class="blog-entry__content">
+    <h3 class="blog-entry__title"><a href="{{ article_url | escape }}">{{ blog_post.title | escape }}</a></h3>
+    {% if blog_summary and blog_summary != '' %}
+      <p class="blog-entry__summary">{{ blog_summary | strip_html | escape }}</p>
+    {% endif %}
+    {% if blog_post.tags.size > 0 %}
+      <ul class="blog-entry__topics" aria-label="Topics">
+        {% for tag in blog_post.tags %}
+          <li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="blog-entry__links">
+      <a href="{{ article_url | escape }}" aria-label="Read article: {{ blog_post.title | escape }}">Read article <span aria-hidden="true">&rarr;</span></a>
+      {% if blog_post.link %}<a href="{{ blog_url }}">Permalink</a>{% endif %}
+    </div>
+  </div>
+</article>
