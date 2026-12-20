@@ -214,6 +214,9 @@ collections:
   publications:
     output: true
     permalink: /:collection/:path/
+  theses:
+    output: true
+    permalink: /:collection/:path/
   portfolio:
     output: false
     permalink: /:collection/:path/
@@ -259,6 +262,13 @@ defaults:
       author_profile: true
       share: true
       comments: true
+  # _theses
+  - scope:
+      path: ""
+      type: theses
+    values:
+      layout: thesis
+      author_profile: true
   # _talks
   - scope:
       path: ""

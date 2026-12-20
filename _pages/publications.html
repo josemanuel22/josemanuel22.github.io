@@ -33,4 +33,16 @@ author_profile: true
       </div>
     </section>
   {% endfor %}
+
+  {% assign theses = site.theses | sort: 'thesis_year' | reverse %}
+  {% if theses.size > 0 %}
+    <section class="publication-year" aria-labelledby="theses-heading" id="theses">
+      <h2 class="publication-year__heading" id="theses-heading">Theses</h2>
+      <div class="publication-grid">
+        {% for thesis in theses %}
+          {% include thesis-entry.html thesis=thesis %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 </div>
