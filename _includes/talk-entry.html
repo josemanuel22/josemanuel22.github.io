@@ -1,0 +1,23 @@
+{% assign entry = include.talk %}
+<article class="talk-entry">
+  <div class="talk-entry__date">
+    {% if entry.date %}
+      <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%d %b' }}</time>
+    {% endif %}
+    {% if entry.type %}<span class="talk-entry__type">{{ entry.type | escape }}</span>{% endif %}
+  </div>
+  <div class="talk-entry__content">
+    <h3 class="talk-entry__title"><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+    {% if entry.venue or entry.location %}
+      <p class="talk-entry__venue">{% if entry.venue %}{{ entry.venue | escape }}{% endif %}{% if entry.venue and entry.location %} &middot; {% endif %}{% if entry.location %}{{ entry.location | escape }}{% endif %}</p>
+    {% endif %}
+    {% if entry.excerpt %}
+      <p class="talk-entry__summary">{{ entry.excerpt | markdownify | strip_html | strip }}</p>
+    {% endif %}
+    <div class="talk-entry__links">
+      <a href="{{ entry.url | relative_url }}" aria-label="Details: {{ entry.title | escape }}">Details &rarr;</a>
+      {% if entry.event_url %}<a href="{{ entry.event_url | escape }}">Event</a>{% endif %}
+      {% if entry.paper_url %}<a href="{{ entry.paper_url | escape }}">Paper</a>{% endif %}
+    </div>
+  </div>
+</article>

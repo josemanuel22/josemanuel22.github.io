@@ -6,11 +6,30 @@ author_profile: true
 ---
 
 {% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
+  <p class="talk-map-link"><a href="{{ '/talkmap.html' | relative_url }}">View the talk map</a></p>
 {% endif %}
 
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+{% assign talks = site.talks | sort: 'date' | reverse %}
+{%- capture year_keys -%}
+  {%- for talk in talks -%}
+    {%- assign talk_year = talk.date | date: '%Y' | default: '0000' -%}
+    {{- talk_year -}}{%- unless forloop.last -%}|{%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% assign years = year_keys | split: '|' | uniq | sort | reverse %}
+
+<div class="talks-by-year">
+  {% for year in years %}
+    <section class="talk-year" aria-labelledby="talk-year-{{ year }}">
+      <h2 class="talk-year__heading" id="talk-year-{{ year }}">{% if year == '0000' %}Undated{% else %}{{ year }}{% endif %}</h2>
+      <div class="talk-list">
+        {% for talk in talks %}
+          {% assign talk_year = talk.date | date: '%Y' | default: '0000' %}
+          {% if talk_year == year %}
+            {% include talk-entry.html talk=talk %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+</div>

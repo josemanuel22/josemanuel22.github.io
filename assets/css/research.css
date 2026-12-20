@@ -329,3 +329,105 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--research-accent
 @media print {
   .teaching-entry { break-inside: avoid; }
 }
+
+/* Talks archive matching the editorial publications and teaching lists. */
+.talks-by-year { margin-top: 30px; }
+.talk-year { margin: 0 0 38px; }
+.talk-year:last-child { margin-bottom: 0; }
+.talk-year__heading {
+  font: 400 clamp(1.7rem, 3vw, 2.15rem)/1.2 var(--research-serif);
+  letter-spacing: -.025em;
+  color: var(--research-accent);
+  margin: 0 0 12px;
+}
+.talk-list { border-top: 1px solid var(--research-rule); }
+.talk-entry {
+  display: grid;
+  grid-template-columns: minmax(100px, 130px) minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--research-rule);
+}
+.talk-entry__date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--research-accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .012em;
+  line-height: 1.5;
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.talk-entry__type {
+  color: var(--research-muted);
+  font-size: .72rem;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+.talk-entry__content { min-width: 0; }
+.talk-entry__title {
+  font: 600 clamp(18px, 2vw, 21px)/1.35 var(--research-serif);
+  color: var(--research-ink);
+  margin: 0 0 5px;
+  letter-spacing: -.015em;
+  overflow-wrap: break-word;
+}
+.talk-entry__title a, .talk-entry__title a:visited {
+  color: var(--research-ink);
+  text-decoration: none;
+}
+.talk-entry__title a:hover { color: var(--research-accent); text-decoration: underline; }
+.talk-entry__venue {
+  color: var(--research-muted);
+  font-size: .82rem;
+  line-height: 1.5;
+  margin: 0 0 7px;
+  overflow-wrap: break-word;
+}
+.talk-entry__summary {
+  color: var(--research-muted);
+  font-size: .84rem;
+  line-height: 1.65;
+  margin: 0 0 8px;
+  overflow-wrap: break-word;
+}
+.talk-entry__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.talk-entry__links a, .talk-map-link a {
+  color: var(--research-accent);
+  text-decoration: none;
+  text-underline-offset: .15em;
+}
+.talk-entry__links a:hover, .talk-map-link a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .talk-year { margin-bottom: 29px; }
+  .talk-entry {
+    grid-template-columns: minmax(83px, 106px) minmax(0, 1fr);
+    gap: 0 13px;
+  }
+}
+@media (max-width: 620px) {
+  .talk-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 16px 0;
+  }
+  .talk-entry__date {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 12px;
+  }
+}
+@media print {
+  .talk-entry { break-inside: avoid; }
+}
