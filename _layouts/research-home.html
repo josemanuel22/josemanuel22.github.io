@@ -62,10 +62,29 @@ layout: default
         <h2 id="news-heading">News</h2>
         <ul class="alt-news">
           {% for update in page.updates %}
-            <li><span class="alt-news-date">{{ update.date }}</span><a href="{{ update.url | relative_url }}">{{ update.text | escape }}</a></li>
+            <li><span class="alt-news-date">{{ update.date }}</span>{% if update.url %}<a href="{{ update.url | relative_url }}">{{ update.text | escape }}</a>{% else %}<span>{{ update.text | escape }}</span>{% endif %}</li>
           {% endfor %}
         </ul>
       </section>
+    {% endif %}
+
+    {% if page.academic_service or page.research_software %}
+      <div class="alt-contributions">
+        {% if page.academic_service %}
+          <section aria-labelledby="service-heading">
+            <h2 id="service-heading">Academic service</h2>
+            <p>Reviewer for {{ page.academic_service.reviewers | escape }}.</p>
+            <p class="alt-recognition"><strong>{{ page.academic_service.recognition | escape }}</strong>.</p>
+          </section>
+        {% endif %}
+
+        {% if page.research_software %}
+          <section aria-labelledby="software-heading">
+            <h2 id="software-heading">Research software</h2>
+            <p>{{ page.research_software.contributions | escape }}</p>
+          </section>
+        {% endif %}
+      </div>
     {% endif %}
   </div>
 </main>

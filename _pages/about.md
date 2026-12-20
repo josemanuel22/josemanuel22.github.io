@@ -7,7 +7,14 @@ redirect_from:
   - /about/
   - /about.html
 summary: "I study statistical machine learning, implicit generative models, and mathematical methods for comparing probability distributions."
+academic_service:
+  reviewers: "ICML, NeurIPS, AISTATS, TMLR and JOSS"
+  recognition: "ICML 2026 Gold Reviewer"
+research_software:
+  contributions: "Open-source contributor to Julia, FluxML, JuliaStats and JuliaPOMDP."
 updates:
+  - date: "2027"
+    text: "Forthcoming book chapter with Nirian Martín: Cumulative φ-Divergences for Ordinal Multinomial Data and Rank Histograms, accepted for Advances in Statistical Modeling and Applications (Springer)."
   - date: "Nov 2026"
     text: "I successfully defended my PhD thesis, 'Rank-Based Divergences for Implicit Generative Modeling', at Universidad Carlos III de Madrid."
     url: /talks/2026-11-13-phd-defense
@@ -29,4 +36,4 @@ I work on the mathematical and statistical foundations of machine learning, with
 
 I am also interested in sliced divergences, high-dimensional distribution comparison, and their connections to optimal transport.
 
-Before my doctoral research at Universidad Carlos III de Madrid, I worked as a software engineer at Devo (Loxcope) and as a data engineer at ESO. I am a CERN Openlab alumnus and an open-source contributor to Julia, FluxML, JuliaStats, and JuliaPOMDP.
+Before my doctoral research at Universidad Carlos III de Madrid, I worked as a software engineer at Devo (Loxcope) and as a data engineer at ESO. I am a CERN Openlab alumnus.
