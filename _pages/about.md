@@ -12,13 +12,6 @@ academic_service:
   recognition: "ICML 2026 Gold Reviewer"
 research_software:
   contributions: "Open-source contributor to Julia, FluxML, JuliaStats and JuliaPOMDP."
-  projects:
-    - name: "ISL"
-      url: "https://github.com/josemanuel22/ISL"
-    - name: "dual-ISL"
-      url: "https://github.com/josemanuel22/dual-isl"
-    - name: "RSFDIV"
-      url: "https://github.com/josemanuel22/rsfdiv"
 updates:
   - date: "Nov 2026"
     text: "I successfully defended my PhD thesis, 'Rank-Based Divergences for Implicit Generative Modeling', at Universidad Carlos III de Madrid."

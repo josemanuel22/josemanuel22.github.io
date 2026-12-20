@@ -82,9 +82,6 @@ layout: default
           <section aria-labelledby="software-heading">
             <h2 id="software-heading">Research software</h2>
             <p>{{ page.research_software.contributions | escape }}</p>
-            {% if page.research_software.projects %}
-              <p class="alt-projects">Research code: {% for project in page.research_software.projects %}<a href="{{ project.url | escape }}">{{ project.name | escape }}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor %}.</p>
-            {% endif %}
           </section>
         {% endif %}
       </div>

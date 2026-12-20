@@ -755,7 +755,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--research-accent
   overflow-wrap: break-word;
 }
 .research-home .alt-contributions .alt-recognition { color: var(--research-accent); }
-.research-home .alt-projects a { font-weight: 600; }
 @media (max-width: 620px) {
   .research-home .alt-contributions { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
