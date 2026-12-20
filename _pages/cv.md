@@ -125,6 +125,12 @@ academic_service:
     description: "ICML, NeurIPS, AISTATS, AAAI (Program Committee, 2027), Probabilistic Numerics (ProbNum), TMLR, JOSS and Advances in Statistical Modeling and Applications (Springer; invited reviewer)."
   - period: "2026"
     title: "ICML Gold Reviewer"
+  - period: "2017"
+    title: "Conference organization"
+    description: "Volunteer in the organization of the VIII Ibero-American Congress on Mathematics Education (CIBEM), Madrid, Spain."
+    links:
+      - label: "Conference information"
+        url: "https://www.smpm.es/jo/documentos/viiicibem/NDP_CIBEM.pdf"
 research_software:
   - period: "Open source"
     title: "Contributor to the Julia ecosystem"
