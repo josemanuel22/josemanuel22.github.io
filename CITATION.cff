@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "For research results and software, cite the original paper or software repository. This citation describes the academic website only."
+title: "José Manuel de Frutos — Academic website"
+type: dataset
+authors:
+  - family-names: "de Frutos Porras"
+    given-names: "José Manuel"
+    orcid: "https://orcid.org/0009-0002-5251-0515"
+url: "https://josemanuel22.github.io/"
+repository-code: "https://github.com/josemanuel22/josemanuel22.github.io"
