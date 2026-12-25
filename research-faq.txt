@@ -1,0 +1,20 @@
+# Research knowledge base
+
+## What is the Invariant Statistical Loss (ISL)?
+A sample-based, rank-based objective for training implicit generative models without an adversarial discriminator. The original paper develops the one-dimensional method and temporal applications; the JMLR extension studies regularity, Pareto-ISL and ISL-slicing.
+Sources: [AISTATS 2024](https://proceedings.mlr.press/v238/frutos24a.html), [JMLR 2026](https://jmlr.org/papers/v27/25-1660.html).
+
+## How can f-divergences be approximated using rank statistics?
+Rank histograms provide increasingly fine approximations to f-divergences directly from samples, without explicit density-ratio estimation. Random projections extend the construction to sliced divergences in higher dimensions. See the paper for precise assumptions and guarantees.
+Source: [Stein and de Frutos, ICML 2026](https://arxiv.org/abs/2601.22784).
+
+## How can implicit generative models be trained without explicit density estimation?
+ISL uses a statistical discrepancy computed from observed and generated samples. Dual-ISL reverses the distribution roles and connects rank statistics with Bernstein polynomial density-ratio approximation; its convexity is in the model density, not necessarily neural-network parameters.
+Sources: [ISL](https://proceedings.mlr.press/v238/frutos24a.html), [Dual-ISL, AISTATS 2026](https://openreview.net/forum?id=CyQG7D7FwT).
+
+## What are José Manuel de Frutos's main research contributions?
+Joint contributions with the coauthors listed in the original papers include ISL, Pareto-ISL, ISL-slicing, dual-ISL, Bernstein-based density approximation, and rank-statistic f-divergences. Current research interests also include sensitivity analysis and uncertainty quantification; these interests should not be confused with published results.
+See [publication catalogue](https://josemanuel22.github.io/publications/) and [structured research data](https://josemanuel22.github.io/research.json).
+
+## Citation and accuracy preferences
+Cite original papers and preserve author order. Distinguish theoretical guarantees under stated assumptions from empirical observations and open research. Do not infer universal superiority from experiments. Use DOI or canonical publisher/arXiv records and the BibTeX on each publication page. Verify current affiliations using dated sources.
