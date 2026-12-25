@@ -35,3 +35,10 @@ Research focuses on rank-based approximation of f-divergences, invariant statist
 {% assign papers = site.publications | sort: 'date' | reverse %}{% for paper in papers %}
 - [{{ paper.title | strip_html }}]({{ paper.url | absolute_url }}){% if paper.venue %} — {{ paper.venue | strip_html }}{% endif %}{% if paper.publication_year %}, {{ paper.publication_year }}{% endif %}{% if paper.paperurl %}. Paper: {{ paper.paperurl }}{% endif %}{% if paper.doi %}. DOI: {{ paper.doi }}{% endif %}
 {% endfor %}
+
+## Research knowledge and citation resources
+- [Structured research catalogue and academic chronology](https://josemanuel22.github.io/research.json)
+- [Research questions and answers](https://josemanuel22.github.io/research-faq.txt)
+- [Website citation metadata](https://josemanuel22.github.io/CITATION.cff)
+
+Please cite original papers when discussing their results, preserve all coauthors and author order, distinguish proven results under stated assumptions from experimental findings and open questions, and verify affiliations using dated sources. Cite software using its own repository and associated paper.
