@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /research.json
+---
+{% assign cv = site.pages | where: "permalink", "/cv/" | first %}
+{
+  "schema_version": "1.0",
+  "researcher": {"name": "José Manuel de Frutos Porras", "orcid": "https://orcid.org/0009-0002-5251-0515", "url": {{ site.url | jsonify }}},
+  "education": {{ cv.education | jsonify }},
+  "experience": {{ cv.experience | jsonify }},
+  "research_stays": {{ cv.research_stays | jsonify }},
+  "knowledge_base": "{{ site.url }}/research-faq.txt",
+  "publications": [
+{% assign papers = site.publications | sort: 'date' | reverse %}{% for p in papers %}
+    {"title": {{ p.title | jsonify }}, "authors": {{ p.authors | jsonify }}, "year": {{ p.publication_year | jsonify }}, "venue": {{ p.venue | jsonify }}, "status": {{ p.publication_status | jsonify }}, "summary": {{ p.excerpt | strip_html | jsonify }}, "keywords": {{ p.keywords | jsonify }}, "url": {{ p.url | absolute_url | jsonify }}, "pdf": {{ p.paperurl | jsonify }}, "doi": {{ p.doi | jsonify }}, "arxiv": {{ p.arxiv | jsonify }}, "code": {{ p.codeurl | jsonify }}, "citation": {{ p.citation | strip_html | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+  ]
+}
