@@ -9,10 +9,10 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default"
-title                    : "José Manuel de Frutos / Personal Webpage"
+title                    : "José Manuel de Frutos Porras / Personal Webpage"
 title_separator          : "-"
-name                     : &name "José Manuel de Frutos"
-description              : &description "José Manuel de Frutos — mathematician, computer scientist and PhD candidate in machine learning at Universidad Carlos III de Madrid. Research in statistical machine learning, generative models, rank statistics and divergence estimation."
+name                     : &name "José Manuel de Frutos Porras"
+description              : &description "José Manuel de Frutos Porras — mathematician and computer scientist with a PhD in Pure and Applied Mathematics from Universidad Carlos III de Madrid. Research in statistical machine learning, rank statistics, f-divergences, implicit generative models, sensitivity analysis and uncertainty quantification."
 url                      : https://josemanuel22.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "josemanuel22/josemanuel22.github.io"
@@ -28,6 +28,11 @@ author:
   bio              : "Mathematician and Computer Scientist"
   location         : "Madrid, Spain"
   employer         : "Universidad Carlos III de Madrid"
+  employer_url     : "https://www.uc3m.es/"
+  job_title        : "Researcher in Statistical Machine Learning"
+  degree           : "PhD in Pure and Applied Mathematics"
+  degree_institution: "Universidad Carlos III de Madrid"
+  degree_institution_url: "https://www.uc3m.es/"
   uri              : "https://josemanuel22.github.io/"
   email            : "josemanuel.defrutos22@gmail.com" 
 
@@ -138,11 +143,27 @@ og_image                 :  # Open Graph/Twitter default site image
 # For specifying social profiles
 social:
   type                   : Person
-  name                   : "José Manuel de Frutos"
+  name                   : *name
   links:
-    - "https://scholar.google.com/citations?user=3oACfEgAAAAJ&hl"
+    - "https://scholar.google.com/citations?user=3oACfEgAAAAJ&hl=en"
     - "https://orcid.org/0009-0002-5251-0515"
     - "https://github.com/josemanuel22"
+    - "https://www.linkedin.com/in/jose-manuel-de-frutos-porras"
+    - "https://dblp.org/pid/371/4109.html"
+    - "https://www.researchgate.net/profile/Jose-Manuel-De-Frutos-2"
+  knows_about:
+    - "Statistical machine learning"
+    - "Implicit generative models"
+    - "Rank statistics"
+    - "f-divergences"
+    - "Divergence estimation"
+    - "Distribution comparison"
+    - "Density estimation"
+    - "Sliced divergences"
+    - "Optimal transport"
+    - "Nonparametric inference"
+    - "Sensitivity analysis"
+    - "Uncertainty quantification"
 
 # Analytics
 analytics:
