@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build a divergence · Diffusion lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--paper:#fffef9;--ink:#172f46;--muted:#526879;--rule:#d4dcd9;--blue:#286385;--gold:#ab5b0d;--wash:#f3f4ee;background:var(--paper);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+body.dark{--paper:#172735;--ink:#eef3f6;--muted:#b8cbd6;--rule:#415564;--blue:#8fc9ef;--gold:#f2b863;--wash:#203542;color-scheme:dark}
+main{max-width:980px;margin:auto;padding:20px}body.embed main{padding:1px}section{border:1px solid var(--rule);border-radius:14px;overflow:hidden;padding:18px;margin:12px 0}
+h1,h2,p{margin:0}h1,h2,.eq,output{font:normal 25px/1.25 Georgia,serif}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:22px}.tag{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font:bold 11px system-ui}.row,.tools,.play,.legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row{justify-content:space-between}
+button,select{font:600 13px system-ui;background:var(--paper);border:1px solid var(--rule);color:var(--ink);border-radius:8px;cursor:pointer;padding:9px 12px}
+button:hover,select:hover{border-color:var(--blue)}button[aria-pressed=true],#run{background:var(--ink);color:var(--paper)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+small,.hint,details{color:var(--muted);font-size:13px}.hint{margin:8px 0}.tools{margin-top:12px}.eq{font-size:20px;font-style:italic}.read{background:var(--wash);padding:10px 14px;border-radius:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}output{display:block;font-variant-numeric:tabular-nums;font-size:21px}.orange{color:var(--gold)}.blue{color:var(--blue)}
+canvas{display:block;width:100%;height:218px}#editor{touch-action:pan-x;cursor:ns-resize;height:244px}#editor.drag{touch-action:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.pair canvas{height:145px}.pair>div{min-width:0}.legend{gap:16px;font-size:13px;margin:10px 0 0}.legend span:before{content:'';display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:5px}.legend .blue:before{border-top-style:dashed}.legend .initial:before{border-top:2px dotted}.initial{color:var(--muted)}input{accent-color:var(--gold);min-width:0;flex:1;cursor:pointer}.play{margin:10px 0 14px;flex-wrap:nowrap}.play output{font-size:16px;min-width:78px;text-align:right}.play button{min-width:44px}.editrow{margin:10px 0;gap:12px;display:flex;align-items:center}.editrow select{max-width:115px;padding:7px}.editrow output{font-size:17px;min-width:48px}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}#status{margin-top:8px}footer{margin-top:16px}body.embed footer{display:none}
+@media(max-width:540px){main{padding:10px}section{padding:11px}.read{grid-template-columns:1fr 1fr}.pair{gap:8px}.pair canvas{height:128px}.eq{font-size:17px}#editor{height:215px}button,select{padding:8px;font-size:12px}.play,.editrow{gap:5px}.legend{gap:9px;font-size:12px}.legend span:before{width:14px}output{font-size:18px}.tools{gap:5px}}
+</style></head>
+<body><main>
+<div class="row"><span class="tag">Experiment 05 &nbsp; / &nbsp; Diffusion lab</span><button id="reset">↺ Reset</button></div>
+<h1>Build your own divergence</h1>
+<section>
+<div class="row"><h2>Which curve will you edit?</h2><select id="preset" aria-label="Starting law"><option value="kl">KL · heat</option><option value="hel">Hellinger² · scaled</option><option value="pear">Pearson χ² / 2</option><option value="mix">KL + ¼ Pearson χ²</option><option value="custom" disabled>Custom</option></select></div>
+<div class="tools"><button id="forward" aria-pressed="true">Generator f(r)</button><button id="inverse" aria-pressed="false">Diffusivity a(r)</button></div>
+<p class="hint" id="guide"></p>
+<canvas id="editor" aria-label="Editable curve. Use the point selector and slider below for keyboard input."></canvas>
+<div class="editrow"><select id="point" aria-label="Control point"></select><input id="value" aria-label="Selected point height" type="range" min="0" max="1000" step="1"><output id="height"></output></div>
+<div class="read"><div><small>Density r</small><output id="r"></output></div><div><small>Generator f</small><output id="f"></output></div><div><small>Curvature f″</small><output id="dd"></output></div><div><small>Diffusivity a</small><output class="orange" id="a"></output></div></div>
+<div class="pair"><div><div class="eq">f″(r) = a(r) / r</div><canvas id="curvature" aria-label="Generator curvature"></canvas></div><div><div class="eq" id="otherTitle"></div><canvas id="other" aria-label="Derived curve"></canvas></div></div>
+<small>Each vertical marker follows the selected density. The vertical scales adjust independently.</small>
+</section>
+<section>
+<div class="row"><h2>Watch the same pulse spread</h2><select id="start" aria-label="Initial profile"><option value="single">Single peak</option><option value="two">Two peaks</option><option value="wave">Cosine wave</option></select></div>
+<div class="legend"><span class="orange">Your law</span><span class="blue">Heat equation</span><span class="initial">Initial profile</span></div>
+<canvas id="flow" aria-label="Density on an insulated unit interval, compared with heat diffusion"></canvas>
+<div class="play"><button id="zero" aria-label="Return to time zero">↤</button><button id="run">Play</button><input id="time" type="range" min="0" max="240" step="1" value="28" aria-label="Simulation time"><output id="clock"></output></div>
+<div class="read"><div><small>Total mass</small><output id="mass"></output></div><div><small>Peak height</small><output id="peak"></output></div><div><small>Initial D<sub>f</sub></small><output id="before"></output></div><div><small>Current D<sub>f</sub></small><output class="orange" id="after"></output></div></div>
+<p class="hint" id="status"></p></section>
+<details><summary>How the editor and solver work</summary>
+<p>The horizontal axis in the editor is density r. The horizontal axis in the simulation is position x. The uniform target has density 1. We normalize f(1) = f′(1) = 0 and impose 0.1 ≤ a(r) ≤ 4 on the displayed range, ⅛ ≤ r ≤ 3.25.</p>
+<p>Between handles we interpolate log a linearly in log r, then integrate f″(r) = a(r)/r twice. Equivalently, f(r) = ∫₁ʳ (r−s)a(s)/s ds. The mixture preset interpolates a linearly in r until you edit it. These choices reproduce the four presets exactly up to numerical precision.</p>
+<p>Dragging a generator point changes a smooth neighborhood of the log diffusivity controls. A scalar search matches the requested height within the feasible range. Nearby points move too, so the generator stays strictly convex. The minimum at r = 1 is fixed.</p>
+<p>The simulation uses 80 equal finite volumes and zero flux at both ends. At each face the flux is minus the density difference divided by the cell width, multiplied by a at the mean of the adjacent densities. We use explicit steps of 0.0000125. Since Δt max(a)/Δx² ≤ 0.32, every update is a convex combination of neighboring values. The shared fluxes conserve mass. The displayed divergence is the cell average of f(ρ).</p></details>
+<footer><small>José Manuel de Frutos Porras · Wasserstein gradient flows</small></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),R=[.125,.25,.5,.75,1,1.4,1.9,2.5,3.25],lo=.1,hi=4,N=80,steps=240,clip=(x,l,h)=>Math.max(l,Math.min(x,h)),sum=x=>x.reduce((s,v)=>s+v,0);
+let A,idx=6,inv=false,linear=false,edit=null,heat,frames,run=false,epoch=0,topY,hit=[],pending=0;
+function segment(r){let i=0;while(i<R.length-2&&r>R[i+1])i++;return i}
+function law(V,mix=false){
+ const powers=V.slice(1).map((v,i)=>Math.log(v/V[i])/Math.log(R[i+1]/R[i]));
+ function a(r){if(mix)return 1+.5*r;const j=segment(r);return V[j]*Math.pow(r/R[j],powers[j])}
+ function integral(e,l,h){return Math.abs(e)<1e-10?Math.log(h/l):Math.expm1(e*Math.log(h/l))/e}
+ function f(r){
+ if(mix)return r*Math.log(r)-r+1+.25*(r-1)**2;
+ let v=0;for(let i=0;i<powers.length;i++){
+ const l=Math.max(R[i],Math.min(1,r)),h=Math.min(R[i+1],Math.max(1,r));if(h<=l)continue;
+ const p=powers[i];v+=a(l)*(r*integral(p,l,h)-l*integral(p+1,l,h))
+ }return Math.max(0,r<1?-v:v)}
+ return {a,f}
+}
+function start(){
+ let type=$('start').value;
+ let z=Array.from({length:N},(_,i)=>{let x=(i+.5)/N;return type==='wave'?1+.76*Math.cos(2*Math.PI*x):type==='two'?.25+1.9*Math.exp(-((x-.3)**2)/.024)+1.55*Math.exp(-((x-.74)**2)/.016):.26+2.55*Math.exp(-((x-.5)**2)/.055)});
+ return z.map(v=>v*N/sum(z))
+}
+function simulate(a){
+ let z=start(),out=[z.slice()],next=new Float64Array(N);
+ for(let t=0;t<steps;t++){
+ for(let j=0;j<20;j++){
+ let prev=0;for(let i=0;i<N;i++){
+ const flux=i===N-1?0:.08*(z[i+1]-z[i])*a(.5*(z[i]+z[i+1]));
+ next[i]=z[i]+flux-prev;prev=flux
+ }
+ let tmp=z;z=next;next=tmp
+ }
+ out.push(Array.from(z))
+ }return out
+}
+function recalc(){
+ let model=law(A,linear);frames=simulate(model.a);if(!heat)heat=simulate(()=>1);
+ $('before').textContent=energy(frames[0],model);plots();density()
+}
+function energy(z,m){return (sum(z.map(m.f))/N).toFixed(5)}
+function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;recalc()})}
+function controls(){
+ $('point').innerHTML=R.map((r,j)=>!inv&&j===4?'':'<option value="'+j+'">r = '+r+'</option>').join('');
+ if(!inv&&idx===4)idx=6;$('point').value=idx;
+ $('forward').setAttribute('aria-pressed',!inv);$('inverse').setAttribute('aria-pressed',inv);
+ $('guide').textContent=inv?'Drag a dot vertically to change how quickly mass spreads at that density. The generator below is reconstructed from your curve.':'Drag a dot vertically to reshape the generator. Neighboring points move to preserve convexity. The minimum stays fixed at r = 1.';
+ $('otherTitle').textContent=inv?'f(r) from a(r)':'a(r) = r f″(r)'
+}
+function preset(k){linear=k==='mix';A=R.map(r=>linear?1+.5*r:k==='hel'?1/Math.sqrt(r):k==='pear'?r:1);$('preset').value=k;controls();recalc()}
+function limit(r){return r*Math.log(r)-r+1}
+function change(val,base){
+ let r=R[idx];
+ if(inv){A=base.slice();A[idx]=clip(val,lo,hi)}
+ else{
+ const shape=base.map((v,j)=>.12+.88*Math.exp(-((Math.log(R[j]/Math.sqrt(r)))**2)/.31));
+ const build=t=>base.map((v,j)=>clip(v*Math.exp(t*shape[j]),lo,hi));
+ let l=-40,h=40;for(let i=0;i<34;i++){let t=(l+h)/2;if(law(build(t)).f(r)<val)l=t;else h=t}
+ A=build((l+h)/2)
+ }
+ linear=false;$('preset').value='custom';schedule()
+}
+let c,w,h,palette;
+function setup(id){
+ const el=$(id),scale=Math.min(2,window.devicePixelRatio||1);w=el.clientWidth;h=el.clientHeight;
+ if(el.width!==Math.round(w*scale)||el.height!==Math.round(h*scale)){el.width=Math.round(w*scale);el.height=Math.round(h*scale)}
+ c=el.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,w,h);c.lineJoin='round';c.lineCap='round'
+}
+function path(pts,col,width=1,dash=[]){
+ c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);c.setLineDash(dash);c.strokeStyle=palette[col];c.lineWidth=width;c.stroke();c.setLineDash([])
+}
+function dot(x,y,r,fill,stroke){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=palette[fill];c.fill();c.strokeStyle=palette[stroke];c.lineWidth=2;c.stroke()}
+function text(v,x,y,align='center'){c.fillStyle=palette.muted;c.font='11px system-ui';c.textAlign=align;c.textBaseline='middle';c.fillText(v,x,y)}
+function axis(mx,flow=false){
+ const X=r=>35+(w-49)*(flow?r:(r-.125)/3.125),Y=v=>h-24-(h-39)*v/mx;
+ let count=w<260?2:4;
+ for(let j=0;j<=count;j++){let v=j*mx/count;path([[35,Y(v)],[w-14,Y(v)]],'rule');text(+v.toFixed(2),30,Y(v),'right')}
+ for(let r of flow?[0,.25,.5,.75,1]:w<260?[.125,1,2,3]:[.125,.5,1,1.5,2,2.5,3])text(r===.125?'⅛':r,X(r),h-9);
+ return {X,Y}
+}
+function plot(id,fn,col){
+ setup(id);let main=id==='editor',pts=Array.from({length:321},(_,i)=>.125+3.125*i/320);
+ let high=Math.max(...pts.concat(R).map(fn)),mx=main?(edit?edit.mx:inv?4.25:Math.max(.5,Math.ceil(high*1.17*4)/4)):Math.ceil(high*1.08*4)/4;
+ if(main)topY=mx;
+ const {X,Y}=axis(mx),r=R[idx];path([[X(r),10],[X(r),Y(0)]],'muted',1,[3,4]);
+ path(pts.map(x=>[X(x),Y(fn(x))]),col,2.4);
+ if(main){
+ hit=R.map((v,j)=>[X(v),Y(fn(v))]);hit.forEach(([x,y],j)=>{if(!inv&&j===4){dot(x,y,3,'muted','paper');return}dot(x,y,j===idx?6:4.5,j===idx?col:'paper',col)})
+ }else dot(X(r),Y(fn(r)),4.5,col,'paper')
+}
+function plots(){
+ let {a,f}=law(A,linear),r=R[idx],v=inv?a(r):f(r),scale=inv?1:limit(r);
+ plot('editor',inv?a:f,inv?'gold':'blue');plot('curvature',r=>a(r)/r,'ink');plot('other',inv?f:a,inv?'blue':'gold');
+ $('value').value=Math.round(1000*(v/scale-lo)/(hi-lo));$('height').textContent=v.toFixed(3);
+ for(let [key,n] of Object.entries({r,f:f(r),dd:a(r)/r,a:a(r)}))$(key).textContent=n.toFixed(3)
+}
+function density(){
+ setup('flow');let t=+$('time').value,z=frames[t],{X,Y}=axis(Math.max(2,Math.ceil(Math.max(...frames[0])*2)/2),true);
+ const draw=(u,col,l,dash)=>path(u.map((v,i)=>[X((i+.5)/N),Y(v)]),col,l,dash);
+ path([[X(0),Y(1)],[X(1),Y(1)]],'rule',1.8);
+ draw(frames[0],'muted',1.6,[1,4]);draw(z,'gold',3);draw(heat[t],'blue',1.9,[6,5]);
+ $('clock').textContent='t = '+(t*.00025).toFixed(5);$('mass').textContent=(sum(z)/N).toFixed(5);$('peak').textContent=Math.max(...z).toFixed(3);$('after').textContent=energy(z,law(A,linear));
+ const ha=Math.max(...heat[t]),diff=Math.max(...z.map((v,i)=>Math.abs(v-heat[t][i])));
+ $('status').textContent=t===0?'Both laws start from the same density.':diff<1e-7?'The two profiles coincide at this resolution. Try changing a handle.':'At this time the heat equation has peak '+ha.toFixed(3)+'. The largest pointwise difference is '+diff.toFixed(4)+'.'
+}
+$('editor').onpointerdown=e=>{
+ const box=$('editor').getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+ let d=Infinity,j=-1;hit.forEach(([u,v],k)=>{let dist=Math.hypot(u-x,v-y);if(dist<d&&(inv||k!==4)){d=dist;j=k}});
+ if(d>30)return;idx=j;$('point').value=j;edit={mx:topY,base:A.slice(),y,original:hit[j][1],id:e.pointerId};
+ $('editor').setPointerCapture(e.pointerId);plots()
+};
+$('editor').onpointermove=e=>{
+ if(!edit||e.pointerId!==edit.id)return;
+ let rect=$('editor').getBoundingClientRect(),y=edit.original+e.clientY-rect.top-edit.y;
+ change(clip((rect.height-24-y)/(rect.height-39)*edit.mx,0,edit.mx),edit.base)
+};
+$('editor').onlostpointercapture=()=>{edit=null;plots()};
+$('point').onchange=()=>{idx=+$('point').value;plots()};
+let sliderBase;
+$('value').onpointerdown=()=>sliderBase=A.slice();
+$('value').oninput=()=>change((lo+(hi-lo)*$('value').value/1000)*(inv?1:limit(R[idx])),sliderBase||A);
+$('value').onchange=$('value').onblur=$('value').onpointercancel=()=>sliderBase=null;
+function mode(reverse){inv=reverse;sliderBase=null;controls();plots()}
+$('inverse').onclick=()=>mode(true);$('forward').onclick=()=>mode(false);
+$('preset').onchange=()=>preset($('preset').value);
+$('start').onchange=()=>{heat=null;recalc()};
+function pause(){run=false;$('run').textContent='Play'}
+function animate(now){if(!run)return;let t=clip(Math.round((now-epoch)/42),0,steps);if(t!==+$('time').value){$('time').value=t;density()}if(t===steps)pause();else requestAnimationFrame(animate)}
+$('run').onclick=()=>{if(run)return pause();if(+$('time').value===steps)$('time').value=0;run=true;epoch=performance.now()-42*$('time').value;$('run').textContent='Pause';density();requestAnimationFrame(animate)};
+$('time').oninput=()=>{pause();density()};$('zero').onclick=()=>{$('time').value=0;$('time').oninput()};
+function reset(){pause();inv=false;idx=6;heat=null;sliderBase=null;$('time').value=28;$('start').value='single';preset('kl')}
+$('reset').onclick=reset;
+function theme(){
+ const root=window.frameElement?window.frameElement.ownerDocument.documentElement:document.documentElement;
+ const dark=window.frameElement?root.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+ document.body.classList.toggle('dark',dark);let style=getComputedStyle(document.body);
+ palette=Object.fromEntries(['gold','blue','ink','paper','muted','rule'].map(k=>[k,style.getPropertyValue('--'+k).trim()]));
+ if(frames){plots();density()}
+}
+if(window.frameElement){
+ const host=window.frameElement,main=document.querySelector('main');
+ document.body.classList.add('embed');
+ new MutationObserver(theme).observe(host.ownerDocument.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ new ResizeObserver(()=>{host.style.height=Math.ceil(main.getBoundingClientRect().height+6)+'px'}).observe(main)
+}
+window.addEventListener('resize',()=>{plots();density()});theme();reset();
+</script></body></html>
