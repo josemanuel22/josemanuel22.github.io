@@ -399,6 +399,12 @@ Diffusivity aₚ(r)
 <p>Its dissipation rate is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><msub><mi>ρ</mi><mi>t</mi></msub><msubsup><mrow><mo stretchy="true" form="prefix">∥</mo><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>ρ</mi><mi>t</mi></msub><mi>q</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">∥</mo></mrow><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mn>2</mn></msubsup><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\frac{d}{dt}D_f(P_t\Vert Q)=\int_\Omega\rho_t\left\|\nabla f&#39;\left(\frac{\rho_t}{q}\right)\right\|_{G^{-1}}^2dx.</annotation></semantics></math></p>
 <p>The minimizer remains unchanged, but the convergence rate may depend strongly on the geometry.</p>
+<h3 id="interactive-kl-geometry">One valley, two paths</h3>
+<p>Imagine two Gaussian clouds with the same initial mean and the same covariance as their target. Only their means need to move. Each point in the valley below represents one possible mean, and its height is the KL divergence to the target.</p>
+<p>Press play and watch the blue and ochre curves. Which one takes the lead at first? Now try <em>Rotating metric</em> and change the final matrix. Keep the trace of the inverse metric fixed to compare how the two flows distribute the same mobility budget across directions.</p>
+<p><a href="/assets/interactive/kl-geometry.html" target="_blank" rel="noopener">Open the interactive lab in a new tab ↗</a></p>
+<iframe title="Interactive Wasserstein gradient flow of KL with an adjustable Riemannian metric" src="/assets/interactive/kl-geometry.html" loading="lazy" style="width:100%;height:1450px;display:block;border:0;margin:1.2em 0;max-height:none;max-width:100%"></iframe>
+
 <p>This raises an interesting question.</p>
 <blockquote>
 <p>Given a statistical divergence and a target probability distribution, can we design a Riemannian geometry that maximizes the rate of convergence to equilibrium?</p>
