@@ -9,6 +9,21 @@ button:hover,select:hover{border-color:var(--blue)}button[aria-pressed=true],#ru
 small,.hint,details{color:var(--muted);font-size:13px}.hint{margin:8px 0}.tools{margin-top:12px}.eq{font-size:20px;font-style:italic}.read{background:var(--wash);padding:10px 14px;border-radius:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}output{display:block;font-variant-numeric:tabular-nums;font-size:21px}.orange{color:var(--gold)}.blue{color:var(--blue)}
 canvas{display:block;width:100%;height:218px}#editor{touch-action:pan-x;cursor:ns-resize;height:244px}#editor.drag{touch-action:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.pair canvas{height:145px}.pair>div{min-width:0}.legend{gap:16px;font-size:13px;margin:10px 0 0}.legend span:before{content:'';display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:5px}.legend .blue:before{border-top-style:dashed}.legend .initial:before{border-top:2px dotted}.initial{color:var(--muted)}input{accent-color:var(--gold);min-width:0;flex:1;cursor:pointer}.play{margin:10px 0 14px;flex-wrap:nowrap}.play output{font-size:16px;min-width:78px;text-align:right}.play button{min-width:44px}.editrow{margin:10px 0;gap:12px;display:flex;align-items:center}.editrow select{max-width:115px;padding:7px}.editrow output{font-size:17px;min-width:48px}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}#status{margin-top:8px}footer{margin-top:16px}body.embed footer{display:none}
 @media(max-width:540px){main{padding:10px}section{padding:11px}.read{grid-template-columns:1fr 1fr}.pair{gap:8px}.pair canvas{height:128px}.eq{font-size:17px}#editor{height:215px}button,select{padding:8px;font-size:12px}.play,.editrow{gap:5px}.legend{gap:9px;font-size:12px}.legend span:before{width:14px}output{font-size:18px}.tools{gap:5px}}
+
+#editor{height:clamp(280px,41vw,370px);touch-action:none;user-select:none;display:block}
+#editorShell{background:var(--wash);border:1px solid var(--rule);border-radius:12px;padding:8px 5px 0}
+#editorShell .row{padding:3px 8px;gap:6px}
+#window,#undo,#redo{padding:6px 9px;font-size:12px}
+#current{font:italic 20px Georgia,serif;color:var(--blue)}
+#height{width:93px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:7px;flex:none;padding:7px;font:16px Georgia,serif}
+button:disabled{opacity:.42;cursor:default}
+#feedback{min-height:22px;font-size:13px;color:var(--muted);margin:2px 6px 8px}
+#value{height:30px}
+#previous{accent-color:var(--blue);vertical-align:middle}
+#ref{color:var(--muted);font-size:12px}
+#ref:before{content:'';display:inline-block;width:25px;border-top:2px dashed;vertical-align:middle;margin-right:6px}
+.editrow{gap:9px}
+@media(max-width:500px){#editorShell{margin:0 -6px}.editrow{gap:5px}#height{width:76px;font-size:15px}.editrow select{max-width:90px}#current{font-size:18px}}
 </style></head>
 <body><main>
 <div class="row"><span class="tag">Experiment 05 &nbsp; / &nbsp; Diffusion lab</span><button id="reset">↺ Reset</button></div>
@@ -17,8 +32,11 @@ canvas{display:block;width:100%;height:218px}#editor{touch-action:pan-x;cursor:n
 <div class="row"><h2>Which curve will you edit?</h2><select id="preset" aria-label="Starting law"><option value="kl">KL · heat</option><option value="hel">Hellinger² · scaled</option><option value="pear">Pearson χ² / 2</option><option value="mix">KL + ¼ Pearson χ²</option><option value="custom" disabled>Custom</option></select></div>
 <div class="tools"><button id="forward" aria-pressed="true">Generator f(r)</button><button id="inverse" aria-pressed="false">Diffusivity a(r)</button></div>
 <p class="hint" id="guide"></p>
+<div id="editorShell"><div class="row"><span id="current"></span><select id="window" aria-label="Zoom into a density range"><option value="all">Full curve</option><option value="left">Zoom · r ≤ 1</option><option value="right">Zoom · r ≥ 1</option><option value="near">Near r = 1</option></select></div>
 <canvas id="editor" aria-label="Editable curve. Use the point selector and slider below for keyboard input."></canvas>
-<div class="editrow"><select id="point" aria-label="Control point"></select><input id="value" aria-label="Selected point height" type="range" min="0" max="1000" step="1"><output id="height"></output></div>
+<div id="feedback"></div></div>
+<div class="editrow"><select id="point" aria-label="Control point"></select><input id="value" aria-label="Selected point height" type="range" min="0" max="1000" step="1"><input id="height" type="number" step="any" aria-label="Enter an exact point height"></div>
+<div class="row" style="margin-bottom:12px"><label id="ref"><input type="checkbox" id="previous" checked> Before edit</label><div><button id="undo" disabled>↶ Undo</button> <button id="redo" disabled>↷ Redo</button></div></div>
 <div class="read"><div><small>Density r</small><output id="r"></output></div><div><small>Generator f</small><output id="f"></output></div><div><small>Curvature f″</small><output id="dd"></output></div><div><small>Diffusivity a</small><output class="orange" id="a"></output></div></div>
 <div class="pair"><div><div class="eq">f″(r) = a(r) / r</div><canvas id="curvature" aria-label="Generator curvature"></canvas></div><div><div class="eq" id="otherTitle"></div><canvas id="other" aria-label="Derived curve"></canvas></div></div>
 <small>Each vertical marker follows the selected density. The vertical scales adjust independently.</small>
@@ -32,24 +50,26 @@ canvas{display:block;width:100%;height:218px}#editor{touch-action:pan-x;cursor:n
 <p class="hint" id="status"></p></section>
 <details><summary>How the editor and solver work</summary>
 <p>The horizontal axis in the editor is density r. The horizontal axis in the simulation is position x. The uniform target has density 1. We normalize f(1) = f′(1) = 0 and impose 0.1 ≤ a(r) ≤ 4 on the displayed range, ⅛ ≤ r ≤ 3.25.</p>
-<p>Between handles we interpolate log a linearly in log r, then integrate f″(r) = a(r)/r twice. Equivalently, f(r) = ∫₁ʳ (r−s)a(s)/s ds. The mixture preset interpolates a linearly in r until you edit it. These choices reproduce the four presets exactly up to numerical precision.</p>
-<p>Dragging a generator point changes a smooth neighborhood of the log diffusivity controls. A scalar search matches the requested height within the feasible range. Nearby points move too, so the generator stays strictly convex. The minimum at r = 1 is fixed.</p>
+<p>Between density knots we interpolate a linearly in r. For the Hellinger preset we interpolate linearly in 1/√r instead, so all four starting curves are exact. We integrate f″(r) = a(r)/r with the minimum fixed at r = 1.</p>
+<p>The value of f at each handle is a linear function of the diffusivity controls. On the selected side of the minimum we match the requested height while minimizing the sum of squared changes at the other handles plus a small penalty on changes in diffusivity. We keep a(1) fixed during generator edits and enforce the diffusivity bounds. The shaded band shows the resulting feasible heights for the selected point. To change a(1), switch to diffusivity.</p>
 <p>The simulation uses 80 equal finite volumes and zero flux at both ends. At each face the flux is minus the density difference divided by the cell width, multiplied by a at the mean of the adjacent densities. We use explicit steps of 0.0000125. Since Δt max(a)/Δx² ≤ 0.32, every update is a convex combination of neighboring values. The shared fluxes conserve mass. The displayed divergence is the cell average of f(ρ).</p></details>
 <footer><small>José Manuel de Frutos Porras · Wasserstein gradient flows</small></footer>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id),R=[.125,.25,.5,.75,1,1.4,1.9,2.5,3.25],lo=.1,hi=4,N=80,steps=240,clip=(x,l,h)=>Math.max(l,Math.min(x,h)),sum=x=>x.reduce((s,v)=>s+v,0);
-let A,idx=6,inv=false,linear=false,edit=null,heat,frames,run=false,epoch=0,topY,hit=[],pending=0;
+let A,idx=6,inv=false,hellMode=false,edit=null,heat,frames,run=false,epoch=0,topY,hit=[],pending=0;
 function segment(r){let i=0;while(i<R.length-2&&r>R[i+1])i++;return i}
-function law(V,mix=false){
- const powers=V.slice(1).map((v,i)=>Math.log(v/V[i])/Math.log(R[i+1]/R[i]));
- function a(r){if(mix)return 1+.5*r;const j=segment(r);return V[j]*Math.pow(r/R[j],powers[j])}
- function integral(e,l,h){return Math.abs(e)<1e-10?Math.log(h/l):Math.expm1(e*Math.log(h/l))/e}
+function law(V,hell=false){
+ const power=hell?-.5:1,B=R.map(r=>hell?1/Math.sqrt(r):r);
+ const slopes=V.slice(1).map((v,i)=>(v-V[i])/(B[i+1]-B[i]));
+ function a(r){let i=segment(r);return V[i]+slopes[i]*((hell?1/Math.sqrt(r):r)-B[i])}
  function f(r){
- if(mix)return r*Math.log(r)-r+1+.25*(r-1)**2;
- let v=0;for(let i=0;i<powers.length;i++){
+ let v=0;
+ for(let i=0;i<slopes.length;i++){
  const l=Math.max(R[i],Math.min(1,r)),h=Math.min(R[i+1],Math.max(1,r));if(h<=l)continue;
- const p=powers[i];v+=a(l)*(r*integral(p,l,h)-l*integral(p+1,l,h))
+ const b=slopes[i],d=V[i]-b*B[i];
+ const J=power===1?(h-l)*(r-(h+l)/2):2*(r*(1/Math.sqrt(l)-1/Math.sqrt(h))-(Math.sqrt(h)-Math.sqrt(l)));
+ v+=d*(r*Math.log(h/l)-(h-l))+b*J;
  }return Math.max(0,r<1?-v:v)}
  return {a,f}
 }
@@ -72,30 +92,76 @@ function simulate(a){
  }return out
 }
 function recalc(){
- let model=law(A,linear);frames=simulate(model.a);if(!heat)heat=simulate(()=>1);
+ let model=law(A,hellMode);frames=simulate(model.a);if(!heat)heat=simulate(()=>1);
  $('before').textContent=energy(frames[0],model);plots();density()
 }
 function energy(z,m){return (sum(z.map(m.f))/N).toFixed(5)}
-function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;recalc()})}
+function schedule(){plots();if(!pending)pending=requestAnimationFrame(()=>{pending=0;recalc()})}
+let previous=null,undoStack=[],redoStack=[],sliding=null,limited=false;
+function snapshot(){return {A:A.slice(),hellMode,idx,inv,preset:$('preset').value,zoom:$('window').value}}
+function buttons(){$('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length}
+function remember(state){undoStack.push(state);if(undoStack.length>60)undoStack.shift();redoStack=[];previous=state;buttons()}
+function restore(from,to){
+ if(!from.length)return;previous=snapshot();to.push(previous);const s=from.pop();
+ A=s.A.slice();hellMode=s.hellMode;idx=s.idx;inv=s.inv;$('preset').value=s.preset;$('window').value=s.zoom;
+ limited=false;sliding=null;edit=null;controls();buttons();recalc()
+}
+$('undo').onclick=()=>restore(undoStack,redoStack);
+$('redo').onclick=()=>restore(redoStack,undoStack);
+$('previous').onchange=()=>plots();
+function domain(){return ({all:[.125,3.25],left:[.125,1],right:[1,3.25],near:[.5,1.4]})[$('window').value]||[.125,3.25]}
+function visible(i){let [l,h]=domain();return R[i]>=l&&R[i]<=h}
+$('window').onchange=()=>{if(!visible(idx))idx=domain()[1]===1?2:5;limited=false;controls();plots()};
 function controls(){
  $('point').innerHTML=R.map((r,j)=>!inv&&j===4?'':'<option value="'+j+'">r = '+r+'</option>').join('');
- if(!inv&&idx===4)idx=6;$('point').value=idx;
+ if(!inv&&idx===4)idx=domain()[1]===1?2:5;$('point').value=idx;
  $('forward').setAttribute('aria-pressed',!inv);$('inverse').setAttribute('aria-pressed',inv);
- $('guide').textContent=inv?'Drag a dot vertically to change how quickly mass spreads at that density. The generator below is reconstructed from your curve.':'Drag a dot vertically to reshape the generator. Neighboring points move to preserve convexity. The minimum stays fixed at r = 1.';
+ $('guide').textContent=inv?'Drag a dot vertically to change how quickly mass spreads at that density. The generator below is reconstructed from your curve.':'Drag a point up or down, or type its height below. The opposite branch stays fixed. Zoom in to fine-tune the curve near its minimum.';
  $('otherTitle').textContent=inv?'f(r) from a(r)':'a(r) = r f″(r)'
 }
-function preset(k){linear=k==='mix';A=R.map(r=>linear?1+.5*r:k==='hel'?1/Math.sqrt(r):k==='pear'?r:1);$('preset').value=k;controls();recalc()}
-function limit(r){return r*Math.log(r)-r+1}
+function preset(k){hellMode=k==='hel';A=R.map(r=>k==='mix'?1+.5*r:k==='hel'?1/Math.sqrt(r):k==='pear'?r:1);$('preset').value=k;limited=false;controls();recalc()}
+const dotp=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0);
+function basis(hell){
+ const models=R.map((_,i)=>law(R.map((_,j)=>+(j===i)),hell));
+ return R.map(x=>models.map(m=>m.f(x)))
+}
+const weights=[basis(false),basis(true)];
+function solve(M,b){
+ const q=M.map((row,i)=>[...row,b[i]]);
+ for(let i=0;i<b.length;i++){
+ let k=i;for(let j=i+1;j<b.length;j++)if(Math.abs(q[j][i])>Math.abs(q[k][i]))k=j;
+ [q[i],q[k]]=[q[k],q[i]];let d=q[i][i];if(Math.abs(d)<1e-14)return null;
+ for(let j=i;j<=b.length;j++)q[i][j]/=d;
+ for(let j=0;j<b.length;j++)if(i!==j){let m=q[j][i];for(let l=i;l<=b.length;l++)q[j][l]-=m*q[i][l]}
+ }return q.map(row=>row[b.length])
+}
+function bounds(base){
+ if(inv)return [lo,hi];
+ let row=weights[+hellMode][idx],fixed=row[4]*base[4],total=sum(row)-row[4];
+ return [fixed+lo*total,fixed+hi*total]
+}
 function change(val,base){
- let r=R[idx];
- if(inv){A=base.slice();A[idx]=clip(val,lo,hi)}
+ let [low,high]=bounds(base),target=clip(val,low,high);limited=Math.abs(target-val)>1e-7;
+ A=base.slice();
+ if(inv)A[idx]=target;
  else{
- const shape=base.map((v,j)=>.12+.88*Math.exp(-((Math.log(R[j]/Math.sqrt(r)))**2)/.31));
- const build=t=>base.map((v,j)=>clip(v*Math.exp(t*shape[j]),lo,hi));
- let l=-40,h=40;for(let i=0;i<34;i++){let t=(l+h)/2;if(law(build(t)).f(r)<val)l=t;else h=t}
- A=build((l+h)/2)
+ const side=idx<4?[0,1,2,3]:[5,6,7,8],W=weights[+hellMode],g=side.map(i=>W[idx][i]),delta=target-dotp(W[idx],base);
+ const H=side.map(i=>side.map(j=>side.reduce((s,k)=>s+(k===idx?0:W[k][i]*W[k][j]),i===j?.00004:0)));
+ let best=Infinity,chosen=null;
+ // Four variables, each free or at one of its two bounds.
+ for(let code=0;code<81;code++){
+ let n=code,free=[],z=side.map((i,k)=>{let b=n%3;n=Math.floor(n/3);if(!b)free.push(k);return b?(b===1?lo:hi)-base[i]:0});
+ if(!free.some(i=>g[i]>1e-13))continue;
+ let rows=free.map(i=>[...free.map(j=>H[i][j]),g[i]]);rows.push([...free.map(i=>g[i]),0]);
+ const sol=solve(rows,[...free.map(i=>-dotp(H[i],z)),delta-dotp(g,z)]);if(!sol)continue;
+ free.forEach((j,k)=>z[j]=sol[k]);
+ if(z.some((v,i)=>v+base[side[i]]<lo-1e-8||v+base[side[i]]>hi+1e-8))continue;
+ const cost=dotp(z,H.map(row=>dotp(row,z)));
+ if(cost<best){best=cost;chosen=z}if(code===0)break
  }
- linear=false;$('preset').value='custom';schedule()
+ if(chosen)side.forEach((j,k)=>A[j]=clip(base[j]+chosen[k],lo,hi))
+ }
+ $('preset').value='custom';schedule()
 }
 let c,w,h,palette;
 function setup(id){
@@ -116,19 +182,35 @@ function axis(mx,flow=false){
  return {X,Y}
 }
 function plot(id,fn,col){
- setup(id);let main=id==='editor',pts=Array.from({length:321},(_,i)=>.125+3.125*i/320);
- let high=Math.max(...pts.concat(R).map(fn)),mx=main?(edit?edit.mx:inv?4.25:Math.max(.5,Math.ceil(high*1.17*4)/4)):Math.ceil(high*1.08*4)/4;
+ setup(id);const main=id==='editor',r=R[idx],[l,u]=main?domain():[.125,3.25];
+ let pts=Array.from({length:201},(_,i)=>l+(u-l)*i/200);
+ const old=previous&&$('previous').checked?law(previous.A,previous.hellMode)[inv?'a':'f']:null;
+ let high=Math.max(...pts.map(fn),...R.filter(x=>x>=l&&x<=u).map(fn));
+ if(main&&old)high=Math.max(high,...pts.map(old));
+ let mx=main?(edit?edit.mx:inv?4.25:Math.max(.05,high*1.22)):Math.ceil(high*1.08*4)/4;
  if(main)topY=mx;
- const {X,Y}=axis(mx),r=R[idx];path([[X(r),10],[X(r),Y(0)]],'muted',1,[3,4]);
- path(pts.map(x=>[X(x),Y(fn(x))]),col,2.4);
- if(main){
- hit=R.map((v,j)=>[X(v),Y(fn(v))]);hit.forEach(([x,y],j)=>{if(!inv&&j===4){dot(x,y,3,'muted','paper');return}dot(x,y,j===idx?6:4.5,j===idx?col:'paper',col)})
- }else dot(X(r),Y(fn(r)),4.5,col,'paper')
+ if(!main){const {X,Y}=axis(mx);path([[X(r),10],[X(r),Y(0)]],'muted',1,[3,4]);path(pts.map(x=>[X(x),Y(fn(x))]),col,2.4);dot(X(r),Y(fn(r)),4.5,col,'paper');return}
+ const X=x=>40+(w-60)*(x-l)/(u-l),Y=y=>h-32-(h-54)*y/mx;
+ for(let j=0;j<=4;j++){let v=j*mx/4;path([[40,Y(v)],[w-20,Y(v)]],'rule');text(+v.toFixed(mx<.2?3:2),34,Y(v),'right')}
+ let tick=u===1?[.125,.25,.5,.75,1]:l===1?[1,1.4,1.9,2.5,3.25]:l===.5?[.5,.75,1,1.4]:w<450?[.125,1,2,3.25]:[.125,.5,1,1.5,2,2.5,3.25];
+ tick.forEach(x=>text(x===.125?'⅛':x,X(x),h-12));
+ const [min,max]=bounds(A),x=X(r),y=Y(fn(r)),lower=Y(min),upper=Y(Math.min(mx,max));
+ c.save();c.beginPath();c.rect(25,6,w-26,h-18);c.clip();
+ c.globalAlpha=.12;c.fillStyle=palette[col];c.fillRect(x-10,upper,20,lower-upper);c.globalAlpha=1;
+ path([[x,upper],[x,lower]],col,1.2,[3,4]);for(let yy of [upper,lower])path([[x-6,yy],[x+6,yy]],col,1.5);
+ path([[X(1),15],[X(1),Y(0)]],'muted',1,[3,4]);
+ if(old)path(pts.map(t=>[X(t),Y(old(t))]),'muted',1.8,[5,5]);
+ path(pts.map(t=>[X(t),Y(fn(t))]),col,2.7);
+ hit=R.map((v,j)=>[X(v),Y(fn(v))]);hit.forEach(([a,b],j)=>{if(!visible(j)||j===idx)return;if(!inv&&j===4){dot(a,b,4,'muted','paper');return}dot(a,b,5,'paper',col)});
+ c.globalAlpha=.18;dot(x,y,13,col,col);c.globalAlpha=1;dot(x,y,7,col,'paper');c.restore();
+ if(!inv&&w>340)text('min',X(1),Y(0)-15);
+ $('current').textContent=(inv?'a':'f')+'('+r+') = '+fn(r).toFixed(4);
+ $('feedback').textContent=(limited?'Limit reached · ':'')+'Allowed height '+min.toFixed(4)+' – '+max.toFixed(4)+(old?'   ·   Change '+(fn(r)-old(r)>=0?'+':'')+(fn(r)-old(r)).toFixed(4):'');
 }
 function plots(){
- let {a,f}=law(A,linear),r=R[idx],v=inv?a(r):f(r),scale=inv?1:limit(r);
+ let {a,f}=law(A,hellMode),r=R[idx],v=inv?a(r):f(r),[min,max]=bounds(A);
  plot('editor',inv?a:f,inv?'gold':'blue');plot('curvature',r=>a(r)/r,'ink');plot('other',inv?f:a,inv?'blue':'gold');
- $('value').value=Math.round(1000*(v/scale-lo)/(hi-lo));$('height').textContent=v.toFixed(3);
+ $('value').value=Math.round(1000*(v-min)/(max-min));$('height').value=v.toFixed(5);
  for(let [key,n] of Object.entries({r,f:f(r),dd:a(r)/r,a:a(r)}))$(key).textContent=n.toFixed(3)
 }
 function density(){
@@ -136,36 +218,38 @@ function density(){
  const draw=(u,col,l,dash)=>path(u.map((v,i)=>[X((i+.5)/N),Y(v)]),col,l,dash);
  path([[X(0),Y(1)],[X(1),Y(1)]],'rule',1.8);
  draw(frames[0],'muted',1.6,[1,4]);draw(z,'gold',3);draw(heat[t],'blue',1.9,[6,5]);
- $('clock').textContent='t = '+(t*.00025).toFixed(5);$('mass').textContent=(sum(z)/N).toFixed(5);$('peak').textContent=Math.max(...z).toFixed(3);$('after').textContent=energy(z,law(A,linear));
+ $('clock').textContent='t = '+(t*.00025).toFixed(5);$('mass').textContent=(sum(z)/N).toFixed(5);$('peak').textContent=Math.max(...z).toFixed(3);$('after').textContent=energy(z,law(A,hellMode));
  const ha=Math.max(...heat[t]),diff=Math.max(...z.map((v,i)=>Math.abs(v-heat[t][i])));
  $('status').textContent=t===0?'Both laws start from the same density.':diff<1e-7?'The two profiles coincide at this resolution. Try changing a handle.':'At this time the heat equation has peak '+ha.toFixed(3)+'. The largest pointwise difference is '+diff.toFixed(4)+'.'
 }
 $('editor').onpointerdown=e=>{
+ if(edit||e.button>0)return;
  const box=$('editor').getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
- let d=Infinity,j=-1;hit.forEach(([u,v],k)=>{let dist=Math.hypot(u-x,v-y);if(dist<d&&(inv||k!==4)){d=dist;j=k}});
- if(d>30)return;idx=j;$('point').value=j;edit={mx:topY,base:A.slice(),y,original:hit[j][1],id:e.pointerId};
+ let d=Infinity,j=-1;hit.forEach(([u,v],k)=>{let dist=Math.hypot(u-x,v-y);if(dist<d&&visible(k)&&(inv||k!==4)){d=dist;j=k}});
+ if(d>32)return;idx=j;$('point').value=j;limited=false;edit={mx:topY,base:A.slice(),y,original:hit[j][1],id:e.pointerId,started:false};
  $('editor').setPointerCapture(e.pointerId);plots()
 };
 $('editor').onpointermove=e=>{
  if(!edit||e.pointerId!==edit.id)return;
- let rect=$('editor').getBoundingClientRect(),y=edit.original+e.clientY-rect.top-edit.y;
- change(clip((rect.height-24-y)/(rect.height-39)*edit.mx,0,edit.mx),edit.base)
+ let rect=$('editor').getBoundingClientRect(),dy=e.clientY-rect.top-edit.y;
+ if(!edit.started){if(Math.abs(dy)<1)return;remember(snapshot());edit.started=true}
+ change((rect.height-32-edit.original-dy)/(rect.height-54)*edit.mx,edit.base)
 };
 $('editor').onlostpointercapture=()=>{edit=null;plots()};
-$('point').onchange=()=>{idx=+$('point').value;plots()};
-let sliderBase;
-$('value').onpointerdown=()=>sliderBase=A.slice();
-$('value').oninput=()=>change((lo+(hi-lo)*$('value').value/1000)*(inv?1:limit(R[idx])),sliderBase||A);
-$('value').onchange=$('value').onblur=$('value').onpointercancel=()=>sliderBase=null;
-function mode(reverse){inv=reverse;sliderBase=null;controls();plots()}
+$('point').onchange=()=>{idx=+$('point').value;if(!visible(idx))$('window').value='all';limited=false;plots()};
+$('value').oninput=()=>{if(!sliding){sliding=snapshot();remember(sliding)}let [low,high]=bounds(sliding.A);change(low+(high-low)*$('value').value/1000,sliding.A)};
+$('value').onchange=$('value').onblur=$('value').onpointercancel=()=>sliding=null;
+$('height').onchange=()=>{if(!$('height').value.trim()||!Number.isFinite(+$('height').value))return plots();remember(snapshot());change(+$('height').value,A.slice())};
+$('height').onkeydown=e=>{if(e.key==='Enter')$('height').blur()};
+function mode(reverse){inv=reverse;sliding=null;limited=false;controls();plots()}
 $('inverse').onclick=()=>mode(true);$('forward').onclick=()=>mode(false);
-$('preset').onchange=()=>preset($('preset').value);
+$('preset').onchange=()=>{let k=$('preset').value;previous=null;undoStack=[];redoStack=[];buttons();preset(k)};
 $('start').onchange=()=>{heat=null;recalc()};
 function pause(){run=false;$('run').textContent='Play'}
 function animate(now){if(!run)return;let t=clip(Math.round((now-epoch)/42),0,steps);if(t!==+$('time').value){$('time').value=t;density()}if(t===steps)pause();else requestAnimationFrame(animate)}
 $('run').onclick=()=>{if(run)return pause();if(+$('time').value===steps)$('time').value=0;run=true;epoch=performance.now()-42*$('time').value;$('run').textContent='Pause';density();requestAnimationFrame(animate)};
 $('time').oninput=()=>{pause();density()};$('zero').onclick=()=>{$('time').value=0;$('time').oninput()};
-function reset(){pause();inv=false;idx=6;heat=null;sliderBase=null;$('time').value=28;$('start').value='single';preset('kl')}
+function reset(){pause();inv=false;idx=6;heat=null;sliding=null;previous=null;undoStack=[];redoStack=[];buttons();$('previous').checked=true;$('window').value='all';$('time').value=28;$('start').value='single';preset('kl')}
 $('reset').onclick=reset;
 function theme(){
  const root=window.frameElement?window.frameElement.ownerDocument.documentElement:document.documentElement;
@@ -182,3 +266,4 @@ if(window.frameElement){
 }
 window.addEventListener('resize',()=>{plots();density()});theme();reset();
 </script></body></html>
+
