@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The geometry of descent · KL</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The geometry of descent · f-divergences</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#142f48;font:15px/1.5 system-ui,sans-serif;--gold:#ab570b;--blue:#245f87;--line:#d5d9d4;--ink:#142f48;--paper:#fffef9}main{max-width:1220px;margin:auto;padding:28px 4vw}header,.row,.keys,.bar,.tabs,.play,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.bar{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.math,.big{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(31px,4.2vw,56px);letter-spacing:-.04em;line-height:1.15;margin:7px 0}h2{font-size:23px;letter-spacing:-.025em}.sub,small{color:#516675}.tag{font-size:11px;text-transform:uppercase;font-weight:730;letter-spacing:.15em;color:#876128}.sub{max-width:780px}.board{display:grid;grid-template-columns:minmax(0,1fr) 320px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;margin:22px 0 16px}.stage,aside,article{padding:20px;min-width:0}aside{border-left:1px solid var(--line);background:#f1f2eb}button,select{cursor:pointer;background:var(--paper);color:inherit;border:1px solid #c9d1cf;border-radius:8px;font:600 13px system-ui;padding:8px 11px}button:hover,select:hover{border-color:var(--blue)}button.active,#go{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d99040}input{accent-color:var(--blue)}input[type=range]{margin:0;width:100%;height:23px;cursor:pointer}input[type=checkbox]{width:17px;height:17px;vertical-align:middle}.tabs{gap:4px}.legend{font-size:13px;font-weight:600;gap:16px}.gold{color:var(--gold)}.blue{color:var(--blue)}.legend span:before{content:"";display:inline-block;width:23px;border-top:3px solid;vertical-align:middle;margin-right:6px}.legend .blue:before{border-top-style:dashed}canvas{display:block;width:100%;height:164px}#scene{height:clamp(310px,33vw,440px);touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#history{cursor:ew-resize;touch-action:none}.keys{justify-content:center;gap:20px;margin-top:3px}.keys div{flex:1;padding-left:12px;border-left:2px solid var(--line)}.big{font-size:clamp(21px,2.4vw,31px);display:block;font-variant-numeric:tabular-nums;line-height:1.25}.keys small{font-size:12px}.play{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;gap:8px}.play input{width:auto;flex:1;min-width:70px;accent-color:var(--gold)}output,.num,.matrix{font-variant-numeric:tabular-nums}output{font-weight:600}#go{min-width:45px}#hint{text-align:center;display:block;font-size:12px;margin:2px 0 15px}aside select{width:100%;margin:12px 0}aside label{display:block;font-size:14px}.edit{margin:10px 0}.edit button{flex:1}.math{font-style:italic;font-size:19px}.matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 13px;position:relative;padding:3px 9px;text-align:right;font-size:15px}.matrix:before,.matrix:after{content:'';position:absolute;top:0;bottom:0;width:6px;border:1.5px solid}.matrix:before{left:0;border-right:none}.matrix:after{right:0;border-left:none}.tensor{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px;padding:8px;background:var(--paper);border-radius:10px}#ellipse{height:82px;width:82px}.divider{padding-top:12px;border-top:1px solid var(--line);margin-top:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,details{border:1px solid var(--line);background:var(--paper);border-radius:14px}article small{display:block}details{margin-top:16px;padding:16px 21px}summary{cursor:pointer;font-weight:600}details p{max-width:78ch;margin:12px auto}details .math{text-align:center}#note{margin:12px 0 0;font-size:14px}footer{margin-top:20px;font-size:12px;color:#516675} [hidden]{display:none!important}
 @media(max-width:900px){.board{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}.pair{grid-template-columns:1fr}#scene{height:360px}}@media(max-width:560px){main{padding:16px 10px}.stage,article,aside{padding:14px}aside{display:block}#scene{height:290px}.keys{gap:5px}.keys div{padding-left:6px}.keys small{font-size:11px}.play{gap:5px}.play button,.play select{padding:8px}.legend{gap:10px}#clock{font-size:12px}#go{min-width:37px}.bar{gap:8px}h2{font-size:21px}}
@@ -7,15 +7,19 @@ html.dark body{background:#121d28;color:#e8eef2;--ink:#34536b;--blue:#8dc5ea;--g
 html.dark aside{background:#203341}html.dark small,html.dark .sub,html.dark footer{color:#bed0da}html.dark .tag{color:#ffbc69}html.dark button,html.dark select{border-color:#526979}
 @media(max-width:395px){.keys small{font-size:10px}.big{font-size:18px}.tag{max-width:60%}.stage,article,aside{padding:10px}.matrix{font-size:13px;gap:3px 8px}#ellipse{width:64px;height:70px}.tensor{gap:3px}.legend{font-size:12px}}
 .compare{display:block;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}.green{color:#087564}html.dark .green{color:#6ad7ba}.compare span:before{content:"";display:inline-block;width:22px;border-top:3px dotted;vertical-align:middle;margin-right:6px}.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}@media(max-width:600px){.keys{grid-template-columns:1fr 1fr}.legend{flex-wrap:wrap}}
+.lossbox{border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:12px}.lossbox select{max-width:100%}#formula{margin:8px 0 3px;font-size:17px}.big{font-size:clamp(17px,2.1vw,27px)}
 </style>
 <main><header><span class="tag">Interactive lab &nbsp; / &nbsp; Wasserstein</span><button id="reset">↺ Reset</button></header>
 <h1>The geometry of descent</h1><p class="sub">All flows start from the same Gaussian. Change the cost of moving in each direction and watch which distribution gets closer to equilibrium first.</p>
 <div class="board"><section class="stage">
-<div class="bar"><div class="legend"><span class="gold">KL · metric G(t)</span><span class="blue">KL · standard W₂</span></div><div class="tabs"><button class="active" id="valley">3D valley</button><button id="plane">Contours</button></div></div>
+<div class="lossbox"><div class="row"><label for="loss"><strong>Objective</strong></label><select id="loss"><option value="1">Kullback–Leibler</option><option value=".5">Squared Hellinger · scaled</option><option value="2">Pearson χ² / 2</option><option value="0">Reverse KL</option><option value="-1">Neyman χ² / 2</option><option value="custom">Power divergence…</option></select></div>
+<label id="powerRow" hidden>Power p = <output id="powerValue"></output><input id="exponent" type="range" min="-1" max="2" step="0.05" value="0.25"></label>
+<div class="math" id="formula"></div><small id="why"></small></div>
+<div class="bar"><div class="legend"><span class="gold">Metric G(t)</span><span class="blue">Standard W₂</span></div><div class="tabs"><button class="active" id="valley">3D valley</button><button id="plane">Contours</button></div></div>
 <label class="compare"><input type="checkbox" id="wflow"> <span class="green">Compare with the W₂ gradient flow of ½ W₂²</span></label>
-<small id="explainW" hidden>The dotted path minimizes ½ W₂² using the standard Wasserstein metric. The valley and the chart still show KL for every path. Try “Tilted axes” to separate the paths.</small>
-<canvas id="scene" aria-label="Trajectories on the KL surface"></canvas><small id="hint"></small>
-<div class="keys"><div><small>KL · metric G</small><span class="big gold" id="kg"></span></div><div><small>KL · standard W₂</small><span class="big blue" id="ki"></span></div><div id="wk" hidden><small>KL · ½ W₂² flow</small><span class="big green" id="kw"></span></div><div><small>Initial KL</small><span class="big" id="k0"></span></div></div>
+<small id="explainW" hidden>The dotted path minimizes ½ W₂² using the standard Wasserstein metric. The valley and the chart still show the selected divergence for every path. Try “Tilted axes” to separate the paths.</small>
+<canvas id="scene" aria-label="Trajectories on the divergence surface"></canvas><small id="hint"></small>
+<div class="keys"><div><small>Metric G</small><span class="big gold" id="kg"></span></div><div><small>Standard W₂</small><span class="big blue" id="ki"></span></div><div id="wk" hidden><small>½ W₂² flow</small><span class="big green" id="kw"></span></div><div><small>Initial value</small><span class="big" id="k0"></span></div></div>
 <div class="play"><button id="back" aria-label="Return to time zero">↤</button><button id="go" aria-label="Play">▶</button><input id="time" type="range" min="0" max="6" step=".005" value=".65" aria-label="Time"><output id="clock"></output><select id="speed" aria-label="Playback speed"><option value=".2">½×</option><option value=".4" selected>1×</option><option value=".8">2×</option><option value="1.6">4×</option></select></div>
 <p id="note"></p></section>
 <aside><div><h2>Riemannian metric</h2><select id="preset" aria-label="Examples"><option value="match">Matched to the valley</option><option value="eye">Identity</option><option value="tilt">Tilted axes</option><option value="bad">Expensive first axis</option><option value="turn">Rotating metric</option><option value="own" disabled>Custom</option></select>
@@ -28,26 +32,40 @@ html.dark aside{background:#203341}html.dark small,html.dark .sub,html.dark foot
 <small>The ellipse shows velocities of unit cost, rescaled to fit. A longer axis means faster motion at the same cost.</small>
 <div class="divider"><div class="row"><strong>Initial mean</strong><button id="change">Move start</button></div><div class="row"><span id="initial" class="num"></span><small>Target (0, 0)</small></div></div>
 </div></aside></div>
-<div class="pair"><article><div class="row"><h2>KL decay</h2><label><input id="log" type="checkbox"> Log</label></div><canvas id="history" aria-label="KL over time"></canvas><small>Drag the vertical line to change time. Lower curves are closer to the target.</small></article>
-<article><div class="row"><h2>Marginal density</h2><div class="tabs"><button id="x" class="active">x₁</button><button id="y">x₂</button></div></div><canvas id="density" aria-label="Marginals of the distributions and their target"></canvas><small>The shaded curve is the target. The KL values above account for both coordinates together.</small></article></div>
+<div class="pair"><article><div class="row"><h2><span id="decay">KL</span> decay</h2><label><input id="log" type="checkbox"> Log</label></div><canvas id="history" aria-label="Divergence over time"></canvas><small>Drag the vertical line to change time. Lower curves are closer to the target.</small></article>
+<article><div class="row"><h2>Marginal density</h2><div class="tabs"><button id="x" class="active">x₁</button><button id="y">x₂</button></div></div><canvas id="density" aria-label="Marginals of the distributions and their target"></canvas><small>The shaded curve is the target. The divergence values above account for both coordinates together.</small></article></div>
 <details open><summary>How to read the valley</summary>
-<p>Every point in the valley represents a two-dimensional Gaussian with mean m and covariance Σ = diag(1, ¼). Its height is the KL divergence from that Gaussian to the centered Gaussian with the same covariance.</p>
-<p class="math">F(m) = ½ (m₁² + 4m₂²) &nbsp; · &nbsp; ṁ = −G(t)⁻¹ (m₁, 4m₂)ᵀ</p>
-<p>Blue shows the standard Wasserstein gradient flow of KL (G = I). Ochre uses the same KL objective with a different ground metric G(t). The optional green path keeps the blue geometry and changes the objective to half the squared Wasserstein distance.</p>
-<p>Here the optimal transport to the target is translation by −m. This attains the lower bound given by the squared distance between the means, so ½ W₂² = ½ ‖m‖². The green flow solves ṁ = −m, hence m(t) = e⁻ᵗ m(0). Its KL therefore equals e⁻²ᵗ times its initial KL. With “Matched to the valley”, green and ochre follow the same straight line at different speeds.</p>
-<p>With the identity metric for KL, the second coordinate decays four times as fast as the first. Choose “Matched to the valley” to give more mobility to the slower direction. Both coordinates now decay at the same rate. Look for the time when the two KL curves cross.</p>
+<p>Every point in the valley represents a two-dimensional Gaussian with mean m and covariance Σ = diag(1, ¼). The valley shows the selected divergence to the centered Gaussian with the same covariance. For very steep landscapes the vertical axis uses log(1 + D). The numbers by the mesh are the original divergence values.</p>
+<p class="math">K = ½ (m₁² + 4m₂²) &nbsp; · &nbsp; D = ψ(K)</p>
+<p>Blue and ochre minimize the selected divergence over Gaussian means using the standard and modified Wasserstein metrics. For a fixed metric, changing the divergence changes speed along the same path. With a time-dependent metric, the direction can change too. The green comparison always minimizes ½ W₂².</p>
+<p>Here the optimal transport to the target is translation by −m. This attains the lower bound given by the squared distance between the means, so ½ W₂² = ½ ‖m‖². The green flow solves ṁ = −m, hence m(t) = e⁻ᵗ m(0). Its KL (when selected) therefore equals e⁻²ᵗ times its initial KL. With “Matched to the valley”, green and ochre follow the same straight line at different speeds.</p>
+<p>With the identity metric, the second coordinate decays four times as fast as the first. Choose “Matched to the valley” to give more mobility to the slower direction. Both coordinates now decay at the same rate. Look for the time when the two divergence curves cross.</p>
 <p>Try “Rotating metric” and edit the initial and final matrices. Each edit recomputes the entire path from the same starting point. Faint lines show the rest of the trajectory. Choose “Contours” to move the starting point.</p></details>
 <details><summary>Mathematical model and numerical method</summary>
+<p><strong>Scope.</strong> The dynamics are restricted to Gaussian translations. For KL the full distributional flow stays in this family. For other generators the unrestricted PDE can also change the shape.</p>
+<p>For P = N(m, Σ), Q = N(0, Σ), the log density ratio under Q is normal with mean −K and variance 2K. Thus E<sub>Q</sub>[(dP/dQ)ᵖ] = exp(p(p−1)K). With b = p(p−1), the normalized power divergence is ψ(K) = (exp(bK)−1)/b, with limit K at b = 0. All generators have f″(1) = 1. At p = ½ this is 4(1−∫√(dP/dx · dQ/dx) dx).</p>
+<p class="math">ṁ = −exp(bK) G(t)⁻¹ Hm</p>
 <p>The Wasserstein gradient flow of KL uses a spatially constant metric. With H = Σ⁻¹ and A(t) = G(t)⁻¹, the density satisfies ∂ₜρ = div[A(t)(∇ρ + ρ Hx)]. Substituting ρ = N(m, Σ) gives ∇ρ = −ρ H(x−m). The Gaussian translates with velocity −A(t)Hm while its covariance stays fixed. This differs from heat spreading along an insulated rod.</p>
-<p class="math">dF/dt = −(Hm)ᵀ A(t) Hm ≤ 0</p>
+<p class="math">dD/dt = −exp(2bK) (Hm)ᵀ A(t) Hm ≤ 0</p>
 <p>The base matrix B has diagonal entries a and b and off-diagonal entries c√(ab). The condition |c| &lt; 1 ensures positive definiteness. In time-varying mode, B = (1−s)B₀ + sB₁ with s = 3u²−2u³ and u = min(t/T, 1). The metric then stays fixed. With a fixed budget we set G = B tr(B⁻¹)/2. Otherwise G = B. The display shows the resulting metric.</p>
-<p>We integrate the mean with fourth-order Runge–Kutta using a step of 0.001. At 1× the clock advances 0.4 time units per second. The mesh shows KL levels in perspective. The paths and heights follow the Gaussian model.</p></details>
+<p>We integrate the mean with fourth-order Runge–Kutta with output spacing 0.001 and smaller internal steps for steep objectives. At 1× the clock advances 0.4 time units per second. The mesh shows divergence levels in perspective. The paths and heights follow the Gaussian model.</p></details>
 <footer>José Manuel de Frutos Porras &nbsp; · &nbsp; Wasserstein gradient flows</footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);let gold='#b75a09',blue='#215e8a',ink='#17344b',gray='#627786',tau=Math.PI*2,N=6000,dt=.001;
 let init=[-2.65,1.08],sets,edit=0,topView=false,angle=-.46,axis=0,playing=false,stamp=0,paths,drag=null;
-const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),F=([x,y])=>.5*x*x+2*y*y,fmt=v=>v<.001&&v>0?v.toExponential(1):v.toFixed(3);
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),K=([x,y])=>.5*x*x+2*y*y,psi=k=>beta===0?k:Math.expm1(beta*k)/beta,F=m=>psi(K(m)),height=k=>steep?Math.log1p(psi(k)):psi(k),fmt=v=>v>=1000||v<.001&&v>0?v.toExponential(1):v.toFixed(3);
+let beta=0,steep=false;
+function objective(){
+ let custom=$('loss').value==='custom',p=custom?+$('exponent').value:+$('loss').value;
+ beta=p*(p-1);steep=beta>.35;
+ $('powerRow').hidden=!custom;$('powerValue').textContent=p.toFixed(2);
+ $('decay').textContent=({'0':'Reverse KL','1':'KL','0.5':'Scaled Hellinger²','2':'Pearson χ² / 2','-1':'Neyman χ² / 2'})[p]||'Power '+p.toFixed(2);
+ $('formula').textContent=beta===0?'D = K':p===.5?'D = 4 (1 − exp(−K/4))':beta===2?'D = (exp(2K) − 1) / 2':'D = [exp(bK) − 1] / b,   b = '+Number(beta.toFixed(5));
+ $('why').textContent='K is the KL divergence. '+(beta===0?'KL and reverse KL agree for these equal-covariance Gaussians.':beta<0?'Far from the target the gradient is smaller than for KL. Try restarting at t = 0.':'The gradient grows rapidly far from the target. Try Log on the decay chart.')+(beta===2?' Pearson and Neyman coincide here.':'');
+}
+$('loss').onchange=$('exponent').oninput=()=>{objective();compute()};
+
 const sliders=[['a','Diagonal a',.2,6,.05],['b','Diagonal b',.2,6,.05],['c','Coupling c',-.9,.9,.01]];
 for(const [id,title,lo,hi,step] of sliders){
  $('sliders').insertAdjacentHTML('beforeend','<label class="row" for="'+id+'">'+title+'<output id="'+id+'v"></output></label><input type="range" id="'+id+'" min="'+lo+'" max="'+hi+'" step="'+step+'">');
@@ -68,14 +86,25 @@ function metric(t){
  let k=$('budget').checked?(x+y)/(2*det):1;
  return [x*k,z*k,y*k,y/(det*k),-z/(det*k),x/(det*k)]
 }
-function vel(t,x,y){const [,,,a,b,c]=metric(t);return [-a*x-4*b*y,-b*x-4*c*y]}
+function vel(t,x,y,j){
+ const [,,,a,b,c]=j?[0,0,0,1,0,1]:metric(t),v=-Math.exp(beta*(.5*x*x+2*y*y));return [v*(a*x+4*b*y),v*(b*x+4*c*y)]
+}
 function compute(){
- let [x,y]=init;paths=[[],[],[]];
+ paths=[[],[],[]];
+ let bound=$('budget').checked?8:4*Math.max(1,...sets.map(([a,b,c])=>(1/a+1/b)/(1-c*c)));
+ for(let j=0;j<2;j++){
+ let [x,y]=init;
  for(let i=0;i<=N;i++){
- let t=i*dt;paths[0].push([x,y]);paths[2].push([init[0]*Math.exp(-t),init[1]*Math.exp(-t)]);paths[1].push([init[0]*Math.exp(-t),init[1]*Math.exp(-4*t)]);
- let a=vel(t,x,y),b=vel(t+dt/2,x+a[0]*dt/2,y+a[1]*dt/2),c=vel(t+dt/2,x+b[0]*dt/2,y+b[1]*dt/2),d=vel(t+dt,x+c[0]*dt,y+c[1]*dt);
- x+=dt*(a[0]+2*b[0]+2*c[0]+d[0])/6;y+=dt*(a[1]+2*b[1]+2*c[1]+d[1])/6
+ let t=i*dt;paths[j].push([x,y]);if(!j)paths[2].push([init[0]*Math.exp(-t),init[1]*Math.exp(-t)]);
+ if(i===N)break;
+ let left=dt;
+ while(left>1e-14){
+ let z=Math.max(0,beta*(.5*x*x+2*y*y)),h=Math.min(left,.025/(bound*Math.exp(z)*(1+2*z)));
+ let a=vel(t,x,y,j),b=vel(t+h/2,x+a[0]*h/2,y+a[1]*h/2,j),c=vel(t+h/2,x+b[0]*h/2,y+b[1]*h/2,j),d=vel(t+h,x+c[0]*h,y+c[1]*h,j);
+ x+=h*(a[0]+2*b[0]+2*c[0]+d[0])/6;y+=h*(a[1]+2*b[1]+2*c[1]+d[1])/6;
+ left-=h;t+=h
  }
+ }}
  draw()
 }
 let ctx,w,h,project,unproject;
@@ -93,7 +122,7 @@ function label(msg,[x,y],col=gray,align='center',size=12){ctx.fillStyle=col;ctx.
 const seq=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
 function surface(n){
  canvas('scene');const R=3.85,C=Math.cos(angle),S=Math.sin(angle),sx=(w-32)/2/R,sy=(h-46)/R;
- project=([x,y])=>topView?[w/2+x*sx,h/2-y*sy]:[w/2+sx*(C*x-S*y),h*.80-h*.48*(x*x+4*y*y)/(R*R)-h*.23*(S*x+C*y)/R];
+ project=([x,y])=>topView?[w/2+x*sx,h/2-y*sy]:[w/2+sx*(C*x-S*y),h*.80-h*.48*height(.5*x*x+2*y*y)/height(R*R/2)-h*.23*(S*x+C*y)/R];
  const midX=w/2,midY=h/2;unproject=(x,y)=>[(x-midX)/sx,(midY-y)/sy];
  const ring=(r,k)=>project([r*Math.cos(k),.5*r*Math.sin(k)]);
  for(let j=20;j>0;j--){
@@ -106,8 +135,8 @@ function surface(n){
  for(let y of [-1.5,-1,-.5,.5,1,1.5]){let p=project([0,y]);label(y,[p[0]-7,p[1]],gray,'right',11)}
  label('m₁',[w-12,h/2-13],ink);label('m₂',[w/2+14,12],ink)
  }else{
- label('KL ↑',[6,16],ink,'left',13);
- for(let j of [8,12,16,20]){let r=R*j/20,p=ring(r,-0.65);label((r*r/2).toFixed(1),[p[0]+3,p[1]+11],gray,'left',11)}
+ label(steep?'log(1 + D) ↑':'D ↑',[6,16],ink,'left',13);
+ for(let j of [8,12,16,20]){let r=R*j/20,p=ring(r,-0.65);label(fmt(psi(r*r/2)),[p[0]+3,p[1]+11],gray,'left',11)}
  }
  const origin=project([0,0]);dot(origin,ink,5);label('Q',[origin[0]+10,origin[1]+13],ink,'left',14);
  for(let j of indices()){
@@ -121,7 +150,7 @@ function surface(n){
 }
 function plotKL(n){
  canvas('history');let log=$('log').checked,M=Math.max(1e-10,F(init)),X=i=>42+(w-56)*i/N,Y=v=>h-26-(h-42)*(log?clamp(1+Math.log10(Math.max(1e-8,v/M))/8,0,1):v/M);
- for(let j=0;j<=4;j++){let v=log?M*10**(-2*j):M*(4-j)/4,y=Y(v);line([[42,y],[w-14,y]],'#dce2e1');label(log?(j?'1e−'+2*j:'1'):v.toFixed(2),[36,y],gray,'right',11)}
+ for(let j=0;j<=4;j++){let v=log?M*10**(-2*j):M*(4-j)/4,y=Y(v);line([[42,y],[w-14,y]],'#dce2e1');label(log?(j?'1e−'+2*j:'1'):(v>=100?v.toExponential(0):v.toFixed(2)),[36,y],gray,'right',11)}
  for(let j=0;j<=6;j++)label(j,[X(j*1000),h-10]);label('t',[w-2,h-10]);
  for(let j of indices())line(seq(600,s=>[X(s*N),Y(F(paths[j][Math.round(s*N)]))]),tint(j),2.4,pattern(j));
  line([[X(n),8],[X(n),h-26]],ink,1,[3,3]);for(let j of indices())dot([X(n),Y(F(paths[j][n]))],tint(j),j===2?8:j?6:4.7)
@@ -148,7 +177,7 @@ function draw(){
  $('clock').textContent='t = '+t.toFixed(3);$('kg').textContent=fmt(k);$('ki').textContent=fmt(i);$('k0').textContent=fmt(F(init));
  $('initial').textContent='('+init.map(x=>x.toFixed(2)).join(', ')+')';
  $('hint').textContent=topView?'Click or drag inside the ellipse to move P₀.':'Drag to rotate. Dots mark matching times on the paths.';
- $('note').textContent=Math.abs(k-i)<1e-10?'The two KL-driven flows agree in KL at this precision.':(k<i?'Metric G':'Standard W₂')+' has '+(100*(1-Math.min(k,i)/Math.max(k,i))).toFixed(1)+'% lower KL than the other KL-driven flow.';
+ $('note').textContent=Math.abs(k-i)<1e-10?'Blue and ochre agree at this precision.':(k<i?'Metric G':'Standard W₂')+' has '+(100*(1-Math.min(k,i)/Math.max(k,i))).toFixed(1)+'% lower divergence than the other main flow.';
  surface(n);plotKL(n);density(n);tensor(t)
 }
 function play(on){playing=on;$('go').textContent=on?'Ⅱ':'▶';$('go').setAttribute('aria-label',on?'Pause':'Play');stamp=performance.now()}
@@ -164,7 +193,7 @@ $('preset').onchange=()=>preset($('preset').value);
 $('vary').onchange=()=>{edit=0;$('preset').value='own';sync();compute()};
 $('budget').onchange=compute;$('dur').oninput=()=>{sync();compute()};
 $('first').onclick=()=>{edit=0;sync()};$('last').onclick=()=>{edit=1;sync()};
-$('log').onchange=()=>{plotKL(Math.round($('time').value*1000));$('history').nextElementSibling.textContent=$('log').checked?'Log scale of KL / initial KL, clipped at 10⁻⁸.':'Drag the vertical line to change time. Lower curves are closer to the target.'};
+$('log').onchange=()=>{plotKL(Math.round($('time').value*1000));$('history').nextElementSibling.textContent=$('log').checked?'Log scale of D / initial D, clipped at 10⁻⁸.':'Drag the vertical line to change time. Lower curves are closer to the target.'};
 function view(v){topView=v;$('plane').classList.toggle('active',v);$('valley').classList.toggle('active',!v);draw()}
 $('plane').onclick=$('change').onclick=()=>view(true);$('valley').onclick=()=>view(false);
 function marginal(a){axis=a;$('x').classList.toggle('active',!a);$('y').classList.toggle('active',!!a);draw()}
@@ -172,7 +201,7 @@ $('x').onclick=()=>marginal(0);$('y').onclick=()=>marginal(1);
 function move(e){
  let r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  if(e.currentTarget.id==='history'){seek(6*clamp((x-42)/(r.width-56),0,1));return}
- if(topView){let m=unproject(x,y),norm=Math.sqrt(2*F(m));if(norm<.04)return;init=m.map(q=>q*Math.min(1,3.8/norm));compute()}
+ if(topView){let m=unproject(x,y),norm=Math.sqrt(2*K(m));if(norm<.04)return;init=m.map(q=>q*Math.min(1,3.8/norm));compute()}
  else{angle=drag.angle+(x-drag.x)*.012;draw()}
 }
 for(let id of ['scene','history']){
@@ -180,7 +209,7 @@ for(let id of ['scene','history']){
  $(id).onpointermove=e=>{if(drag&&e.currentTarget.hasPointerCapture(e.pointerId))move(e)};
  $(id).onlostpointercapture=()=>drag=null
 }
-function reset(){$("wflow").checked=false;play(false);angle=-.46;init=[-2.65,1.08];$('time').value=.65;$('speed').value=.4;$('dur').value=2;$('budget').checked=true;$('log').checked=false;$('preset').value='match';preset('match');$('log').onchange();view(false);marginal(0)}
+function reset(){$("loss").value="1";$("exponent").value=.25;objective();$("wflow").checked=false;play(false);angle=-.46;init=[-2.65,1.08];$('time').value=.65;$('speed').value=.4;$('dur').value=2;$('budget').checked=true;$('log').checked=false;$('preset').value='match';preset('match');$('log').onchange();view(false);marginal(0)}
 $('reset').onclick=reset;window.addEventListener('resize',draw);if(window.frameElement){
  const host=window.frameElement, root=host.ownerDocument.documentElement;
  document.documentElement.classList.add('embedded');
