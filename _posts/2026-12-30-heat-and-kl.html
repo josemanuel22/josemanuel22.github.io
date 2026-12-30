@@ -1,11 +1,11 @@
 ---
-title: "What Does the Heat Equation Have to Do with KL Divergence?"
+title: "What Does the Heat Equation Have to Do with Kullback–Leibler Divergence?"
 date: 2026-12-30
 permalink: /heat-and-kl/
 description: "How Wasserstein gradient flows connect statistical divergences to the heat equation, fast diffusion and porous medium equations."
-archive_summary: "Follow a drop of ink through three interactive experiments and see how changing the statistical divergence changes the diffusion equation."
+archive_summary: "How the curvature of an f-divergence determines a diffusion equation, and how to recover the divergence from the equation."
 excerpt: "How Wasserstein gradient flows connect KL, Hellinger and Pearson divergences to classical diffusion equations."
-tags: [Optimal-transport, Gradient-flows, F-divergences, Partial-differential-equations]
+tags: [Optimal-transport, Information-theory, Gradient-flows, F-divergences, Partial-differential-equations]
 ---
 <style>
 #heat-kl {min-width:0;--hk-ochre:#96600e}
@@ -22,23 +22,20 @@ html[data-theme="dark"] #heat-kl {--hk-ochre:#e2b765}
 
 </style>
 <div id="heat-kl">
-<div class="label">
-The geometry of statistical divergences   /   01
-</div>
-
-<p>Put a drop of ink in a narrow channel and watch it spread. If the
-ends are sealed, the amount of ink stays constant. The concentration
-gradually becomes uniform. Now imagine asking a statistician to describe
-the same experiment. How far is the current distribution of ink from the
-uniform distribution? How quickly does that discrepancy decrease?</p>
-<p>One answer to the first question is the Kullback–Leibler divergence.
-The surprising part is what happens when we reverse the second question.
-<strong>If we could move the ink to decrease KL as efficiently as
-possible, how would it move?</strong></p>
-<p>Measure the cost of moving ink by its kinetic energy and you get the
-heat equation. Change KL to Pearson’s chi-squared divergence and you get
-a porous medium equation. We can see the difference before doing any
-calculus.</p>
+<p><em>From statistical divergences to nonlinear diffusion equations through Wasserstein gradient flows.</em></p>
+<p><strong>José Manuel de Frutos Porras</strong></p>
+<p>The heat equation is perhaps one of the most recognizable equations in mathematics,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>ρ</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>Δ</mi><mi>ρ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\partial\rho}{\partial t}=\Delta\rho.</annotation></semantics></math></p>
+<p>It describes how heat propagates through a material, how particles diffuse in space, and how probability densities evolve under Brownian motion (up to a choice of time scale).</p>
+<p>On the other hand, the Kullback–Leibler divergence,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>log</mo><mfrac><mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">D_{\mathrm{KL}}(P\Vert Q)=\int \rho(x)\log\frac{\rho(x)}{q(x)}\,dx,</annotation></semantics></math></p>
+<p>is one of the fundamental objects in statistics, information theory and machine learning.</p>
+<p>At first sight, these two mathematical objects may appear to have little in common.</p>
+<p>However, there is a beautiful connection between them.</p>
+<p><strong>The heat equation can be understood as gradient descent on the Kullback–Leibler divergence to a uniform distribution in the space of probability distributions equipped with the Wasserstein geometry.</strong></p>
+<p>What happens if we replace the Kullback–Leibler divergence with another statistical divergence?</p>
+<p>What equation do we obtain from the squared Hellinger distance? What about Pearson’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> divergence? And can we reverse the process and recover a statistical divergence from a given diffusion equation?</p>
+<p>Let us explore these questions.</p>
 <div class="panel">
 <div class="label">
 Experiment 01   /   One drop, three diffusion laws
@@ -56,48 +53,68 @@ KL</b> <b style="color:var(--research-ink)">● Pearson</b>
 Then watch the peak and the nearly empty ends of the channel separately.
 The dashed line marks equilibrium.</small></p>
 </div>
-<h2 id="moving-particles-counting-mass">1. Moving particles, counting
-mass</h2>
-<p>Start with a single particle. Its position solves
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>X</mi><mo accent="true">̇</mo></mover><mi>t</mi></msub><mo>=</mo><msub><mi>v</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dot X_t=v_t(X_t)</annotation></semantics></math>,
-where
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>t</mi></msub><annotation encoding="application/x-tex">v_t</annotation></semantics></math>
-tells us how fast a particle moves at each location. For a cloud of
-particles, let
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>t</mi></msub><annotation encoding="application/x-tex">\rho_t</annotation></semantics></math>
-denote the density of their positions. We normalize the total mass to
-one.</p>
-<p>Pick a fixed interval
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>.
-At its left endpoint, the signed rate at which mass enters is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho_t(a)v_t(a)</annotation></semantics></math>.
-At its right endpoint, the same product measures the rate at which mass
-leaves. Denoting this flux by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>ρ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">j=\rho v</annotation></semantics></math>,
-we get</p>
+<h2 id="measuring-discrepancies-between-probability-distributions">1. Measuring discrepancies between probability distributions</h2>
+<p>Given two probability distributions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>, with densities <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>, respectively, an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>-divergence is defined as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">D_f(P\Vert Q)=\int_\Omega q(x)f\left(\frac{\rho(x)}{q(x)}\right)dx,</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">f:(0,\infty)\rightarrow\mathbb R</annotation></semantics></math> is a convex function satisfying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(1)=0</annotation></semantics></math>.</p>
+<p>This family includes many of the statistical divergences commonly encountered in machine learning.</p>
+<div style="overflow-x:auto"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Divergence</th>
+<th style="text-align: left;">Generator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(r)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kullback–Leibler</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>log</mo><mi>r</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r\log r-r+1</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reverse KL</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>log</mo><mi>r</mi><mo>+</mo><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-\log r+r-1</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Squared Hellinger (unhalved)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>r</mi></msqrt><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(\sqrt r-1)^2</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pearson <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(r-1)^2</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Neyman <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">(r-1)^2/r</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>Until Section 8, we assume that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>⊂</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">\Omega\subset\mathbb R^d</annotation></semantics></math> has unit volume and that our target distribution is uniform,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">q(x)=1.</annotation></semantics></math></p>
+<p>We also assume smooth, strictly positive densities and periodic or no-flux boundary conditions.</p>
+<p>Under these assumptions, the divergence simplifies to</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℱ</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal F_f(\rho)=\int_\Omega f(\rho(x))\,dx.</annotation></semantics></math></p>
+</blockquote>
+<p>Our objective is to minimize this functional over probability densities.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>ρ</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>ℱ</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">subject to </mtext><mspace width="0.333em"></mspace></mrow><msub><mo>∫</mo><mi>Ω</mi></msub><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_{\rho\geq 0}\mathcal F_f(\rho)\qquad\text{subject to }\int_\Omega\rho(x)\,dx=1.</annotation></semantics></math></p>
+<p>By Jensen’s inequality, the uniform distribution is a minimizer, and it is unique whenever <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> is strictly convex.</p>
+<p>But how should we perform gradient descent over probability distributions?</p>
+<h2 id="gradient-descent-requires-a-geometry">2. Gradient descent requires a geometry</h2>
+<p>Consider the familiar optimization problem</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mrow><mi>θ</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>d</mi></msup></mrow></munder><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_{\theta\in\mathbb R^d}L(\theta).</annotation></semantics></math></p>
+<p>Its continuous-time Euclidean gradient descent is given by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>θ</mi><mi>t</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mi>∇</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d\theta_t}{dt}=-\nabla L(\theta_t).</annotation></semantics></math></p>
+<p>If we equip the parameter space with a Riemannian metric represented by a symmetric positive definite matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(\theta)</annotation></semantics></math>, the dynamics become</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>θ</mi><mi>t</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mi>G</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>∇</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d\theta_t}{dt}=-G(\theta_t)^{-1}\nabla L(\theta_t).</annotation></semantics></math></p>
+<p>The objective function remains unchanged, yet the optimization trajectory may be completely different.</p>
+<p>This observation becomes particularly interesting when our optimization variable is itself a probability distribution.</p>
+<p>One natural way to modify a probability distribution is to transport its mass through space.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_t(x)</annotation></semantics></math> be a velocity field. The evolution of a density transported by this field satisfies the <strong>continuity equation</strong>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><msub><mi>ρ</mi><mi>t</mi></msub><mo>+</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><msub><mi>v</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho_t+\nabla\cdot(\rho_t v_t)=0.</annotation></semantics></math></p>
+<p>To see where the minus sign comes from, consider a fixed interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>. With probability flux <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>j</mi><mi>t</mi></msub><mo>=</mo><msub><mi>ρ</mi><mi>t</mi></msub><msub><mi>v</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">j_t=\rho_t v_t</annotation></semantics></math>, the rate at which mass accumulates inside the interval equals the incoming flux minus the outgoing flux,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msub><mi>ρ</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mi>j</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>j</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dt}\int_a^b\rho_t(x)\,dx=j_t(a)-j_t(b).</annotation></semantics></math></p>
-<p>If five units of mass enter per second and three leave, the interval
-gains two units per second. The minus sign in the next equation is just
-that bookkeeping. By the fundamental theorem of calculus, the right side
-equals
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msub><mi>∂</mi><mi>x</mi></msub><msub><mi>j</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-\int_a^b\partial_x j_t\,dx</annotation></semantics></math>.
-Since the interval was arbitrary,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>−</mi><msub><mi>∂</mi><mi>x</mi></msub><mi>j</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=-\partial_x j</annotation></semantics></math>.
-In several dimensions the same argument uses the divergence theorem and
-gives the <strong>continuity equation</strong></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>+</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho+\nabla\cdot(\rho v)=0.</annotation></semantics></math></p>
-<p>A region can become denser while total mass stays fixed. Consider the
-velocity
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">v(x)=-x</annotation></semantics></math>
-on the real line. Every particle follows
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><msub><mi>X</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">X_t=e^{-t}X_0</annotation></semantics></math>.
-If
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>0</mn></msub><annotation encoding="application/x-tex">X_0</annotation></semantics></math>
-is standard Gaussian, the standard deviation at time
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
-is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-t}</annotation></semantics></math>.
-The bell curve doubles in height by the time its width halves.</p>
+<p>The fundamental theorem of calculus gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>−</mi><msub><mi>∂</mi><mi>x</mi></msub><mi>j</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=-\partial_x j</annotation></semantics></math> because the interval is arbitrary. In higher dimensions the divergence theorem gives the same conservation law.</p>
+<p>For example, on the real line the velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">v(x)=-x</annotation></semantics></math> moves each particle according to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><msub><mi>X</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">X_t=e^{-t}X_0</annotation></semantics></math>. An initially standard Gaussian cloud has standard deviation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-t}</annotation></semantics></math> at time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>. Its peak rises as its width shrinks, while the total probability remains one.</p>
 <div class="panel">
 <div class="label">
 Experiment 02   /   Two views of one motion
@@ -112,134 +129,146 @@ below is the exact density. The faint outline shows the initial
 distribution. This example illustrates compression, not heat
 diffusion.</small></p>
 </div>
-<h2 id="what-makes-a-direction-steep">2. What makes a direction
-steep?</h2>
-<p>The continuity equation allows many possible motions. To choose one,
-we need to say what a unit of effort costs. In Wasserstein geometry we
-average the squared speed over the moving mass,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>Ω</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mi>𝔼</mi><mi>ρ</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_\Omega |v(x)|^2\rho(x)\,dx=\mathbb E_\rho |v(X)|^2.</annotation></semantics></math></p>
-<p>Minimize its time integral from zero to one over all motions
-connecting two prescribed distributions, subject to the continuity
-equation, and you obtain the squared Wasserstein distance
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>W</mi><mn>2</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">W_2^2</annotation></semantics></math>.
-This is the <a
-href="https://doi.org/10.1007/s002110050002">Benamou–Brenier
-formulation</a>.</p>
-<p>There is one subtlety. Different velocities can produce the same
-instantaneous change
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\sigma=\partial_t\rho</annotation></semantics></math>.
-For example, rotating a radially symmetric cloud around its center
-leaves its density unchanged. The Riemannian squared norm of the density
-change uses the cheapest velocity that realizes it,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>σ</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mi>ρ</mi><mn>2</mn></msubsup><mo>=</mo><munder><mo>inf</mo><mrow><mi>−</mi><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>σ</mi></mrow></munder><msub><mo>∫</mo><mi>Ω</mi></msub><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>ρ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\|\sigma\|_\rho^2=\inf_{-\nabla\cdot(\rho v)=\sigma}\int_\Omega |v|^2\rho\,dx.</annotation></semantics></math></p>
-<p>Now we can ask which velocity decreases a statistical discrepancy
-most efficiently.</p>
-<h2 id="from-an-f-divergence-to-a-diffusion-law">3. From an f-divergence
-to a diffusion law</h2>
-<p>Let
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
-have densities
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
-A convex function
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
-with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(1)=0</annotation></semantics></math>
-defines the discrepancy</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">D_f(P\Vert Q)=\int_\Omega q(x) f\left(\frac{\rho(x)}{q(x)}\right)dx.</annotation></semantics></math></p>
-<p>For the next few sections take a unit-volume box with reflecting
-walls and uniform target
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q=1</annotation></semantics></math>.
-Assume smooth positive densities and a twice differentiable generator.
-These are formal calculations. Treating vacuum regions and weak
-solutions requires more care.</p>
-<p>Our objective is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℱ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\mathcal F(\rho)=\int_\Omega f(\rho)\,dx</annotation></semantics></math>.
-Differentiate along a moving cloud, substitute the continuity equation
-and integrate by parts. The boundary term vanishes because no mass
-crosses the walls.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>ℱ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>−</mi><msub><mo>∫</mo><mi>Ω</mi></msub><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>ρ</mi><mspace width="0.167em"></mspace><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>v</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d\mathcal F}{dt}=-\int_\Omega f&#39;(\rho)\nabla\cdot(\rho v)\,dx
-=\int_\Omega \rho\,\nabla f&#39;(\rho)\cdot v\,dx.</annotation></semantics></math></p>
-<p>To balance immediate improvement against effort, minimize this
-derivative plus half the squared speed. Writing
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b=\nabla f&#39;(\rho)</annotation></semantics></math>,
-the integrand per unit mass is</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>⋅</mo><mi>v</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">b\cdot v+\tfrac12|v|^2=\tfrac12|v+b|^2-\tfrac12|b|^2.</annotation></semantics></math></p>
-<p>The minimizing velocity is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>−</mi><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v=-\nabla f&#39;(\rho)</annotation></semantics></math>.
-Put it back into the continuity equation and apply the chain rule.</p>
+<p>The Wasserstein geometry measures the instantaneous cost of this motion through its kinetic energy,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mi>t</mi></msub><msubsup><mo stretchy="false" form="postfix">∥</mo><msub><mi>ρ</mi><mi>t</mi></msub><mn>2</mn></msubsup><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>v</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><msub><mi>ρ</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\|v_t\|_{\rho_t}^2=\int_\Omega\|v_t(x)\|^2\rho_t(x)\,dx.</annotation></semantics></math></p>
+<p>Minimizing the integral of this squared speed over a unit time interval, subject to the continuity equation and fixed endpoints, gives the squared Wasserstein distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>W</mi><mn>2</mn><mn>2</mn></msubsup><annotation encoding="application/x-tex">W_2^2</annotation></semantics></math>. This is the Benamou–Brenier formulation.</p>
+<p>This provides a geometric interpretation of gradient descent in the space of probability distributions.</p>
+<h2 id="finding-the-direction-of-steepest-descent">3. Finding the direction of steepest descent</h2>
+<p>Let us compute how our divergence changes along a curve of probability densities.</p>
+<p>Using the continuity equation and integration by parts,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msub><mi>ℱ</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>∂</mi><mi>t</mi></msub><msub><mi>ρ</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><msub><mo>∫</mo><mi>Ω</mi></msub><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><msub><mi>v</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mrow><mo stretchy="true" form="prefix">⟨</mo><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>v</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">⟩</mo></mrow><msub><mi>ρ</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\frac{d}{dt}\mathcal F_f(\rho_t)&amp;=\int_\Omega f&#39;(\rho_t)\partial_t\rho_t\,dx\\
+&amp;=-\int_\Omega f&#39;(\rho_t)\nabla\cdot(\rho_t v_t)\,dx\\
+&amp;=\int_\Omega\left\langle\nabla f&#39;(\rho_t),v_t\right\rangle\rho_t\,dx.
+\end{aligned}</annotation></semantics></math></p>
+<p>The Wasserstein steepest descent velocity minimizes</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>Ω</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">⟨</mo><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">⟩</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><msub><mi>ρ</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_\Omega\left[\left\langle\nabla f&#39;(\rho_t),v\right\rangle+\frac12\|v\|^2\right]\rho_t\,dx.</annotation></semantics></math></p>
+<p>Completing the square gives</p>
 <blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>∇</mi><mo>⋅</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>ρ</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>∇</mi><mi>ρ</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\nabla\cdot\big(\rho f&#39;&#39;(\rho)\nabla\rho\big).</annotation></semantics></math></p>
-<p>The local diffusion coefficient is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a(r)=r f&#39;&#39;(r)</annotation></semantics></math>.
-The factor
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
-comes from transporting mass. The factor
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f&#39;&#39;(r)</annotation></semantics></math>
-comes from the curvature of the statistical loss.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>t</mi></msub><mo>=</mo><mi>−</mi><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">v_t=-\nabla f&#39;(\rho_t).</annotation></semantics></math></p>
 </blockquote>
-<p>As a check, the chosen velocity gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>ℱ</mi><mi>/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mi>−</mi><mo>∫</mo><mi>ρ</mi><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\mathcal F/dt=-\int \rho|\nabla f&#39;(\rho)|^2dx\leq 0</annotation></semantics></math>.</p>
-<h2 id="why-kl-gives-exactly-the-heat-equation">4. Why KL gives exactly
-the heat equation</h2>
-<p>Take
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>log</mo><mi>r</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(r)=r\log r-r+1</annotation></semantics></math>.
-Its derivative is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\log r</annotation></semantics></math>,
-so particles move with velocity
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>∇</mi><mo>log</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">-\nabla\log\rho</annotation></semantics></math>.
-That sounds nonlinear. Look at the flux instead,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>−</mi><mi>ρ</mi><mi>∇</mi><mo>log</mo><mi>ρ</mi><mo>=</mo><mi>−</mi><mi>∇</mi><mi>ρ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">j=-\rho\nabla\log\rho=-\nabla\rho.</annotation></semantics></math></p>
-<p>The density cancels. Conservation of mass now gives <strong>the heat
-equation</strong>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta\rho</annotation></semantics></math>.
-The rate at which KL decreases is the Fisher information
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>∇</mi><mi>ρ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>/</mi><mi>ρ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int |\nabla\rho|^2/\rho\,dx</annotation></semantics></math>.</p>
-<p>For Pearson’s divergence
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(r)=(r-1)^2</annotation></semantics></math>,
-the curvature is constant. The density stays in the flux and we get</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ρ</mi><mi>∇</mi><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\nabla\cdot(2\rho\nabla\rho)=\Delta(\rho^2).</annotation></semantics></math></p>
-<p>Here the diffusivity vanishes at zero. On the whole space, a
-compactly supported initial cloud can retain a sharp moving edge,
-whereas the heat kernel spreads mass everywhere immediately. Juan Luis
-Vázquez explores this finite propagation phenomenon in <a
-href="https://academic.oup.com/book/7922">Chapter 14 of The Porous
-Medium Equation</a>. On the whole space we speak of internal energies
-because there is no uniform probability distribution on all of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>.</p>
-<h2 id="one-parameter-connects-the-two-equations">5. One parameter
-connects the two equations</h2>
-<p>The <a
-href="https://doi.org/10.1111/j.2517-6161.1984.tb01318.x">Cressie–Read
-power divergences</a> arose in goodness-of-fit testing. Their continuous
-counterpart starts with the likelihood ratio
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">R=\rho/q</annotation></semantics></math>.
-Under
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>,
-its mean is one. What if we measure how much its <strong>power
-moments</strong> differ from those of the constant one?</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>𝔼</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>R</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mn>1</mn></mrow><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">D_p(P\Vert Q)=\frac{\mathbb E_Q[R^p]-1}{p(p-1)},\qquad p\ne 0,1.</annotation></semantics></math></p>
-<p>Here
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>λ</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=\lambda+1</annotation></semantics></math>
-in the usual Cressie–Read notation. Assume the moments exist. For
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p&lt;1</annotation></semantics></math>,
-concavity makes the numerator nonpositive and the denominator is
-negative too. Outside this interval convexity makes both nonnegative,
-with a strictly positive denominator.</p>
-<p>Subtracting
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(R-1)</annotation></semantics></math>
-inside the expectation changes nothing. It gives a generator whose value
-and slope vanish at one,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>r</mi><mi>p</mi></msup><mo>−</mo><mn>1</mn><mo>−</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi_p(r)=\frac{r^p-1-p(r-1)}{p(p-1)}.</annotation></semantics></math></p>
-<p>Taking limits at zero and one gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo>−</mo><mo>log</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\varphi_0(r)=r-1-\log r</annotation></semantics></math>
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>log</mo><mi>r</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\varphi_1(r)=r\log r-r+1</annotation></semantics></math>.
-Differentiating twice reveals why this family is so useful here,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>p</mi></msub><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>r</mi><mrow><mi>p</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>a</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>r</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi_p&#39;&#39;(r)=r^{p-2},\qquad a_p(r)=r^{p-1}.</annotation></semantics></math></p>
+<p>Substituting this expression into the continuity equation yields</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><msub><mi>ρ</mi><mi>t</mi></msub><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho_t=\nabla\cdot\left(\rho_t\nabla f&#39;(\rho_t)\right).</annotation></semantics></math></p>
+<p>Finally, applying the chain rule, we obtain the central identity of this post.</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>ρ</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>∇</mi><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\partial\rho}{\partial t}=\nabla\cdot\left(\rho f&#39;&#39;(\rho)\nabla\rho\right).</annotation></semantics></math></p>
+</blockquote>
+<p>Every sufficiently smooth convex generator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> gives rise, at least formally, to a diffusion equation with diffusion coefficient</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a(r)=rf&#39;&#39;(r).</annotation></semantics></math></p>
+<p>There is something particularly elegant about this expression.</p>
+<p><strong>The curvature of a statistical divergence determines how probability mass diffuses through space.</strong></p>
+<p>Moreover, the divergence decreases along the flow,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msub><mi>ℱ</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msub><mo>∫</mo><mi>Ω</mi></msub><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">∥</mo><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>≤</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dt}\mathcal F_f(\rho_t)=-\int_\Omega\rho_t\|\nabla f&#39;(\rho_t)\|^2dx\leq 0.</annotation></semantics></math></p>
+<p>We can now recover several classical partial differential equations.</p>
+<h2 id="recovering-the-heat-equation">4. Recovering the heat equation</h2>
+<p>Consider the Kullback–Leibler divergence.</p>
+<p>Its generator is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>log</mo><mi>r</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(r)=r\log r-r+1.</annotation></semantics></math></p>
+<p>Differentiating twice,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>r</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">f&#39;&#39;(r)=\frac1r.</annotation></semantics></math></p>
+<p>Consequently,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">a(r)=rf&#39;&#39;(r)=1.</annotation></semantics></math></p>
+<p>The diffusion coefficient is constant, and our gradient flow becomes</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mi>ρ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta\rho.</annotation></semantics></math></p>
+</blockquote>
+<p>We have recovered the heat equation.</p>
+<p>Interestingly, we can also establish the converse.</p>
+<p>Suppose that we want a diffusion coefficient that is independent of the density and equal to one. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">rf&#39;&#39;(r)=1.</annotation></semantics></math></p>
+<p>Integrating twice and imposing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(1)=f&#39;(1)=0</annotation></semantics></math>, we obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>log</mo><mi>r</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(r)=r\log r-r+1.</annotation></semantics></math></p>
+<p>Therefore, <strong>KL is the unique normalized <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>-divergence whose Wasserstein gradient flow produces the standard heat equation</strong> in this setting.</p>
+<p>This also gives us the classical entropy dissipation identity,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msub><mo>∫</mo><mi>Ω</mi></msub><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>∇</mi><msub><mi>ρ</mi><mi>t</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><msub><mi>ρ</mi><mi>t</mi></msub></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d}{dt}D_{\mathrm{KL}}(P_t\Vert Q)=-\int_\Omega\frac{\|\nabla\rho_t\|^2}{\rho_t}\,dx.</annotation></semantics></math></p>
+<p>The quantity on the right-hand side is precisely the negative Fisher information.</p>
+<h2 id="from-pearsons-divergence-to-the-porous-medium-equation">5. From Pearson’s divergence to the porous medium equation</h2>
+<p>Consider now Pearson’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>χ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math> divergence,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><msup><mi>χ</mi><mn>2</mn></msup></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">D_{\chi^2}(P\Vert Q)=\int_\Omega(\rho(x)-1)^2dx.</annotation></semantics></math></p>
+<p>In this case, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f&#39;&#39;(r)=2</annotation></semantics></math>. Therefore,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ρ</mi><mi>∇</mi><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\partial_t\rho&amp;=\nabla\cdot(2\rho\nabla\rho)\\&amp;=\Delta(\rho^2).\end{aligned}</annotation></semantics></math></p>
+<p>We obtain the porous medium equation with exponent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>,</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta(\rho^2).</annotation></semantics></math></p>
+</blockquote>
+<p>Unlike the heat equation, the diffusion coefficient now depends on the density.</p>
+<p>Regions of high density diffuse more rapidly, whereas diffusion becomes increasingly weak as the density approaches zero.</p>
+<p>This simple change has remarkable mathematical consequences. In particular, porous medium equations can exhibit finite propagation speed for initially compactly supported densities. For a detailed treatment, see Chapter 14 of Juan Luis Vázquez’s <a href="https://academic.oup.com/book/7922">The Porous Medium Equation</a>.</p>
+<h2 id="a-whole-family-of-diffusion-equations">6. A whole family of diffusion equations</h2>
+<p>We can generalize the previous examples using the power divergence family,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>r</mi><mi>p</mi></msup><mo>−</mo><mi>p</mi><mi>r</mi><mo>+</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>≠</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi_p(r)=\frac{r^p-pr+p-1}{p(p-1)},\qquad p\neq 0,1,</annotation></semantics></math></p>
+<p>with the corresponding continuous limits at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>.</p>
+<p>This family is closely related to the power divergence statistics studied by Cressie and Read (1984). With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>ρ</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">R=\rho/q</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>R</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mathbb E_Q[R]=1</annotation></semantics></math>, we can write</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><msub><mi>φ</mi><mi>p</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>𝔼</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>R</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mn>1</mn></mrow><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">D_{\varphi_p}(P\Vert Q)=\frac{\mathbb E_Q[R^p]-1}{p(p-1)}.</annotation></semantics></math></p>
+<p>The parameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> corresponds to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda+1</annotation></semantics></math> in the Cressie–Read notation. The limits at zero and one recover reverse KL and KL, respectively.</p>
+<p>A straightforward calculation gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>p</mi></msub><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>r</mi><mrow><mi>p</mi><mo>−</mo><mn>2</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi_p&#39;&#39;(r)=r^{p-2}.</annotation></semantics></math></p>
+<p>Hence,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>∇</mi><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><mo>≠</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\partial_t\rho&amp;=\nabla\cdot(\rho^{p-1}\nabla\rho)\\&amp;=\frac1p\Delta(\rho^p),\qquad p\neq0.\end{aligned}</annotation></semantics></math></p>
+<p>We obtain an entire family of classical diffusion equations.</p>
+<div style="overflow-x:auto"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math></th>
+<th style="text-align: left;">Statistical divergence</th>
+<th style="text-align: left;">Wasserstein gradient flow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho</annotation></semantics></math></th>
+<th style="text-align: left;">Equation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></td>
+<td style="text-align: left;">Reverse KL</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>log</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\Delta\log\rho</annotation></semantics></math></td>
+<td style="text-align: left;">Logarithmic diffusion</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td style="text-align: left;">Scaled squared Hellinger</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>Δ</mi><msqrt><mi>ρ</mi></msqrt></mrow><annotation encoding="application/x-tex">2\Delta\sqrt\rho</annotation></semantics></math></td>
+<td style="text-align: left;">Fast diffusion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p&lt;1</annotation></semantics></math></td>
+<td style="text-align: left;">Power divergence</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>p</mi></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac1p\Delta(\rho^p)</annotation></semantics></math></td>
+<td style="text-align: left;">Fast diffusion</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td style="text-align: left;">KL</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\Delta\rho</annotation></semantics></math></td>
+<td style="text-align: left;">Heat equation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></td>
+<td style="text-align: left;">Pearson <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\chi^2/2</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac12\Delta(\rho^2)</annotation></semantics></math></td>
+<td style="text-align: left;">Porous medium</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p&gt;1</annotation></semantics></math></td>
+<td style="text-align: left;">Power divergence</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>p</mi></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac1p\Delta(\rho^p)</annotation></semantics></math></td>
+<td style="text-align: left;">Porous medium</td>
+</tr>
+</tbody>
+</table></div>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math> the generator is twice the unhalved squared Hellinger generator in Section 1. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=2</annotation></semantics></math> it is half the Pearson generator in Section 5. These factors rescale time in the opening experiment.</p>
+<p>The parameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> controls how the local diffusion coefficient depends on the density,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>r</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">a_p(r)=r^{p-1}.</annotation></semantics></math></p>
+<ul>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p&lt;1</annotation></semantics></math>, diffusion is stronger in low-density regions.</li>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>, diffusion is independent of the density.</li>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p&gt;1</annotation></semantics></math>, diffusion is stronger in high-density regions.</li>
+</ul>
+<p>A single statistical parameter allows us to move continuously between three qualitatively different diffusion regimes.</p>
 <div class="panel">
 <div class="label">
 Experiment 03   /   Change the power
@@ -263,166 +292,121 @@ Diffusivity aₚ(r)
 </div>
 <p><small id="readout"></small></p>
 </div>
-<p>For example, at one quarter of the equilibrium density, Hellinger
-gives diffusivity 2, KL gives 1 and normalized Pearson gives ¼. At four
-times equilibrium, the order reverses. This explains why the peak and
-the low-density edges in the opening experiment tell different
-stories.</p>
-<h3 id="which-equation-does-each-divergence-generate">Which equation does each divergence generate?</h3>
-<p>For a uniform target on a unit-volume domain, the middle column gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho</annotation></semantics></math>. The general power laws include Hellinger at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math> and normalized Pearson at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=2</annotation></semantics></math>.</p>
-<div style="overflow-x:auto"><table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th scope="col" style="text-align: left;">Divergence</th>
-<th scope="col" style="text-align: left;">Wasserstein gradient flow</th>
-<th scope="col" style="text-align: left;">Equation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Reverse KL</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>log</mo><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\Delta\log\rho</annotation></semantics></math></td>
-<td style="text-align: left;">Logarithmic diffusion</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Scaled squared Hellinger (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>H</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4H^2</annotation></semantics></math>)</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>Δ</mi><msqrt><mi>ρ</mi></msqrt></mrow><annotation encoding="application/x-tex">2\Delta\sqrt{\rho}</annotation></semantics></math></td>
-<td style="text-align: left;">Fast diffusion</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Power (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p&lt;1</annotation></semantics></math>)</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>p</mi></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac1p\Delta(\rho^p)</annotation></semantics></math></td>
-<td style="text-align: left;">Fast diffusion</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">KL</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\Delta\rho</annotation></semantics></math></td>
-<td style="text-align: left;">Heat equation</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Pearson <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\chi^2/2</annotation></semantics></math></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac12\Delta(\rho^2)</annotation></semantics></math></td>
-<td style="text-align: left;">Porous medium</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Power (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p&gt;1</annotation></semantics></math>)</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mi>p</mi></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac1p\Delta(\rho^p)</annotation></semantics></math></td>
-<td style="text-align: left;">Porous medium</td>
-</tr>
-</tbody>
-</table></div>
-<p>For example, the cubic power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p=3</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\partial_t\rho=\frac13\Delta(\rho^3)</annotation></semantics></math>.</p>
-
-<p>Here
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>∫</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>ρ</mi></msqrt><mo>−</mo><msqrt><mi>q</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">H^2=\tfrac12\int(\sqrt\rho-\sqrt q)^2dx</annotation></semantics></math>.
-The factor of two relative to the earlier Pearson example changes the
-clock. This normalization sets
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_p(1)=1</annotation></semantics></math>
-for every power.</p>
-<h2 id="near-equilibrium-the-differences-fade">6. Near equilibrium, the
-differences fade</h2>
-<p>Write
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">\rho=1+\varepsilon u</annotation></semantics></math>
-with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>u</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\int u=0</annotation></semantics></math>.
-Taylor expansion for a smooth bounded perturbation gives</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>ε</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>∫</mo><msup><mi>u</mi><mn>2</mn></msup><mi>d</mi><mi>x</mi><mo>+</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>ε</mi><mn>3</mn></msup></mrow><mn>6</mn></mfrac><mo>∫</mo><msup><mi>u</mi><mn>3</mn></msup><mi>d</mi><mi>x</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">D_p(P\Vert Q)=\frac{\varepsilon^2}{2}\int u^2dx+
-\frac{(p-2)\varepsilon^3}{6}\int u^3dx+O(\varepsilon^4).</annotation></semantics></math></p>
-<p>The leading term is half the Pearson divergence for every
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
-Now expand the diffusion law around the same density,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>u</mi><mo>=</mo><mi>Δ</mi><mi>u</mi><mo>+</mo><mi>ε</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>∇</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t u=\Delta u+\varepsilon(p-1)\nabla\cdot(u\nabla u)+O(\varepsilon^2).</annotation></semantics></math></p>
-<p><strong>The same normalization explains two observations.</strong>
-Near equilibrium the discrepancies agree to second order, and their
-flows agree to first order. If the initial density is almost uniform, it
-will be difficult to tell which divergence generated the motion.</p>
-<h2 id="reading-a-statistical-loss-from-a-pde">7. Reading a statistical
-loss from a PDE</h2>
-<p>Suppose an experiment instead gives us a positive continuous
-diffusivity
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a(r)</annotation></semantics></math>.
-Which loss could have generated it? Solve
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">f&#39;&#39;(r)=a(r)/r</annotation></semantics></math>
-with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(1)=f&#39;(1)=0</annotation></semantics></math>,</p>
+<h3 id="an-interesting-observation">An interesting observation</h3>
+<p>Despite their different nonlinear dynamics, all these normalized divergences satisfy</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>p</mi></msub><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\varphi_p&#39;&#39;(1)=1.</annotation></semantics></math></p>
+<p>Consider a small perturbation around equilibrium,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>ε</mi><msub><mi>u</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mo>∫</mo><mi>Ω</mi></msub><msub><mi>u</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\rho_t(x)=1+\varepsilon u_t(x),\qquad\int_\Omega u_t(x)\,dx=0.</annotation></semantics></math></p>
+<p>Expanding the diffusion equation,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>ε</mi><msub><mi>∂</mi><mi>t</mi></msub><mi>u</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>ε</mi><mi>∇</mi><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>ε</mi><mi>Δ</mi><mi>u</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\varepsilon\partial_tu&amp;=\nabla\cdot\left((1+\varepsilon u)^{p-1}\varepsilon\nabla u\right)\\
+&amp;=\varepsilon\Delta u+O(\varepsilon^2).
+\end{aligned}</annotation></semantics></math></p>
+<p>Therefore, to first order,</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>u</mi><mo>=</mo><mi>Δ</mi><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_tu=\Delta u.</annotation></semantics></math></p>
+</blockquote>
+<p>All these nonlinear diffusion equations behave like the heat equation sufficiently close to equilibrium.</p>
+<p>There is a statistical counterpart to this observation,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><msub><mi>φ</mi><mi>p</mi></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>χ</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ε</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">D_{\varphi_p}(P\Vert Q)=\frac12\chi^2(P\Vert Q)+O(\varepsilon^3),</annotation></semantics></math></p>
+<p>for bounded perturbations of the form above.</p>
+<p><strong>The local equivalence of statistical divergences is reflected in the local equivalence of their Wasserstein gradient flows.</strong></p>
+<h2 id="can-we-recover-a-divergence-from-a-pde">7. Can we recover a divergence from a PDE?</h2>
+<p>So far, we have started with a statistical divergence and derived its corresponding diffusion equation.</p>
+<p>We can also proceed in the opposite direction.</p>
+<p>Suppose we are given a nonlinear diffusion equation,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>∇</mi><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\partial_t\rho=\nabla\cdot(a(\rho)\nabla\rho),</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>∞</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a:(0,\infty)\rightarrow(0,\infty)</annotation></semantics></math> is continuous.</p>
+<p>Which statistical divergence is being minimized?</p>
+<p>From our previous calculations, we simply need to solve</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>r</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">f&#39;&#39;(r)=\frac{a(r)}r.</annotation></semantics></math></p>
+<p>Integrating twice, with the normalization <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(1)=f&#39;(1)=0</annotation></semantics></math>, yields</p>
+<blockquote>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mi>r</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>s</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">f(r)=\int_1^r(r-s)\frac{a(s)}s\,ds.</annotation></semantics></math></p>
-<p>This pins down the generator within our uniform-target, scalar
-Wasserstein model. For instance,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>λ</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">a(r)=1+2\lambda r</annotation></semantics></math>
-with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math>
-yields
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>log</mo><mi>r</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>λ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(r)=r\log r-r+1+\lambda(r-1)^2</annotation></semantics></math>.
-The equation</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mi>ρ</mi><mo>+</mo><mi>λ</mi><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta\rho+\lambda\Delta(\rho^2)</annotation></semantics></math></p>
-<p>therefore minimizes KL plus
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
-times Pearson’s divergence. The linear part keeps diffusion active even
-at low concentrations.</p>
-<h2 id="what-if-moving-in-one-direction-costs-more">8. What if moving in
-one direction costs more?</h2>
-<p>Return to a positive, possibly nonuniform target
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.
-Write
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>ρ</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r=\rho/q</annotation></semantics></math>.
-The first variation is now
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f&#39;(r)</annotation></semantics></math>.
-For KL this gives the Fokker–Planck equation
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mi>ρ</mi><mo>+</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>∇</mi><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta\rho+\nabla\cdot(\rho\nabla V)</annotation></semantics></math>
-when
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∝</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>V</mi></mrow></msup></mrow><annotation encoding="application/x-tex">q\propto e^{-V}</annotation></semantics></math>.</p>
-<p>We can also change the cost of transport. Let
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(x)</annotation></semantics></math>
-be a positive definite symmetric matrix and replace
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">|v|^2</annotation></semantics></math>
-by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mi>⊤</mi></msup><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v^\top G(x)v</annotation></semantics></math>.
-Keeping both densities relative to Lebesgue measure, the same
-minimization gives</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>∇</mi><mo>⋅</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>ρ</mi><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\nabla\cdot\big(\rho G^{-1}\nabla f&#39;(r)\big).</annotation></semantics></math></p>
-<p>Imagine a channel in which motion along its length is cheap and
-motion across its width is expensive. The target stays the same, but the
-path towards it changes. To compare geometries fairly we need to limit
-the available mobility, for example by fixing the average trace of
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">G^{-1}</annotation></semantics></math>
-and bounding its eigenvalues. Otherwise we could speed up every
-direction by simply changing the clock.</p>
-<p>This leaves a question I would like to explore. <strong>Under the
-same mobility budget, would the geometry that dissipates KL fastest also
-be the best one for Hellinger?</strong> Their normalized flows agree
-near equilibrium. The best place to look for a difference is the moment
-the drop first hits the water.</p>
-<h2 id="further-reading">Further reading</h2>
+</blockquote>
+<p>Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a(r)&gt;0</annotation></semantics></math>, the resulting generator is strictly convex.</p>
+<p>We thus obtain a correspondence between positive continuous scalar diffusion coefficients and normalized twice continuously differentiable generators with positive second derivative.</p>
+<h3 id="a-mixture-of-heat-and-porous-medium-diffusion">A mixture of heat and porous medium diffusion</h3>
+<p>Consider the equation</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mi>ρ</mi><mo>+</mo><mi>λ</mi><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>λ</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta\rho+\lambda\Delta(\rho^2),\qquad\lambda&gt;0.</annotation></semantics></math></p>
+<p>Its diffusion coefficient is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>λ</mi><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">a(r)=1+2\lambda r.</annotation></semantics></math></p>
+<p>Consequently,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>r</mi></mfrac><mo>+</mo><mn>2</mn><mi>λ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">f&#39;&#39;(r)=\frac1r+2\lambda.</annotation></semantics></math></p>
+<p>Integrating twice gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>log</mo><mi>r</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>λ</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">f(r)=r\log r-r+1+\lambda(r-1)^2.</annotation></semantics></math></p>
+<p>The corresponding objective function is therefore</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℱ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>λ</mi><msub><mi>D</mi><msup><mi>χ</mi><mn>2</mn></msup></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal F(\rho)=D_{\mathrm{KL}}(P\Vert Q)+\lambda D_{\chi^2}(P\Vert Q).</annotation></semantics></math></p>
+</blockquote>
+<p>Combining statistical divergences produces a corresponding combination of diffusion operators.</p>
+<h2 id="what-happens-when-the-target-is-not-uniform">8. What happens when the target is not uniform?</h2>
+<p>Let us return to the general definition,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℱ</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathcal F_f(\rho)=\int_\Omega q(x)f\left(\frac{\rho(x)}{q(x)}\right)dx.</annotation></semantics></math></p>
+<p>Its first variation is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>δ</mi><msub><mi>ℱ</mi><mi>f</mi></msub></mrow><mrow><mi>δ</mi><mi>ρ</mi></mrow></mfrac><mo>=</mo><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>ρ</mi><mi>q</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\delta\mathcal F_f}{\delta\rho}=f&#39;\left(\frac{\rho}{q}\right).</annotation></semantics></math></p>
+<p>The Wasserstein gradient flow becomes</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>ρ</mi><mi>q</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\nabla\cdot\left(\rho\nabla f&#39;\left(\frac{\rho}{q}\right)\right).</annotation></semantics></math></p>
+</blockquote>
+<p>For the KL divergence, this simplifies to</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mi>ρ</mi><mo>−</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>∇</mi><mo>log</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta\rho-\nabla\cdot(\rho\nabla\log q).</annotation></semantics></math></p>
+<p>If the target distribution is of the form</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>Z</mi></mfrac><msup><mi>e</mi><mrow><mi>−</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">q(x)=\frac1Z e^{-V(x)},</annotation></semantics></math></p>
+<p>we recover the Fokker–Planck equation,</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>Δ</mi><mi>ρ</mi><mo>+</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><mi>∇</mi><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\Delta\rho+\nabla\cdot(\rho\nabla V).</annotation></semantics></math></p>
+</blockquote>
+<p>On <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mi>d</mi></msup><annotation encoding="application/x-tex">\mathbb R^d</annotation></semantics></math>, under suitable regularity and integrability assumptions, this is precisely the evolution of the probability density associated with overdamped Langevin dynamics,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>−</mi><mi>∇</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>+</mo><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">dX_t=-\nabla V(X_t)\,dt+\sqrt2\,dB_t.</annotation></semantics></math></p>
+<p>On a bounded domain, a no-flux boundary condition corresponds to reflecting the process at the boundary.</p>
+<p>A classical connection between stochastic processes, Bayesian sampling and variational optimization emerges naturally from the same framework.</p>
+<h2 id="what-if-we-change-the-geometry">9. What if we change the geometry?</h2>
+<p>Throughout this post, we have explored what happens when we change the statistical divergence while keeping the Wasserstein geometry fixed.</p>
+<p>There is another possibility.</p>
+<p>Suppose we equip the underlying space with a Riemannian metric <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(x)</annotation></semantics></math>. The squared norm associated with a velocity field becomes</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>v</mi><msubsup><mo stretchy="false" form="postfix">∥</mo><mrow><mi>ρ</mi><mo>,</mo><mi>G</mi></mrow><mn>2</mn></msubsup><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><mi>v</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\|v\|_{\rho,G}^2=\int_\Omega v(x)^\top G(x)v(x)\rho(x)\,dx.</annotation></semantics></math></p>
+<p>Keeping the target distribution and the divergence fixed, and writing densities with respect to Lebesgue measure, the resulting gradient flow is</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ρ</mi><mo>=</mo><mi>∇</mi><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ρ</mi><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>ρ</mi><mi>q</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_t\rho=\nabla\cdot\left(\rho G^{-1}\nabla f&#39;\left(\frac{\rho}{q}\right)\right).</annotation></semantics></math></p>
+</blockquote>
+<p>Its dissipation rate is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">‖</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mi>Ω</mi></msub><msub><mi>ρ</mi><mi>t</mi></msub><msubsup><mrow><mo stretchy="true" form="prefix">∥</mo><mi>∇</mi><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>ρ</mi><mi>t</mi></msub><mi>q</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">∥</mo></mrow><msup><mi>G</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mn>2</mn></msubsup><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\frac{d}{dt}D_f(P_t\Vert Q)=\int_\Omega\rho_t\left\|\nabla f&#39;\left(\frac{\rho_t}{q}\right)\right\|_{G^{-1}}^2dx.</annotation></semantics></math></p>
+<p>The minimizer remains unchanged, but the convergence rate may depend strongly on the geometry.</p>
+<p>This raises an interesting question.</p>
+<blockquote>
+<p>Given a statistical divergence and a target probability distribution, can we design a Riemannian geometry that maximizes the rate of convergence to equilibrium?</p>
+</blockquote>
+<p>To make this question meaningful, we must constrain the admissible metrics. Otherwise, a simple rescaling of the metric would accelerate time arbitrarily.</p>
+<p>More interestingly, <strong>is the optimal geometry the same for every statistical divergence?</strong></p>
+<p>The local analysis suggests that normalized divergences share the same linearized dynamics. Far from equilibrium, however, their nonlinear behavior may lead to quite different answers.</p>
+<p>I find this one of the most intriguing aspects of the interaction between information theory, differential geometry and optimal transport.</p>
+<h2 id="final-thoughts">10. Final thoughts</h2>
+<p>The connection between statistical divergences and diffusion equations can be summarized by a surprisingly simple identity,</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a(r)=rf&#39;&#39;(r).</annotation></semantics></math></p>
+</blockquote>
+<p>Starting from a statistical divergence, we can derive a diffusion equation. Starting from a scalar diffusion coefficient, we can reconstruct a corresponding divergence.</p>
+<p>The statistical objective determines what we minimize.</p>
+<p>The geometry determines how we move towards the minimizer.</p>
+<p>Together, they determine the evolution equation.</p>
+<h2 id="references-and-further-reading">References and further reading</h2>
+<h3 id="statistical-divergences">Statistical divergences</h3>
 <ul>
-<li><strong>Cressie &amp; Read (1984).</strong> <a
-href="https://doi.org/10.1111/j.2517-6161.1984.tb01318.x">Multinomial
-Goodness-of-Fit Tests</a> introduces the statistical family behind the
-power slider.</li>
-<li><strong>Jordan, Kinderlehrer &amp; Otto (1998).</strong> <a
-href="https://doi.org/10.1137/S0036141096303359">The Variational
-Formulation of the Fokker–Planck Equation</a> develops the time-discrete
-variational approach.</li>
-<li><strong>Benamou &amp; Brenier (2000).</strong> <a
-href="https://doi.org/10.1007/s002110050002">A computational fluid
-mechanics solution to the Monge–Kantorovich mass transfer problem</a>
-connects kinetic energy with optimal transport.</li>
-<li><strong>Felix Otto (2001).</strong> <a
-href="https://doi.org/10.1081/PDE-100002243">The geometry of dissipative
-evolution equations</a> develops the Riemannian view of porous medium
-diffusion.</li>
-<li><strong>Juan Luis Vázquez.</strong> <a
-href="https://academic.oup.com/book/7922">The Porous Medium Equation:
-Mathematical Theory</a>, Oxford University Press. Start with Chapters 1
-and 14 for the physical interpretation and propagation of fronts.</li>
-<li><strong>Filippo Santambrogio (2017).</strong> <a
-href="https://arxiv.org/abs/1609.03890">Euclidean, Metric, and
-Wasserstein Gradient Flows</a> is a good starting point for the general
-theory.</li>
+<li><strong>Csiszár, I. (1967).</strong> Information-type measures of difference of probability distributions and indirect observations. <em>Studia Scientiarum Mathematicarum Hungarica</em>, 2, 299–318. A foundational treatment of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>-divergences.</li>
+<li><strong>Cressie, N. &amp; Read, T. R. C. (1984).</strong> <a href="https://doi.org/10.1111/j.2517-6161.1984.tb01318.x">Multinomial Goodness-of-Fit Tests</a>. <em>Journal of the Royal Statistical Society, Series B</em>, 46(3), 440–464. The statistical origins of the power divergence family.</li>
+</ul>
+<h3 id="wasserstein-gradient-flows">Wasserstein gradient flows</h3>
+<ul>
+<li><strong>Jordan, R., Kinderlehrer, D. &amp; Otto, F. (1998).</strong> <a href="https://doi.org/10.1137/S0036141096303359">The Variational Formulation of the Fokker–Planck Equation</a>. <em>SIAM Journal on Mathematical Analysis</em>, 29(1), 1–17. The variational scheme now known as JKO.</li>
+<li><strong>Benamou, J.-D. &amp; Brenier, Y. (2000).</strong> <a href="https://doi.org/10.1007/s002110050002">A computational fluid mechanics solution to the Monge–Kantorovich mass transfer problem</a>. <em>Numerische Mathematik</em>, 84, 375–393. The dynamic formulation of optimal transport.</li>
+<li><strong>Otto, F. (2001).</strong> <a href="https://doi.org/10.1081/PDE-100002243">The Geometry of Dissipative Evolution Equations: The Porous Medium Equation</a>. <em>Communications in Partial Differential Equations</em>, 26, 101–174. The geometric interpretation behind Section 5.</li>
+<li><strong>Ambrosio, L., Gigli, N. &amp; Savaré, G. (2008).</strong> <em>Gradient Flows in Metric Spaces and in the Space of Probability Measures</em>. Birkhäuser. A rigorous foundation for gradient flows in metric spaces.</li>
+<li><strong>Santambrogio, F. (2017).</strong> <a href="https://arxiv.org/abs/1609.03890">Euclidean, Metric, and Wasserstein Gradient Flows: An Overview</a>. <em>Bulletin of Mathematical Sciences</em>, 7, 87–154. An accessible introduction to the general theory.</li>
+</ul>
+<h3 id="nonlinear-diffusion-equations">Nonlinear diffusion equations</h3>
+<ul>
+<li><strong>Vázquez, J. L.</strong> <a href="https://academic.oup.com/book/7922">The Porous Medium Equation: Mathematical Theory</a>. Oxford University Press. Chapter 14 explores propagation properties, including the motion of the boundary of the support.</li>
 </ul>
 <p><em>Numerical note.</em> The opening plot uses 100 finite-volume
 cells on the unit interval with zero boundary flux, a Gaussian bump on a
