@@ -6,13 +6,16 @@ html.embedded main{padding:0}html.embedded body{background:transparent}html.embe
 html.dark body{background:#121d28;color:#e8eef2;--ink:#34536b;--blue:#8dc5ea;--gold:#ffbc69;--paper:#192a37;--line:#415666}
 html.dark aside{background:#203341}html.dark small,html.dark .sub,html.dark footer{color:#bed0da}html.dark .tag{color:#ffbc69}html.dark button,html.dark select{border-color:#526979}
 @media(max-width:395px){.keys small{font-size:10px}.big{font-size:18px}.tag{max-width:60%}.stage,article,aside{padding:10px}.matrix{font-size:13px;gap:3px 8px}#ellipse{width:64px;height:70px}.tensor{gap:3px}.legend{font-size:12px}}
+.compare{display:block;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}.green{color:#087564}html.dark .green{color:#6ad7ba}.compare span:before{content:"";display:inline-block;width:22px;border-top:3px dotted;vertical-align:middle;margin-right:6px}.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}@media(max-width:600px){.keys{grid-template-columns:1fr 1fr}.legend{flex-wrap:wrap}}
 </style>
 <main><header><span class="tag">Interactive lab &nbsp; / &nbsp; Wasserstein</span><button id="reset">↺ Reset</button></header>
-<h1>The geometry of descent</h1><p class="sub">Both flows start from the same Gaussian. Change the cost of moving in each direction and watch which distribution gets closer to equilibrium first.</p>
+<h1>The geometry of descent</h1><p class="sub">All flows start from the same Gaussian. Change the cost of moving in each direction and watch which distribution gets closer to equilibrium first.</p>
 <div class="board"><section class="stage">
-<div class="bar"><div class="legend"><span class="gold">Metric G(t)</span><span class="blue">Euclidean I</span></div><div class="tabs"><button class="active" id="valley">3D valley</button><button id="plane">Contours</button></div></div>
+<div class="bar"><div class="legend"><span class="gold">KL · metric G(t)</span><span class="blue">KL · standard W₂</span></div><div class="tabs"><button class="active" id="valley">3D valley</button><button id="plane">Contours</button></div></div>
+<label class="compare"><input type="checkbox" id="wflow"> <span class="green">Compare with the W₂ gradient flow of ½ W₂²</span></label>
+<small id="explainW" hidden>The dotted path minimizes ½ W₂² using the standard Wasserstein metric. The valley and the chart still show KL for every path. Try “Tilted axes” to separate the paths.</small>
 <canvas id="scene" aria-label="Trajectories on the KL surface"></canvas><small id="hint"></small>
-<div class="keys"><div><small>KL · metric G</small><span class="big gold" id="kg"></span></div><div><small>KL · Euclidean</small><span class="big blue" id="ki"></span></div><div><small>Initial KL</small><span class="big" id="k0"></span></div></div>
+<div class="keys"><div><small>KL · metric G</small><span class="big gold" id="kg"></span></div><div><small>KL · standard W₂</small><span class="big blue" id="ki"></span></div><div id="wk" hidden><small>KL · ½ W₂² flow</small><span class="big green" id="kw"></span></div><div><small>Initial KL</small><span class="big" id="k0"></span></div></div>
 <div class="play"><button id="back" aria-label="Return to time zero">↤</button><button id="go" aria-label="Play">▶</button><input id="time" type="range" min="0" max="6" step=".005" value=".65" aria-label="Time"><output id="clock"></output><select id="speed" aria-label="Playback speed"><option value=".2">½×</option><option value=".4" selected>1×</option><option value=".8">2×</option><option value="1.6">4×</option></select></div>
 <p id="note"></p></section>
 <aside><div><h2>Riemannian metric</h2><select id="preset" aria-label="Examples"><option value="match">Matched to the valley</option><option value="eye">Identity</option><option value="tilt">Tilted axes</option><option value="bad">Expensive first axis</option><option value="turn">Rotating metric</option><option value="own" disabled>Custom</option></select>
@@ -26,11 +29,13 @@ html.dark aside{background:#203341}html.dark small,html.dark .sub,html.dark foot
 <div class="divider"><div class="row"><strong>Initial mean</strong><button id="change">Move start</button></div><div class="row"><span id="initial" class="num"></span><small>Target (0, 0)</small></div></div>
 </div></aside></div>
 <div class="pair"><article><div class="row"><h2>KL decay</h2><label><input id="log" type="checkbox"> Log</label></div><canvas id="history" aria-label="KL over time"></canvas><small>Drag the vertical line to change time. Lower curves are closer to the target.</small></article>
-<article><div class="row"><h2>Marginal density</h2><div class="tabs"><button id="x" class="active">x₁</button><button id="y">x₂</button></div></div><canvas id="density" aria-label="Marginals of the two distributions and their target"></canvas><small>The shaded curve is the target. The KL values above account for both coordinates together.</small></article></div>
+<article><div class="row"><h2>Marginal density</h2><div class="tabs"><button id="x" class="active">x₁</button><button id="y">x₂</button></div></div><canvas id="density" aria-label="Marginals of the distributions and their target"></canvas><small>The shaded curve is the target. The KL values above account for both coordinates together.</small></article></div>
 <details open><summary>How to read the valley</summary>
 <p>Every point in the valley represents a two-dimensional Gaussian with mean m and covariance Σ = diag(1, ¼). Its height is the KL divergence from that Gaussian to the centered Gaussian with the same covariance.</p>
 <p class="math">F(m) = ½ (m₁² + 4m₂²) &nbsp; · &nbsp; ṁ = −G(t)⁻¹ (m₁, 4m₂)ᵀ</p>
-<p>With the identity metric, the second coordinate decays four times as fast as the first. Choose “Matched to the valley” to give more mobility to the slower direction. Both coordinates now decay at the same rate. Look for the time when the two KL curves cross.</p>
+<p>Blue shows the standard Wasserstein gradient flow of KL (G = I). Ochre uses the same KL objective with a different ground metric G(t). The optional green path keeps the blue geometry and changes the objective to half the squared Wasserstein distance.</p>
+<p>Here the optimal transport to the target is translation by −m. This attains the lower bound given by the squared distance between the means, so ½ W₂² = ½ ‖m‖². The green flow solves ṁ = −m, hence m(t) = e⁻ᵗ m(0). Its KL therefore equals e⁻²ᵗ times its initial KL. With “Matched to the valley”, green and ochre follow the same straight line at different speeds.</p>
+<p>With the identity metric for KL, the second coordinate decays four times as fast as the first. Choose “Matched to the valley” to give more mobility to the slower direction. Both coordinates now decay at the same rate. Look for the time when the two KL curves cross.</p>
 <p>Try “Rotating metric” and edit the initial and final matrices. Each edit recomputes the entire path from the same starting point. Faint lines show the rest of the trajectory. Choose “Contours” to move the starting point.</p></details>
 <details><summary>Mathematical model and numerical method</summary>
 <p>The Wasserstein gradient flow of KL uses a spatially constant metric. With H = Σ⁻¹ and A(t) = G(t)⁻¹, the density satisfies ∂ₜρ = div[A(t)(∇ρ + ρ Hx)]. Substituting ρ = N(m, Σ) gives ∇ρ = −ρ H(x−m). The Gaussian translates with velocity −A(t)Hm while its covariance stays fixed. This differs from heat spreading along an insulated rod.</p>
@@ -65,9 +70,9 @@ function metric(t){
 }
 function vel(t,x,y){const [,,,a,b,c]=metric(t);return [-a*x-4*b*y,-b*x-4*c*y]}
 function compute(){
- let [x,y]=init;paths=[[],[]];
+ let [x,y]=init;paths=[[],[],[]];
  for(let i=0;i<=N;i++){
- let t=i*dt;paths[0].push([x,y]);paths[1].push([init[0]*Math.exp(-t),init[1]*Math.exp(-4*t)]);
+ let t=i*dt;paths[0].push([x,y]);paths[2].push([init[0]*Math.exp(-t),init[1]*Math.exp(-t)]);paths[1].push([init[0]*Math.exp(-t),init[1]*Math.exp(-4*t)]);
  let a=vel(t,x,y),b=vel(t+dt/2,x+a[0]*dt/2,y+a[1]*dt/2),c=vel(t+dt/2,x+b[0]*dt/2,y+b[1]*dt/2),d=vel(t+dt,x+c[0]*dt,y+c[1]*dt);
  x+=dt*(a[0]+2*b[0]+2*c[0]+d[0])/6;y+=dt*(a[1]+2*b[1]+2*c[1]+d[1])/6
  }
@@ -105,27 +110,27 @@ function surface(n){
  for(let j of [8,12,16,20]){let r=R*j/20,p=ring(r,-0.65);label((r*r/2).toFixed(1),[p[0]+3,p[1]+11],gray,'left',11)}
  }
  const origin=project([0,0]);dot(origin,ink,5);label('Q',[origin[0]+10,origin[1]+13],ink,'left',14);
- for(let j of [1,0]){
- let P=paths[j],color=j?blue:gold,dash=j?[6,5]:[];
+ for(let j of indices()){
+ let P=paths[j],color=tint(j),dash=pattern(j);
  function trace(a,b){let L=[];for(let i=a;i<b;i+=5)L.push(project(P[i]));L.push(project(P[b]));return L}
- line(trace(n,N),color+'62',2,dash);line(trace(0,n),color,j?2.6:3.3,dash);
+ line(trace(n,N),color+'62',2,dash);line(trace(0,n),color,j===2?5.8:j?2.6:3.3,dash);
  for(let k of [100,250,500,1000,2000])if(k<n&&F(P[k])>.07)dot(project(P[k]),color,3)
  }
  let q=project(init);dot(q,ink,5);label('P₀',[clamp(q[0],14,w-14),q[1]-14],ink,'center',14);
- for(let j of [1,0])dot(project(paths[j][n]),j?blue:gold,j?8:5.8)
+ for(let j of indices())dot(project(paths[j][n]),tint(j),j===2?10:j?8:5.8)
 }
 function plotKL(n){
  canvas('history');let log=$('log').checked,M=Math.max(1e-10,F(init)),X=i=>42+(w-56)*i/N,Y=v=>h-26-(h-42)*(log?clamp(1+Math.log10(Math.max(1e-8,v/M))/8,0,1):v/M);
  for(let j=0;j<=4;j++){let v=log?M*10**(-2*j):M*(4-j)/4,y=Y(v);line([[42,y],[w-14,y]],'#dce2e1');label(log?(j?'1e−'+2*j:'1'):v.toFixed(2),[36,y],gray,'right',11)}
  for(let j=0;j<=6;j++)label(j,[X(j*1000),h-10]);label('t',[w-2,h-10]);
- for(let j of [1,0])line(seq(600,s=>[X(s*N),Y(F(paths[j][Math.round(s*N)]))]),j?blue:gold,2.4,j?[5,4]:[]);
- line([[X(n),8],[X(n),h-26]],ink,1,[3,3]);for(let j of [1,0])dot([X(n),Y(F(paths[j][n]))],j?blue:gold,j?6:4.7)
+ for(let j of indices())line(seq(600,s=>[X(s*N),Y(F(paths[j][Math.round(s*N)]))]),tint(j),2.4,pattern(j));
+ line([[X(n),8],[X(n),h-26]],ink,1,[3,3]);for(let j of indices())dot([X(n),Y(F(paths[j][n]))],tint(j),j===2?8:j?6:4.7)
 }
 function density(n){
  canvas('density');let sigma=axis?.5:1,r=axis?3:6,X=x=>16+(w-32)*(.5+x/(2*r));
- for(let j of [2,1,0]){
- let m=j===2?0:paths[j][n][axis],L=seq(260,t=>{let x=(2*t-1)*r;return [X(x),h-26-(h-48)*Math.exp(-.5*((x-m)/sigma)**2)]});
- if(j===2)line([[16,h-26],...L,[w-16,h-26]],'#9ba9ad',1,[],(ink==='#17344b'?'#e6e9e5':'#405262'));else{line(L,j?blue:gold,2.6,j?[6,4]:[]);dot([X(m),22],j?blue:gold,j?6:4.5)}
+ for(let j of [3,...indices()]){
+ let m=j===3?0:paths[j][n][axis],L=seq(260,t=>{let x=(2*t-1)*r;return [X(x),h-26-(h-48)*Math.exp(-.5*((x-m)/sigma)**2)]});
+ if(j===3)line([[16,h-26],...L,[w-16,h-26]],'#9ba9ad',1,[],(ink==='#17344b'?'#e6e9e5':'#405262'));else{line(L,tint(j),2.6,pattern(j));dot([X(m),22],tint(j),j===2?8:j?6:4.5)}
  }
  for(let i=-3;i<=3;i++)label(i*r/3,[X(i*r/3),h-10]);
 }
@@ -135,12 +140,15 @@ function tensor(t){
  for(let k of [0,1])line(k?[[w/2,1],[w/2,h-1]]:[[1,h/2],[w-1,h/2]],'#a5b4be');
  line(seq(150,u=>{let x=Math.cos(u*tau),y=Math.sin(u*tau),r=35*Math.sqrt(l/(a*x*x+2*c*x*y+b*y*y));return [w/2+x*r,h/2-y*r]}),gold,1.8,[],'#eeb75c42')
 }
+const indices=()=>$('wflow').checked?[2,1,0]:[1,0],tint=j=>j===2?(ink==='#17344b'?'#087564':'#6ad7ba'):j?blue:gold,pattern=j=>j===2?[1,7]:j?[6,4]:[];
+$('wflow').onchange=()=>draw();
 function draw(){
  let n=Math.round(1000*$('time').value),t=n/1000,k=F(paths[0][n]),i=F(paths[1][n]);
+ $('wk').hidden=$('explainW').hidden=!$('wflow').checked;$('kw').textContent=fmt(F(paths[2][n]));
  $('clock').textContent='t = '+t.toFixed(3);$('kg').textContent=fmt(k);$('ki').textContent=fmt(i);$('k0').textContent=fmt(F(init));
  $('initial').textContent='('+init.map(x=>x.toFixed(2)).join(', ')+')';
- $('hint').textContent=topView?'Click or drag inside the ellipse to move P₀.':'Drag to rotate. Dots mark matching times on both paths.';
- $('note').textContent=Math.abs(k-i)<1e-10?'The two KL values agree at this precision.':(k<i?'Metric G':'The identity metric')+' has '+(100*(1-Math.min(k,i)/Math.max(k,i))).toFixed(1)+'% lower KL at this time.';
+ $('hint').textContent=topView?'Click or drag inside the ellipse to move P₀.':'Drag to rotate. Dots mark matching times on the paths.';
+ $('note').textContent=Math.abs(k-i)<1e-10?'The two KL-driven flows agree in KL at this precision.':(k<i?'Metric G':'Standard W₂')+' has '+(100*(1-Math.min(k,i)/Math.max(k,i))).toFixed(1)+'% lower KL than the other KL-driven flow.';
  surface(n);plotKL(n);density(n);tensor(t)
 }
 function play(on){playing=on;$('go').textContent=on?'Ⅱ':'▶';$('go').setAttribute('aria-label',on?'Pause':'Play');stamp=performance.now()}
@@ -172,7 +180,7 @@ for(let id of ['scene','history']){
  $(id).onpointermove=e=>{if(drag&&e.currentTarget.hasPointerCapture(e.pointerId))move(e)};
  $(id).onlostpointercapture=()=>drag=null
 }
-function reset(){play(false);angle=-.46;init=[-2.65,1.08];$('time').value=.65;$('speed').value=.4;$('dur').value=2;$('budget').checked=true;$('log').checked=false;$('preset').value='match';preset('match');$('log').onchange();view(false);marginal(0)}
+function reset(){$("wflow").checked=false;play(false);angle=-.46;init=[-2.65,1.08];$('time').value=.65;$('speed').value=.4;$('dur').value=2;$('budget').checked=true;$('log').checked=false;$('preset').value='match';preset('match');$('log').onchange();view(false);marginal(0)}
 $('reset').onclick=reset;window.addEventListener('resize',draw);if(window.frameElement){
  const host=window.frameElement, root=host.ownerDocument.documentElement;
  document.documentElement.classList.add('embedded');
