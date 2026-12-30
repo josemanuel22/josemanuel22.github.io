@@ -8,13 +8,17 @@ excerpt: "How Wasserstein gradient flows connect KL, Hellinger and Pearson diver
 tags: [Optimal-transport, Gradient-flows, F-divergences, Partial-differential-equations]
 ---
 <style>
-#heat-kl {min-width:0}
-#heat-kl .label {color:#006d64;background:transparent;font: bold 12px/1.5 system-ui;letter-spacing:1.3px;text-transform:uppercase;white-space:normal}
-#heat-kl .panel, #heat-kl blockquote {color:#162e38}
+#heat-kl {min-width:0;--hk-ochre:#96600e}
+html[data-theme="dark"] #heat-kl {--hk-ochre:#e2b765}
+#heat-kl .panel {border:1px solid var(--research-rule)}
+#heat-kl .key b {font-weight:600}
+#heat-kl .panel label {color:var(--research-ink)}
+#heat-kl .label {color:var(--research-accent);background:transparent;font: bold 12px/1.5 var(--research-sans);letter-spacing:1.3px;text-transform:uppercase;white-space:normal}
+#heat-kl .panel, #heat-kl blockquote {color:var(--research-ink)}
 #heat-kl .panel input {width:auto;margin:0}
-#heat-kl .panel output {color:#162e38}
+#heat-kl .panel output {color:var(--research-ink)}
 #heat-kl .panel div, #heat-kl .panel canvas {max-width:100%}
-#heat-kl .panel,#heat-kl blockquote{background:#edf5f2;padding:22px;margin:30px 0;border-radius:12px}#heat-kl .panel,#heat-kl table,#heat-kl li{font:16px/1.55 system-ui}#heat-kl .label{font: bold 12px/1.5 system-ui;letter-spacing:1.3px;text-transform:uppercase}#heat-kl canvas{width:100%;display:block}#heat-kl .key,#heat-kl label,#heat-kl .pair{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px}#heat-kl label{margin:15px 0;font-weight:600}#heat-kl input{flex:1;accent-color:#007165;min-width:80px}#heat-kl output{font-variant-numeric:tabular-nums;width:55px}#heat-kl .pair div{flex:1;min-width:220px}#heat-kl small{display:block;color:#36535b}#heat-kl table{width:100%;border-collapse:collapse}#heat-kl td,#heat-kl th{padding:9px;border-bottom:1px solid #b2c8c4}#heat-kl li{margin:12px 0}#heat-kl p:has(math[display=block]){overflow-x:auto}#heat-kl math[display=block]{padding:12px 0;font-size:1.09em}#heat-kl blockquote{border-left:4px solid teal} @media(max-width:520px){#heat-kl body{font-size:17px}#heat-kl .panel,#heat-kl blockquote{padding:12px}#heat-kl table,#heat-kl .key{font-size:13px}#heat-kl td,#heat-kl th{padding:5px}#heat-kl .key{gap:7px}#heat-kl math[display=block]{font-size:.94em}}
+#heat-kl .panel,#heat-kl blockquote{background:var(--research-paper);padding:22px;margin:30px 0;border-radius:6px}#heat-kl .panel,#heat-kl table,#heat-kl li{font:16px/1.55 system-ui}#heat-kl .label{font: bold 12px/1.5 var(--research-sans);letter-spacing:1.3px;text-transform:uppercase}#heat-kl canvas{width:100%;display:block}#heat-kl .key,#heat-kl label,#heat-kl .pair{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px}#heat-kl label{margin:15px 0;font-weight:600}#heat-kl input{flex:1;accent-color:var(--research-accent);min-width:80px}#heat-kl output{font-variant-numeric:tabular-nums;width:55px}#heat-kl .pair div{flex:1;min-width:220px}#heat-kl small{display:block;color:var(--research-muted)}#heat-kl table{width:100%;border-collapse:collapse}#heat-kl td,#heat-kl th{padding:9px;border-bottom:1px solid var(--research-rule)}#heat-kl li{margin:12px 0}#heat-kl p:has(math[display=block]){overflow-x:auto}#heat-kl math[display=block]{padding:12px 0;font-size:1.09em}#heat-kl blockquote{border-left:4px solid var(--research-accent)} @media(max-width:520px){#heat-kl body{font-size:17px}#heat-kl .panel,#heat-kl blockquote{padding:12px}#heat-kl table,#heat-kl .key{font-size:13px}#heat-kl td,#heat-kl th{padding:5px}#heat-kl .key{gap:7px}#heat-kl math[display=block]{font-size:.94em}}
 
 </style>
 <div id="heat-kl">
@@ -42,8 +46,8 @@ Experiment 01   /   One drop, three diffusion laws
 <canvas id="ink" height="270" aria-label="Density in a sealed channel for three power divergences">
 </canvas>
 <div class="key">
-<b style="color:#994628">● Hellinger</b> <b style="color:#007165">●
-KL</b> <b style="color:#5752ad">● Pearson</b>
+<b style="color:var(--hk-ochre)">● Hellinger</b> <b style="color:var(--research-accent)">●
+KL</b> <b style="color:var(--research-ink)">● Pearson</b>
 </div>
 <label>Time <input id="time" type="range" min="0" max="200" value="28">
 <output id="clock">
@@ -429,7 +433,7 @@ illustrates redistribution of mass, not propagation into a vacuum.</p>
 <script>
 (() => {
 
-const el=id=>document.getElementById(id),colors=['#994628','#007165','#5752ad'],arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sum=a=>a.reduce((x,y)=>x+y,0);
+const el=id=>document.getElementById(id),colors=[],arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)),sum=a=>a.reduce((x,y)=>x+y,0);
 let bump=arr(100,i=>Math.exp(-.5*((i-49.5)/9)**2)),start=bump.map(x=>.12+88*x/sum(bump));
 const runs=[.5,1,2].map(p=>{
 let a=start.slice(),frames=[a.slice()];
@@ -441,17 +445,29 @@ if(k%20===0)frames.push(a.slice())
 function plot(id,lo,hi,top,xt,yt,offset=15){
 let c=el(id),w=c.clientWidth,h=+c.getAttribute('data-h')||c.height;c.dataset.h=h;c.style.height=h+'px';c.width=w*2;c.height=h*2;
 let g=c.getContext('2d');g.scale(2,2);let X=x=>32+(w-49)*(x-lo)/(hi-lo),Y=y=>h-26-(h-26-offset)*y/top;
-g.font='12px system-ui';g.fillStyle='#426264';g.textAlign='right';
-for(let y of yt){g.fillText(y,25,Y(y)+4);g.strokeStyle='#c2d6d1';g.beginPath();g.moveTo(32,Y(y));g.lineTo(w-17,Y(y));g.stroke()}
+g.font='12px system-ui';g.fillStyle=muted;g.textAlign='right';
+for(let y of yt){g.fillText(y,25,Y(y)+4);g.strokeStyle=rule;g.beginPath();g.moveTo(32,Y(y));g.lineTo(w-17,Y(y));g.stroke()}
 g.textAlign='center';for(let x of xt)g.fillText(x,X(x),h-6);
 return {line(f,color,dash=false){g.beginPath();g.setLineDash(dash?[5,4]:[]);g.lineWidth=dash?1.5:2.6;g.strokeStyle=color;for(let i=0;i<=500;i++){let x=lo+(hi-lo)*i/500;g.lineTo(X(x),Y(f(x)))}g.stroke()},dot(x){g.beginPath();g.arc(X(x),18,2.2,0,Math.PI*2);g.fillStyle=colors[0];g.fill()}}
 }
-function ink(){let t=+el('time').value;el('clock').value=(t*.0002).toFixed(4);let a=plot('ink',0,1,4.2,[0,.25,.5,.75,1],[0,1,2,3,4]);a.line(()=>1,'#60777c',true);runs.forEach((r,j)=>a.line(x=>{let k=Math.max(0,Math.min(99,100*x-.5)),i=Math.floor(k);return r[t][i]+(k-i)*(r[t][Math.min(99,i+1)]-r[t][i])},colors[j]))}
-function cloud(){let t=el('tau').value/100,s=Math.exp(-t);el('stamp').value=t.toFixed(2);let a=plot('cloud',-3,3,1.85,[-3,-2,-1,0,1,2,3],[0,.5,1,1.5],38),f=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);a.line(f,'#789b94',true);a.line(x=>f(x/s)/s,colors[1]);let u=0,i=.5;for(let x=-4;x<4;x+=.001){u+=f(x)*.001;if(u*41>i){a.dot(s*x);i++}}}
+function ink(){let t=+el('time').value;el('clock').value=(t*.0002).toFixed(4);let a=plot('ink',0,1,4.2,[0,.25,.5,.75,1],[0,1,2,3,4]);a.line(()=>1,muted,true);runs.forEach((r,j)=>a.line(x=>{let k=Math.max(0,Math.min(99,100*x-.5)),i=Math.floor(k);return r[t][i]+(k-i)*(r[t][Math.min(99,i+1)]-r[t][i])},colors[j]))}
+function cloud(){let t=el('tau').value/100,s=Math.exp(-t);el('stamp').value=t.toFixed(2);let a=plot('cloud',-3,3,1.85,[-3,-2,-1,0,1,2,3],[0,.5,1,1.5],38),f=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);a.line(f,muted,true);a.line(x=>f(x/s)/s,colors[1]);let u=0,i=.5;for(let x=-4;x<4;x+=.001){u+=f(x)*.001;if(u*41>i){a.dot(s*x);i++}}}
 function power(){let p=+el('power').value;el('pv').value=p.toFixed(2);let f=x=>p===0?x-1-Math.log(x):p===1?x*Math.log(x)-x+1:(x**p-1-p*(x-1))/(p*(p-1)),d=x=>x**(p-1);
 for(let [id,fn] of [['gen',f],['diff',d]]){let m=Math.ceil(Math.max(fn(.25),fn(2.5))*2)/2,a=plot(id,.25,2.5,m*1.05,[.25,1,1.5,2,2.5],[0,m/2,m]);a.line(fn,id==='gen'?colors[0]:colors[1])}
 el('readout').textContent='At density 0.25 the diffusivity is '+d(.25).toFixed(2)+'. At density 2 it is '+d(2).toFixed(2)+'. Both plots rescale vertically.'}
-function draw(){ink();cloud();power()}window.addEventListener('resize',draw);el('tau').oninput=cloud;el('time').oninput=ink;el('power').oninput=power;draw()
+let muted,rule;
+function draw(){
+ const style=getComputedStyle(el('heat-kl'));
+ const color=name=>style.getPropertyValue('--'+name).trim();
+ colors[0]=color('hk-ochre');
+ colors[1]=color('research-accent');
+ colors[2]=color('research-ink');
+ muted=color('research-muted');
+ rule=color('research-rule');
+ ink();cloud();power();
+}
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.addEventListener('resize',draw);el('tau').oninput=cloud;el('time').oninput=ink;el('power').oninput=power;draw()
 
 })();
 </script>
