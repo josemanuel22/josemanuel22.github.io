@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The geometry of descent · KL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#142f48;font:15px/1.5 system-ui,sans-serif;--gold:#ab570b;--blue:#245f87;--line:#d5d9d4;--ink:#142f48;--paper:#fffef9}main{max-width:1220px;margin:auto;padding:28px 4vw}header,.row,.keys,.bar,.tabs,.play,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,.bar{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.math,.big{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(31px,4.2vw,56px);letter-spacing:-.04em;line-height:1.15;margin:7px 0}h2{font-size:23px;letter-spacing:-.025em}.sub,small{color:#516675}.tag{font-size:11px;text-transform:uppercase;font-weight:730;letter-spacing:.15em;color:#876128}.sub{max-width:780px}.board{display:grid;grid-template-columns:minmax(0,1fr) 320px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;margin:22px 0 16px}.stage,aside,article{padding:20px;min-width:0}aside{border-left:1px solid var(--line);background:#f1f2eb}button,select{cursor:pointer;background:var(--paper);color:inherit;border:1px solid #c9d1cf;border-radius:8px;font:600 13px system-ui;padding:8px 11px}button:hover,select:hover{border-color:var(--blue)}button.active,#go{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d99040}input{accent-color:var(--blue)}input[type=range]{margin:0;width:100%;height:23px;cursor:pointer}input[type=checkbox]{width:17px;height:17px;vertical-align:middle}.tabs{gap:4px}.legend{font-size:13px;font-weight:600;gap:16px}.gold{color:var(--gold)}.blue{color:var(--blue)}.legend span:before{content:"";display:inline-block;width:23px;border-top:3px solid;vertical-align:middle;margin-right:6px}.legend .blue:before{border-top-style:dashed}canvas{display:block;width:100%;height:164px}#scene{height:clamp(310px,33vw,440px);touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#history{cursor:ew-resize;touch-action:none}.keys{justify-content:center;gap:20px;margin-top:3px}.keys div{flex:1;padding-left:12px;border-left:2px solid var(--line)}.big{font-size:clamp(21px,2.4vw,31px);display:block;font-variant-numeric:tabular-nums;line-height:1.25}.keys small{font-size:12px}.play{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;gap:8px}.play input{width:auto;flex:1;min-width:70px;accent-color:var(--gold)}output,.num,.matrix{font-variant-numeric:tabular-nums}output{font-weight:600}#go{min-width:45px}#hint{text-align:center;display:block;font-size:12px;margin:2px 0 15px}aside select{width:100%;margin:12px 0}aside label{display:block;font-size:14px}.edit{margin:10px 0}.edit button{flex:1}.math{font-style:italic;font-size:19px}.matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 13px;position:relative;padding:3px 9px;text-align:right;font-size:15px}.matrix:before,.matrix:after{content:'';position:absolute;top:0;bottom:0;width:6px;border:1.5px solid}.matrix:before{left:0;border-right:none}.matrix:after{right:0;border-left:none}.tensor{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 2px;padding:8px;background:var(--paper);border-radius:10px}#ellipse{height:82px;width:82px}.divider{padding-top:12px;border-top:1px solid var(--line);margin-top:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,details{border:1px solid var(--line);background:var(--paper);border-radius:14px}article small{display:block}details{margin-top:16px;padding:16px 21px}summary{cursor:pointer;font-weight:600}details p{max-width:78ch;margin:12px auto}details .math{text-align:center}#note{margin:12px 0 0;font-size:14px}footer{margin-top:20px;font-size:12px;color:#516675} [hidden]{display:none!important}
+@media(max-width:900px){.board{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}.pair{grid-template-columns:1fr}#scene{height:360px}}@media(max-width:560px){main{padding:16px 10px}.stage,article,aside{padding:14px}aside{display:block}#scene{height:290px}.keys{gap:5px}.keys div{padding-left:6px}.keys small{font-size:11px}.play{gap:5px}.play button,.play select{padding:8px}.legend{gap:10px}#clock{font-size:12px}#go{min-width:37px}.bar{gap:8px}h2{font-size:21px}}
+html.embedded main{padding:0}html.embedded body{background:transparent}html.embedded h1,html.embedded .sub,html.embedded footer{display:none}html.embedded .board{margin-top:10px}html.embedded .tag{font-size:10px}html.embedded header{gap:4px}html.embedded .tag{letter-spacing:.08em}html.embedded details{margin-bottom:4px}html.embedded #scene{height:clamp(265px,44vw,380px)}
+html.dark body{background:#121d28;color:#e8eef2;--ink:#34536b;--blue:#8dc5ea;--gold:#ffbc69;--paper:#192a37;--line:#415666}
+html.dark aside{background:#203341}html.dark small,html.dark .sub,html.dark footer{color:#bed0da}html.dark .tag{color:#ffbc69}html.dark button,html.dark select{border-color:#526979}
+@media(max-width:395px){.keys small{font-size:10px}.big{font-size:18px}.tag{max-width:60%}.stage,article,aside{padding:10px}.matrix{font-size:13px;gap:3px 8px}#ellipse{width:64px;height:70px}.tensor{gap:3px}.legend{font-size:12px}}
+</style>
+<main><header><span class="tag">Interactive lab &nbsp; / &nbsp; Wasserstein</span><button id="reset">↺ Reset</button></header>
+<h1>The geometry of descent</h1><p class="sub">Both flows start from the same Gaussian. Change the cost of moving in each direction and watch which distribution gets closer to equilibrium first.</p>
+<div class="board"><section class="stage">
+<div class="bar"><div class="legend"><span class="gold">Metric G(t)</span><span class="blue">Euclidean I</span></div><div class="tabs"><button class="active" id="valley">3D valley</button><button id="plane">Contours</button></div></div>
+<canvas id="scene" aria-label="Trajectories on the KL surface"></canvas><small id="hint"></small>
+<div class="keys"><div><small>KL · metric G</small><span class="big gold" id="kg"></span></div><div><small>KL · Euclidean</small><span class="big blue" id="ki"></span></div><div><small>Initial KL</small><span class="big" id="k0"></span></div></div>
+<div class="play"><button id="back" aria-label="Return to time zero">↤</button><button id="go" aria-label="Play">▶</button><input id="time" type="range" min="0" max="6" step=".005" value=".65" aria-label="Time"><output id="clock"></output><select id="speed" aria-label="Playback speed"><option value=".2">½×</option><option value=".4" selected>1×</option><option value=".8">2×</option><option value="1.6">4×</option></select></div>
+<p id="note"></p></section>
+<aside><div><h2>Riemannian metric</h2><select id="preset" aria-label="Examples"><option value="match">Matched to the valley</option><option value="eye">Identity</option><option value="tilt">Tilted axes</option><option value="bad">Expensive first axis</option><option value="turn">Rotating metric</option><option value="own" disabled>Custom</option></select>
+<label><input id="vary" type="checkbox"> Vary G over time</label>
+<div id="edits" class="tabs edit" hidden><button id="first">Initial G</button><button id="last">Final G</button></div>
+<div id="sliders" class="divider"></div>
+<div id="duration" hidden><label class="row">Transition time <output id="durVal"></output></label><input id="dur" aria-label="Duration" type="range" min=".25" max="6" step=".05" value="2"></div>
+</div><div><label><input id="budget" type="checkbox" checked> Fix the trace of G⁻¹ at 2</label>
+<div class="tensor"><span class="math">G(t) =</span><div class="matrix" id="mat"></div><canvas id="ellipse" aria-label="Unit cost velocity ellipse"></canvas></div>
+<small>The ellipse shows velocities of unit cost, rescaled to fit. A longer axis means faster motion at the same cost.</small>
+<div class="divider"><div class="row"><strong>Initial mean</strong><button id="change">Move start</button></div><div class="row"><span id="initial" class="num"></span><small>Target (0, 0)</small></div></div>
+</div></aside></div>
+<div class="pair"><article><div class="row"><h2>KL decay</h2><label><input id="log" type="checkbox"> Log</label></div><canvas id="history" aria-label="KL over time"></canvas><small>Drag the vertical line to change time. Lower curves are closer to the target.</small></article>
+<article><div class="row"><h2>Marginal density</h2><div class="tabs"><button id="x" class="active">x₁</button><button id="y">x₂</button></div></div><canvas id="density" aria-label="Marginals of the two distributions and their target"></canvas><small>The shaded curve is the target. The KL values above account for both coordinates together.</small></article></div>
+<details open><summary>How to read the valley</summary>
+<p>Every point in the valley represents a two-dimensional Gaussian with mean m and covariance Σ = diag(1, ¼). Its height is the KL divergence from that Gaussian to the centered Gaussian with the same covariance.</p>
+<p class="math">F(m) = ½ (m₁² + 4m₂²) &nbsp; · &nbsp; ṁ = −G(t)⁻¹ (m₁, 4m₂)ᵀ</p>
+<p>With the identity metric, the second coordinate decays four times as fast as the first. Choose “Matched to the valley” to give more mobility to the slower direction. Both coordinates now decay at the same rate. Look for the time when the two KL curves cross.</p>
+<p>Try “Rotating metric” and edit the initial and final matrices. Each edit recomputes the entire path from the same starting point. Faint lines show the rest of the trajectory. Choose “Contours” to move the starting point.</p></details>
+<details><summary>Mathematical model and numerical method</summary>
+<p>The Wasserstein gradient flow of KL uses a spatially constant metric. With H = Σ⁻¹ and A(t) = G(t)⁻¹, the density satisfies ∂ₜρ = div[A(t)(∇ρ + ρ Hx)]. Substituting ρ = N(m, Σ) gives ∇ρ = −ρ H(x−m). The Gaussian translates with velocity −A(t)Hm while its covariance stays fixed. This differs from heat spreading along an insulated rod.</p>
+<p class="math">dF/dt = −(Hm)ᵀ A(t) Hm ≤ 0</p>
+<p>The base matrix B has diagonal entries a and b and off-diagonal entries c√(ab). The condition |c| &lt; 1 ensures positive definiteness. In time-varying mode, B = (1−s)B₀ + sB₁ with s = 3u²−2u³ and u = min(t/T, 1). The metric then stays fixed. With a fixed budget we set G = B tr(B⁻¹)/2. Otherwise G = B. The display shows the resulting metric.</p>
+<p>We integrate the mean with fourth-order Runge–Kutta using a step of 0.001. At 1× the clock advances 0.4 time units per second. The mesh shows KL levels in perspective. The paths and heights follow the Gaussian model.</p></details>
+<footer>José Manuel de Frutos Porras &nbsp; · &nbsp; Wasserstein gradient flows</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let gold='#b75a09',blue='#215e8a',ink='#17344b',gray='#627786',tau=Math.PI*2,N=6000,dt=.001;
+let init=[-2.65,1.08],sets,edit=0,topView=false,angle=-.46,axis=0,playing=false,stamp=0,paths,drag=null;
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),F=([x,y])=>.5*x*x+2*y*y,fmt=v=>v<.001&&v>0?v.toExponential(1):v.toFixed(3);
+const sliders=[['a','Diagonal a',.2,6,.05],['b','Diagonal b',.2,6,.05],['c','Coupling c',-.9,.9,.01]];
+for(const [id,title,lo,hi,step] of sliders){
+ $('sliders').insertAdjacentHTML('beforeend','<label class="row" for="'+id+'">'+title+'<output id="'+id+'v"></output></label><input type="range" id="'+id+'" min="'+lo+'" max="'+hi+'" step="'+step+'">');
+ $(id).oninput=()=>{sets[edit][sliders.findIndex(q=>q[0]===id)]=+$(id).value;$('preset').value='own';sync();compute()}
+}
+function sync(){
+ $('edits').hidden=$('duration').hidden=!$('vary').checked;
+ for(let i=0;i<3;i++){let id=sliders[i][0];$(id).value=sets[edit][i];$(id+'v').textContent=sets[edit][i].toFixed(2)}
+ $('first').classList.toggle('active',!edit);$('last').classList.toggle('active',!!edit);$('durVal').textContent=(+$('dur').value).toFixed(2);
+}
+function preset(k){
+ sets=({match:[[1,4,0],[1,1,0]],eye:[[1,1,0],[1,4,0]],tilt:[[2,1,.76],[1,3,-.6]],bad:[[5,.5,0],[1,4,0]],turn:[[2,1,.78],[1,3,-.72]]})[k];
+ $('vary').checked=k==='turn';edit=0;sync();compute()
+}
+function metric(t){
+ const [a,b,c]=sets[0],[d,e,f]=sets[1],u=$('vary').checked?Math.min(t/(+$('dur').value),1):0,s=u*u*(3-2*u);
+ let x=a+(d-a)*s,y=b+(e-b)*s,z=(1-s)*c*Math.sqrt(a*b)+s*f*Math.sqrt(d*e),det=x*y-z*z;
+ let k=$('budget').checked?(x+y)/(2*det):1;
+ return [x*k,z*k,y*k,y/(det*k),-z/(det*k),x/(det*k)]
+}
+function vel(t,x,y){const [,,,a,b,c]=metric(t);return [-a*x-4*b*y,-b*x-4*c*y]}
+function compute(){
+ let [x,y]=init;paths=[[],[]];
+ for(let i=0;i<=N;i++){
+ let t=i*dt;paths[0].push([x,y]);paths[1].push([init[0]*Math.exp(-t),init[1]*Math.exp(-4*t)]);
+ let a=vel(t,x,y),b=vel(t+dt/2,x+a[0]*dt/2,y+a[1]*dt/2),c=vel(t+dt/2,x+b[0]*dt/2,y+b[1]*dt/2),d=vel(t+dt,x+c[0]*dt,y+c[1]*dt);
+ x+=dt*(a[0]+2*b[0]+2*c[0]+d[0])/6;y+=dt*(a[1]+2*b[1]+2*c[1]+d[1])/6
+ }
+ draw()
+}
+let ctx,w,h,project,unproject;
+function canvas(id){
+ let el=$(id),r=Math.min(2,window.devicePixelRatio||1);w=el.clientWidth;h=el.clientHeight;
+ if(el.width!==Math.round(w*r)||el.height!==Math.round(h*r)){el.width=Math.round(w*r);el.height=Math.round(h*r)}
+ ctx=el.getContext('2d');ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);ctx.lineJoin='round';ctx.lineCap='round'
+}
+function line(P,col,width=1,dash=[],fill=null){
+ if(!P.length)return;ctx.beginPath();ctx.moveTo(...P[0]);for(let i=1;i<P.length;i++)ctx.lineTo(...P[i]);
+ if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
+}
+function dot([x,y],col,r=5){ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fffef9';ctx.lineWidth=2;ctx.stroke()}
+function label(msg,[x,y],col=gray,align='center',size=12){ctx.fillStyle=col;ctx.font='500 '+size+'px system-ui';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(msg,x,y)}
+const seq=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+function surface(n){
+ canvas('scene');const R=3.85,C=Math.cos(angle),S=Math.sin(angle),sx=(w-32)/2/R,sy=(h-46)/R;
+ project=([x,y])=>topView?[w/2+x*sx,h/2-y*sy]:[w/2+sx*(C*x-S*y),h*.80-h*.48*(x*x+4*y*y)/(R*R)-h*.23*(S*x+C*y)/R];
+ const midX=w/2,midY=h/2;unproject=(x,y)=>[(x-midX)/sx,(midY-y)/sy];
+ const ring=(r,k)=>project([r*Math.cos(k),.5*r*Math.sin(k)]);
+ for(let j=20;j>0;j--){
+ let r=R*j/20;let col=j%4===0?'#7498ae':'#b0c7d2';
+ line(seq(160,t=>ring(r,t*tau)),col,j%4===0?1.05:.6,[],topView?'rgba(130,172,196,.025)':'rgba(110,157,187,.039)')
+ }
+ for(let i=0;i<36;i++)if(!topView||i%9===0)line(seq(45,t=>ring(R*t,tau*i/36)),i%9?'#9cb6c5':'#698da3',i%9?.56:1)
+ if(topView){
+ for(let x=-3;x<=3;x++)if(x)label(x,project([x,-.12]));
+ for(let y of [-1.5,-1,-.5,.5,1,1.5]){let p=project([0,y]);label(y,[p[0]-7,p[1]],gray,'right',11)}
+ label('m₁',[w-12,h/2-13],ink);label('m₂',[w/2+14,12],ink)
+ }else{
+ label('KL ↑',[6,16],ink,'left',13);
+ for(let j of [8,12,16,20]){let r=R*j/20,p=ring(r,-0.65);label((r*r/2).toFixed(1),[p[0]+3,p[1]+11],gray,'left',11)}
+ }
+ const origin=project([0,0]);dot(origin,ink,5);label('Q',[origin[0]+10,origin[1]+13],ink,'left',14);
+ for(let j of [1,0]){
+ let P=paths[j],color=j?blue:gold,dash=j?[6,5]:[];
+ function trace(a,b){let L=[];for(let i=a;i<b;i+=5)L.push(project(P[i]));L.push(project(P[b]));return L}
+ line(trace(n,N),color+'62',2,dash);line(trace(0,n),color,j?2.6:3.3,dash);
+ for(let k of [100,250,500,1000,2000])if(k<n&&F(P[k])>.07)dot(project(P[k]),color,3)
+ }
+ let q=project(init);dot(q,ink,5);label('P₀',[clamp(q[0],14,w-14),q[1]-14],ink,'center',14);
+ for(let j of [1,0])dot(project(paths[j][n]),j?blue:gold,j?8:5.8)
+}
+function plotKL(n){
+ canvas('history');let log=$('log').checked,M=Math.max(1e-10,F(init)),X=i=>42+(w-56)*i/N,Y=v=>h-26-(h-42)*(log?clamp(1+Math.log10(Math.max(1e-8,v/M))/8,0,1):v/M);
+ for(let j=0;j<=4;j++){let v=log?M*10**(-2*j):M*(4-j)/4,y=Y(v);line([[42,y],[w-14,y]],'#dce2e1');label(log?(j?'1e−'+2*j:'1'):v.toFixed(2),[36,y],gray,'right',11)}
+ for(let j=0;j<=6;j++)label(j,[X(j*1000),h-10]);label('t',[w-2,h-10]);
+ for(let j of [1,0])line(seq(600,s=>[X(s*N),Y(F(paths[j][Math.round(s*N)]))]),j?blue:gold,2.4,j?[5,4]:[]);
+ line([[X(n),8],[X(n),h-26]],ink,1,[3,3]);for(let j of [1,0])dot([X(n),Y(F(paths[j][n]))],j?blue:gold,j?6:4.7)
+}
+function density(n){
+ canvas('density');let sigma=axis?.5:1,r=axis?3:6,X=x=>16+(w-32)*(.5+x/(2*r));
+ for(let j of [2,1,0]){
+ let m=j===2?0:paths[j][n][axis],L=seq(260,t=>{let x=(2*t-1)*r;return [X(x),h-26-(h-48)*Math.exp(-.5*((x-m)/sigma)**2)]});
+ if(j===2)line([[16,h-26],...L,[w-16,h-26]],'#9ba9ad',1,[],(ink==='#17344b'?'#e6e9e5':'#405262'));else{line(L,j?blue:gold,2.6,j?[6,4]:[]);dot([X(m),22],j?blue:gold,j?6:4.5)}
+ }
+ for(let i=-3;i<=3;i++)label(i*r/3,[X(i*r/3),h-10]);
+}
+function tensor(t){
+ let [a,c,b]=metric(t);$('mat').innerHTML=[a,c,c,b].map(v=>'<span>'+v.toFixed(2)+'</span>').join('');
+ canvas('ellipse');let l=(a+b-Math.hypot(a-b,2*c))/2;
+ for(let k of [0,1])line(k?[[w/2,1],[w/2,h-1]]:[[1,h/2],[w-1,h/2]],'#a5b4be');
+ line(seq(150,u=>{let x=Math.cos(u*tau),y=Math.sin(u*tau),r=35*Math.sqrt(l/(a*x*x+2*c*x*y+b*y*y));return [w/2+x*r,h/2-y*r]}),gold,1.8,[],'#eeb75c42')
+}
+function draw(){
+ let n=Math.round(1000*$('time').value),t=n/1000,k=F(paths[0][n]),i=F(paths[1][n]);
+ $('clock').textContent='t = '+t.toFixed(3);$('kg').textContent=fmt(k);$('ki').textContent=fmt(i);$('k0').textContent=fmt(F(init));
+ $('initial').textContent='('+init.map(x=>x.toFixed(2)).join(', ')+')';
+ $('hint').textContent=topView?'Click or drag inside the ellipse to move P₀.':'Drag to rotate. Dots mark matching times on both paths.';
+ $('note').textContent=Math.abs(k-i)<1e-10?'The two KL values agree at this precision.':(k<i?'Metric G':'The identity metric')+' has '+(100*(1-Math.min(k,i)/Math.max(k,i))).toFixed(1)+'% lower KL at this time.';
+ surface(n);plotKL(n);density(n);tensor(t)
+}
+function play(on){playing=on;$('go').textContent=on?'Ⅱ':'▶';$('go').setAttribute('aria-label',on?'Pause':'Play');stamp=performance.now()}
+let elapsed=0;
+function frame(now){
+ if(playing){elapsed+=Math.min(.1,(now-stamp)/1000)*+$('speed').value;stamp=now;if(elapsed>=6){elapsed=6;play(false)}$(('time')).value=elapsed;draw()}
+ requestAnimationFrame(frame)
+}
+function seek(v){play(false);$('time').value=v;draw()}
+$('go').onclick=()=>{elapsed=+$('time').value;if(elapsed>=6)elapsed=0;play(!playing)};
+$('back').onclick=()=>seek(0);$('time').oninput=()=>seek($('time').value);
+$('preset').onchange=()=>preset($('preset').value);
+$('vary').onchange=()=>{edit=0;$('preset').value='own';sync();compute()};
+$('budget').onchange=compute;$('dur').oninput=()=>{sync();compute()};
+$('first').onclick=()=>{edit=0;sync()};$('last').onclick=()=>{edit=1;sync()};
+$('log').onchange=()=>{plotKL(Math.round($('time').value*1000));$('history').nextElementSibling.textContent=$('log').checked?'Log scale of KL / initial KL, clipped at 10⁻⁸.':'Drag the vertical line to change time. Lower curves are closer to the target.'};
+function view(v){topView=v;$('plane').classList.toggle('active',v);$('valley').classList.toggle('active',!v);draw()}
+$('plane').onclick=$('change').onclick=()=>view(true);$('valley').onclick=()=>view(false);
+function marginal(a){axis=a;$('x').classList.toggle('active',!a);$('y').classList.toggle('active',!!a);draw()}
+$('x').onclick=()=>marginal(0);$('y').onclick=()=>marginal(1);
+function move(e){
+ let r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(e.currentTarget.id==='history'){seek(6*clamp((x-42)/(r.width-56),0,1));return}
+ if(topView){let m=unproject(x,y),norm=Math.sqrt(2*F(m));if(norm<.04)return;init=m.map(q=>q*Math.min(1,3.8/norm));compute()}
+ else{angle=drag.angle+(x-drag.x)*.012;draw()}
+}
+for(let id of ['scene','history']){
+ $(id).onpointerdown=e=>{drag={x:e.clientX-e.currentTarget.getBoundingClientRect().left,angle};e.currentTarget.setPointerCapture(e.pointerId);move(e)};
+ $(id).onpointermove=e=>{if(drag&&e.currentTarget.hasPointerCapture(e.pointerId))move(e)};
+ $(id).onlostpointercapture=()=>drag=null
+}
+function reset(){play(false);angle=-.46;init=[-2.65,1.08];$('time').value=.65;$('speed').value=.4;$('dur').value=2;$('budget').checked=true;$('log').checked=false;$('preset').value='match';preset('match');$('log').onchange();view(false);marginal(0)}
+$('reset').onclick=reset;window.addEventListener('resize',draw);if(window.frameElement){
+ const host=window.frameElement, root=host.ownerDocument.documentElement;
+ document.documentElement.classList.add('embedded');
+ document.querySelector('.tag').textContent='Experiment 04 / Geometry';
+ document.querySelector('details').open=false;
+ function theme(){
+ let dark=root.dataset.theme==='dark';document.documentElement.classList.toggle('dark',dark);
+ gold=dark?'#ffbc69':'#b75a09';blue=dark?'#8dc5ea':'#215e8a';ink=dark?'#eaf4fb':'#17344b';gray=dark?'#c2d3df':'#627786';
+ if(paths)draw()
+ }
+ theme();new MutationObserver(theme).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ const main=document.querySelector('main');
+ new ResizeObserver(()=>{host.style.height=Math.ceil(main.getBoundingClientRect().height+8)+'px'}).observe(main)
+}
+reset();requestAnimationFrame(frame)
+</script></html>
